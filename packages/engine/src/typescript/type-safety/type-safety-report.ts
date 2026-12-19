@@ -47,13 +47,6 @@ const zip = (
   typePredicates: combine(left.typePredicates, right.typePredicates),
 });
 
-/**
- * The escape sites of a count set: `any` outside assertions and benign
- * positions, assertion chains, non-null assertions, the three `@ts-`
- * directives and lint suppressions. `as any` is one site, an assertion, and
- * `as unknown as T` is one; `doubleAssertions`, `asAny`, `benignAny` and the
- * `any` inside assertions are not added again.
- */
 export const escapesOf = (facts: TypeSafetyFacts): number =>
   sum([
     facts.anyOutsideAssertions,

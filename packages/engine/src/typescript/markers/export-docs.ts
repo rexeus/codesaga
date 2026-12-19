@@ -1,5 +1,3 @@
-// A block documents the declaration it is directly above; line comments between them (pragmas such as `// eslint-disable-next-line`) do not break that, a blank line or any other block comment does.
-
 import type { Node } from "@oxc-project/types";
 
 import type { ParsedSource } from "../parsed-source.js";

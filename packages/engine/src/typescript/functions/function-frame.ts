@@ -1,5 +1,3 @@
-// A function scores from its own body: the structures of the functions nested in it are theirs, and an enclosing function adds no nesting, as eslint-plugin-sonarjs reports each function.
-
 export type Frame = {
   readonly name: string;
   readonly bindings: ReadonlyArray<string>;
