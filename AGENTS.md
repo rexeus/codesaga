@@ -2,7 +2,7 @@
 
 codesaga — a CLI that tells the story of a git repository: activity, people, knowledge and AI agents. Humans get a dashboard, agents get JSON. TypeScript with Effect 4. `CLAUDE.md` is a symlink to this file.
 
-No comments: code says what it does; refactor instead of explaining. Only tool directives stay. Docs are only the README and `docs/agents.md` for users.
+No comments: code says what it does; refactor instead of explaining. Only tool directives stay. Docs are only the README, `GLOSSARY.md` and `docs/agents.md` for users.
 
 ## Always / Ask first / Never
 
