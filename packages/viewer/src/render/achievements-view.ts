@@ -116,13 +116,6 @@ const typescriptGroup = (
   ];
 };
 
-/**
- * The repository's milestones as medallions, the reached ones first: a ring
- * and a Lucide icon, a check or a lock, tier pips, the day it was reached or
- * that it holds today, and for the ones with something ahead a progress bar.
- * The achievements of the TypeScript deep dive follow in a group of their own,
- * each card tagged TypeScript.
- */
 export const renderAchievements = ({
   achievements,
   deepDives,

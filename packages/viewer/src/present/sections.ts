@@ -1,6 +1,5 @@
 import type { IconName } from "./icons.js";
 
-/** The sections of the page. */
 export type SectionId =
   | "stories"
   | "activity"
@@ -12,7 +11,6 @@ export type SectionId =
   | "team"
   | "bots";
 
-/** The glyph that marks a section in its heading and in the navigation. */
 export const SECTION_ICONS: Record<SectionId, IconName> = {
   stories: "sparkles",
   activity: "activity",

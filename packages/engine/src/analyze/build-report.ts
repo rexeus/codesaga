@@ -1,7 +1,3 @@
-// Owns turning the facts analyze gathered into a Report: the sections over the prepared commits.
-// Pure, so the composition is testable without git; analyze only gathers the facts.
-// One pass per section over the scoped commits.
-
 import { achievements } from "../achievements/achievements.js";
 import { activity } from "../activity/activity.js";
 import { punchcard } from "../activity/punchcard.js";
@@ -64,7 +60,6 @@ const comparisonField = (
     ? {}
     : { comparison: comparison({ current, previous, isCodePath }) };
 
-/** The code stats of the universe: revisions over the full history, commit habits over the window. */
 const statsOf = (
   { universe, isCodePath }: ReportFacts,
   history: Analysis["scoped"],
@@ -113,7 +108,6 @@ const peopleOf = (
     factsLookup: historyLookupOf(facts),
   });
 
-/** The sections that exist only for some runs or some repositories. */
 const optionalSections = (
   facts: ReportFacts,
   current: Analysis["commits"],
@@ -124,7 +118,6 @@ const optionalSections = (
   ...deepDives,
 });
 
-/** Builds the report from the facts, each section over the commits it covers. */
 export const buildReport = (facts: ReportFacts): Report => {
   const {
     scoped,

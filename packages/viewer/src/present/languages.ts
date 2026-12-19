@@ -2,21 +2,17 @@ import type { Report } from "@codesaga/engine";
 
 type Language = Report["overview"]["languages"][number];
 
-/** A language (or the folded rest) with its share of the lines of code. */
 export type LanguageShare = {
   readonly name: string;
   readonly files: number;
   readonly loc: number;
-  /** Percent with one decimal; all shares of a list add up to exactly 100. */
   readonly percent: number;
-  /** The entity class of its segment and legend swatch. */
   readonly entity: string;
 };
 
 const MAX_NAMED = 7;
 const TENTHS = 1000;
 
-/** The named languages, and everything beyond the seventh folded into "Other". */
 const foldTail = (languages: readonly Language[]): Language[] => {
   if (languages.length <= MAX_NAMED) {
     return [...languages];
@@ -32,10 +28,6 @@ const foldTail = (languages: readonly Language[]): Language[] => {
   ];
 };
 
-/**
- * Whole tenths of a percent per value, rounded by the largest remainder so
- * that they add up to exactly 1000 (100.0%).
- */
 const tenthsOfPercent = (values: readonly number[]): number[] => {
   const total = values.reduce((sum, value) => sum + value, 0);
   if (total === 0) {
@@ -53,12 +45,6 @@ const tenthsOfPercent = (values: readonly number[]): number[] => {
   return tenths;
 };
 
-/**
- * The entity class of a language by name: the repository's seven biggest
- * languages, in the order given, get a categorical slot each (`slot-1` to
- * `slot-7`) and every other language the neutral one, so a language keeps its
- * color in every bar and legend of the page.
- */
 export const languageEntities = (
   languages: readonly { readonly name: string }[],
 ): ((name: string) => string) => {
@@ -70,12 +56,6 @@ export const languageEntities = (
   return (name) => slots.get(name) ?? "slot-other";
 };
 
-/**
- * Lines of code per language as shares, most lines first, each colored by
- * `entityOf` (by default the first seven languages of the list, in order).
- * Beyond seven languages the tail folds into "Other": the palette has no more
- * hues.
- */
 export const languageShares = (
   languages: readonly Language[],
   entityOf: (name: string) => string = languageEntities(languages),

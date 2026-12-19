@@ -13,7 +13,6 @@ describe("escapeSets", () => {
   it("shows production code first with its rate and the files that have an escape", () => {
     const [production] = escapeSets(typeSafety);
 
-    // 191 sites in 38,400 lines of 262 files; 121 files have one
     expect(production).toMatchObject({
       label: "Production code",
       rate: "5.0",
@@ -73,7 +72,6 @@ describe("kindRows", () => {
       production: { count: "112", rate: "2.9" },
       tests: { count: "196", rate: "16.2" },
     });
-    // 0.026 per 1,000 is not zero
     expect(rows[5]?.production).toEqual({ count: "1", rate: "<0.1" });
   });
 

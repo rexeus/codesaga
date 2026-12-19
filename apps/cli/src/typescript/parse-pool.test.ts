@@ -6,7 +6,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { makePool } from "./parse-pool.js";
 import type { PoolWorker, WorkerStart } from "./parse-pool.js";
 
-// Real facts, so the pool's tests do not depend on what the engine counts.
 const PARSED: FactsResult = factsOfSource(
   (path, text, options) => parseSync(path, text, options),
   { path: "a.ts", text: "x" },
@@ -18,7 +17,6 @@ const sources = (...paths: ReadonlyArray<string>): Array<SourceText> =>
 
 type Fleet = {
   readonly start: () => Promise<WorkerStart>;
-  /** Every batch a worker was asked to parse, as paths, with the worker's number. */
   readonly batches: Array<{
     readonly worker: number;
     readonly paths: string[];
@@ -27,7 +25,6 @@ type Fleet = {
   readonly stopped: () => number;
 };
 
-/** Workers that die on any batch holding a path in `poison`, as a parser that crashes its process does. */
 const fleet = (poison: ReadonlyArray<string>): Fleet => {
   const batches: Fleet["batches"] = [];
   let started = 0;
@@ -104,7 +101,6 @@ describe("makePool answers", () => {
 
     await pool.factsOf(sources("a", "b"));
 
-    // the first worker, then one per crash: "ab" and "b"
     expect(started()).toBe(3);
     expect(stopped()).toBe(2);
   });
@@ -235,7 +231,6 @@ describe("makePool starting and stopping", () => {
   });
 });
 
-/** Workers that never answer a batch holding a path in `hang`. */
 const hanging = (hang: ReadonlyArray<string>) => {
   const stopped: Array<number> = [];
   let started = 0;
@@ -248,9 +243,7 @@ const hanging = (hang: ReadonlyArray<string>) => {
       worker: {
         run: (batch) =>
           batch.some(({ path }) => hang.includes(path))
-            ? new Promise<never>(() => {
-                // never answers
-              })
+            ? new Promise<never>(() => {})
             : Promise.resolve(batch.map(() => PARSED)),
         stop: () => {
           stopped.push(number);
@@ -275,7 +268,6 @@ describe("makePool with a worker that hangs", () => {
     await vi.runAllTimersAsync();
 
     expect(await answer).toStrictEqual([PARSED, CRASHED, PARSED]);
-    // silent on "abc", on "bc" and on "b"; the fourth parses "c"
     expect(stopped).toStrictEqual([1, 2, 3]);
   });
 

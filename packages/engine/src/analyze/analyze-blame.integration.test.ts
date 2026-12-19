@@ -18,15 +18,6 @@ const dependabot = {
   email: "49699333+dependabot[bot]@users.noreply.github.com",
 };
 
-/**
- * Lines that survive at HEAD (blank lines do not count):
- *  1  Ada, under an old email that `.mailmap` maps to ada@example.com, writes
- *     a.ts (a1 a2 blank a3), b.ts (b1 b2) and c.ts (c1)
- *  2  Grace replaces a2 and adds g2 (a.ts), adds g3-g5 (b.ts) and g6 (c.ts)
- *  3  Grace indents a3, which ignoring whitespace leaves to Ada
- *  4  Dependabot adds d1 to c.ts
- * a.ts: Ada 2, Grace 2; b.ts: Ada 2, Grace 3; c.ts: Ada 1, Grace 1, Dependabot 1.
- */
 const commitHistory = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit(
@@ -76,9 +67,6 @@ const dependabotOwner = {
   kind: "bot",
 } as const;
 
-// A textconv filter that exits non-zero makes `git blame` fail for the files
-// the attributes route to it, while `git log` never runs it. A missing blob
-// would not do: git then reports the path as absent from HEAD, the benign case.
 const makeBlameFailFor = (repo: TempRepository, file: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -173,7 +161,6 @@ layer(analyzeServices)("analyze --blame files git cannot blame", (it) => {
       yield* setNow;
       const repo = yield* makeTempRepository;
       yield* commitHistory(repo);
-      // Staged only: src/e.ts is in the universe but not at HEAD.
       yield* repo.git("mv", "src/c.ts", "src/e.ts");
 
       const report = yield* analyze(analyzeOptionsFor(repo, { blame: true }));

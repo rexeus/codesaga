@@ -4,7 +4,6 @@ const PAD_X = 2;
 const PAD_TOP = 7;
 const PAD_BOTTOM = 5;
 
-/** A sparkline in pixels of its own box: the filled history, its line, the emphasised recent part and the last point. */
 export type Sparkline = {
   readonly size: Size;
   readonly area: string;
@@ -21,11 +20,6 @@ const path = (points: readonly (readonly [number, number])[]): string =>
     )
     .join("");
 
-/**
- * Lays `values` out as a sparkline of `size`, lowest value at the bottom and
- * highest at the top, the last `recent` values as their own line. Null for
- * fewer than two values, which have no shape.
- */
 export const layoutSparkline = (
   values: readonly number[],
   size: Size,

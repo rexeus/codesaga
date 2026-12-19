@@ -26,7 +26,6 @@ const LOOKS: Record<Achievement["kind"], { icon: IconName; slot: number }> = {
   "fresh-blood": { icon: "sprout", slot: 3 },
 };
 
-/** What a tier of a tiered achievement counts, as `Tier 3 of 3 · 100+ contributors` says it. */
 const TIER_UNITS: Partial<Record<Achievement["kind"], string>> = {
   "first-commits": "commits",
   community: "contributors",
@@ -34,33 +33,26 @@ const TIER_UNITS: Partial<Record<Achievement["kind"], string>> = {
 
 const ISO_DAY = /\d{4}-\d{2}-\d{2}/gu;
 
-/** The progress toward a threshold: a heading, the figures in words and how full the bar is, 0 to 1. */
 type Progress = {
   readonly heading: string;
   readonly figures: string;
   readonly fraction: number;
 };
 
-/** An achievement as a medallion. */
 export type Medal = {
   readonly kind: Achievement["kind"];
-  /** True for an achievement of the TypeScript deep dive, which the card marks. */
   readonly typescript: boolean;
   readonly title: string;
   readonly icon: IconName;
-  /** The entity class that carries the medallion's color. */
   readonly tint: string;
   readonly reached: boolean;
-  /** Reached with nothing left above it; such a medallion carries a check. */
   readonly complete: boolean;
-  /** The tier pips and their caption, for a tiered achievement that has reached a tier. */
   readonly tiers: {
     readonly total: number;
     readonly reached: number;
     readonly caption: string;
   } | null;
   readonly detail: string;
-  /** The chip of a reached achievement: the day it was reached, or that it holds today. */
   readonly when: { readonly icon: IconName; readonly text: string } | null;
   readonly progress: Progress | null;
 };
@@ -119,11 +111,6 @@ const medalOf = (achievement: Achievement, typescript: boolean): Medal => {
   };
 };
 
-/**
- * The achievements as medallions, the reached ones first and each group in the
- * report's order. `typescript` marks the achievements of the TypeScript deep
- * dive, which the card tags.
- */
 export const medals = (
   achievements: readonly Achievement[],
   typescript = false,
@@ -133,7 +120,6 @@ export const medals = (
     ...achievements.filter(({ reached }) => !reached),
   ].map((achievement) => medalOf(achievement, typescript));
 
-/** The line above the medallions: `5 of 9` in strong type, then `reached · 4 still ahead`. */
 export const achievementSummary = (
   achievements: readonly Achievement[],
 ): { readonly strong: string; readonly rest: string } => {

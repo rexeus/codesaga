@@ -197,7 +197,6 @@ describe("renderAnalysis line owners", () => {
   });
 });
 
-/** The sample report's lines with the territories started at `detail`. */
 const atDetail = (detail: number): ReadonlyArray<string> => {
   const report = sampleReport();
   return renderAnalysis(

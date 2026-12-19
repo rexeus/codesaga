@@ -1,6 +1,5 @@
 import { byId, h } from "./dom.js";
 
-/** One line of a tooltip: the value leads; `key` is the entity class (`c-added`) drawn as a line key. */
 type TooltipRow = {
   readonly label: string;
   readonly value: string;
@@ -10,7 +9,6 @@ type TooltipRow = {
 export type TooltipContent = {
   readonly title: string;
   readonly rows: readonly TooltipRow[];
-  /** A sentence under the rows, such as the rule behind a badge. */
   readonly text?: string;
 };
 
@@ -39,7 +37,6 @@ const place = (tooltip: HTMLElement, x: number, y: number): void => {
   tooltip.style.top = `${Math.max(0, top)}px`;
 };
 
-/** Shows the page's tooltip near a viewport point. Every string is set as text. */
 export const showTooltip = (
   { title, rows, text }: TooltipContent,
   event: { readonly clientX: number; readonly clientY: number },
@@ -58,12 +55,6 @@ export const hideTooltip = (): void => {
   byId(TOOLTIP_ID, HTMLElement).hidden = true;
 };
 
-/**
- * Makes `target` show `content` while the pointer is over it, and, for a
- * focusable target, while it has the keyboard focus: the tooltip then
- * describes the target to assistive technology, and Escape dismisses it
- * without moving the focus.
- */
 export const bindTooltip = (
   target: SVGElement | HTMLElement,
   content: TooltipContent,

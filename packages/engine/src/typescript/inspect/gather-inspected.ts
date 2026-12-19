@@ -1,7 +1,3 @@
-// Owns reading what `inspect` needs of the TypeScript code: the matched files parsed, and the import graph over the files that may import them.
-// Parsing every file of a large repository for one answer costs seconds, so the other files are only scanned as text and the ones that may import a matched file are parsed.
-// Cost: one read of every TypeScript and JavaScript file, a text scan of each, and a parse of the matched files and their candidate importers.
-
 import { Effect } from "effect";
 import type { FileSystem, Path } from "effect";
 
@@ -20,10 +16,8 @@ import { TypeScriptParser } from "../typescript-parser.js";
 import { candidateImporters } from "./candidate-importers.js";
 import type { InspectedTypeScript } from "./inspected-files.js";
 
-/** Files read at once; bounds open file handles. */
 const READ_CONCURRENCY = 16;
 
-/** The sources of the targets and of the files that may import them. */
 const sourcesToParse = (
   root: string,
   scripts: ReadonlyArray<string>,
@@ -47,12 +41,6 @@ const sourcesToParse = (
     ];
   });
 
-/**
- * Reads and parses what the TypeScript and JavaScript files among `matched`
- * need, or returns undefined when none is among them or the parser did not
- * load. Never fails: an unreadable file is not a candidate, and the parser's
- * own failures are its verdicts.
- */
 export const gatherInspectedTypeScript = (
   root: string,
   universe: ReadonlyArray<InventoryFile>,

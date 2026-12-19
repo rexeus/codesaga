@@ -95,7 +95,6 @@ layer(analyzeServices)("analyze contributor status and the overview", (it) => {
           { "src/a.ts": lines("a", 3) },
           { author: ada },
         );
-        // 120 days before now: out of the 90 days, within the expert's 183
         yield* repo.commit(
           "2025-11-10T09:00:00Z",
           { "src/b.ts": lines("b", 2) },

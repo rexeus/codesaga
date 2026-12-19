@@ -1,8 +1,5 @@
-// Owns the constants that decide when a story is notable, reported as `thresholds.stories`.
-// One place, so a rule changes without touching the families that read the facts.
 import { NEW_CONTRIBUTOR_DAYS } from "../contributors/status.js";
 
-/** The rules behind the stories, for the report's `thresholds.stories`. */
 export const STORY_THRESHOLDS = {
   streakMinDays: 7,
   busiestDayMinCommits: 5,

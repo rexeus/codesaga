@@ -1,17 +1,10 @@
-// Owns which TypeScript version a repository declares, because TypeScript 6 turned `strict` on by default.
-// The root manifest names it, directly or through a pnpm catalog; nothing else is read, and a range is never resolved to an installed version.
-
 import { parseJsonc } from "./jsonc.js";
 
-/** The TypeScript the repository declares. */
 export type DeclaredTypeScript = {
-  /** The distinct ranges as written, a catalog entry resolved, the root manifest's first, joined by a comma; null when none is readable. */
   readonly declared: string | null;
-  /** The distinct major versions the ranges name, ascending; empty when none names one, as `latest` does. */
   readonly majors: ReadonlyArray<number>;
 };
 
-/** The first TypeScript major that defaults `strict` to true. */
 export const FIRST_STRICT_BY_DEFAULT_MAJOR = 6;
 
 const NOT_DECLARED: DeclaredTypeScript = { declared: null, majors: [] };
@@ -24,7 +17,6 @@ const stringField = (value: unknown, key: string): string | undefined => {
   return typeof field === "string" ? field : undefined;
 };
 
-/** The `typescript` range in `devDependencies`, `dependencies` or `peerDependencies` of manifest JSON, undefined when none. */
 export const typescriptRangeOf = (manifest: unknown): string | undefined => {
   for (const section of [
     "devDependencies",
@@ -47,11 +39,6 @@ const CATALOG_ENTRY = /^\s+["']?typescript["']?\s*:\s*["']?([^\s"'#]+)/u;
 const TOP_LEVEL_KEY = /^([\w-]+)\s*:/u;
 const CATALOG_NAME_KEY = /^ {2}["']?([^\s"':]+)["']?\s*:\s*$/u;
 
-/**
- * The `typescript` entry of a pnpm catalog in `pnpm-workspace.yaml`: the
- * default catalog for `name` undefined, else the named one under `catalogs`.
- * A line scan, since the file's few shapes do not need a YAML parser.
- */
 const catalogEntry = (
   workspaceYaml: string,
   name: string | undefined,
@@ -96,20 +83,11 @@ const resolveCatalog = (
 
 const VERSION_TOKEN = /\d+(?:\.[\dx*]+)*/gu;
 
-/** The major versions a range names: every version in it, so `^5.9 || ^6.0` names 5 and 6. */
 const majorsOf = (range: string): ReadonlyArray<number> =>
   (range.match(VERSION_TOKEN) ?? []).map((token) =>
     Number(token.split(".")[0]),
   );
 
-/**
- * The TypeScript the root `package.json` text and the workspace manifests
- * declare, in `devDependencies`, `dependencies` or `peerDependencies`,
- * resolving a `catalog:` range through `pnpm-workspace.yaml`. A range that
- * cannot be resolved, and a repository that declares none, is `declared: null`.
- * `manifestRanges` are the ranges as the manifests wrote them, `catalog:`
- * included.
- */
 export const declaredTypeScript = (
   rootPackageJson: string | undefined,
   manifestRanges: ReadonlyArray<string>,

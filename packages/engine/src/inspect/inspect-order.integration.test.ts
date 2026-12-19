@@ -8,14 +8,11 @@ import { makeTempRepository } from "../testing/temp-repository.js";
 import type { TempRepository } from "../testing/temp-repository.js";
 import { inspect } from "./inspect.js";
 
-// Ten distinct lines keep a file similar enough for git to detect a rename
-// after one appended line.
 const tenLines = Array.from(
   { length: 10 },
   (_, index) => `line ${index}\n`,
 ).join("");
 
-/** f.ts is created (A), edited (B), renamed to g.ts (C) and g.ts edited (D), dated as given. */
 const commitRenameChain = (
   repo: TempRepository,
   [a, b, c, d]: readonly [string, string, string, string],

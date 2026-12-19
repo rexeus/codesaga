@@ -11,7 +11,6 @@ import { contributorBadges } from "./contributor-badges.js";
 const CI = [".github/workflows/ci.yml"];
 const SOURCE = ["src/a.ts"];
 
-/** `tooling` commits that change only `paths` and `others` that change source, all in the last month. */
 const mix = (tooling: number, others: number, paths = CI) => [
   ...Array.from({ length: tooling }, (_, i) => commit(daysAgo(1 + i), paths)),
   ...Array.from({ length: others }, (_, i) => commit(daysAgo(11 + i), SOURCE)),

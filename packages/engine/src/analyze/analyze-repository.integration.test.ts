@@ -147,7 +147,6 @@ layer(analyzeServices)("analyze failures", (it) => {
   );
 });
 
-/** Commits on top of HEAD with a raw author time that `git commit` refuses. */
 const commitAtRawTime = (repo: TempRepository, rawDate: string) =>
   Effect.gen(function* () {
     const git = yield* Git.make(repo.directory);

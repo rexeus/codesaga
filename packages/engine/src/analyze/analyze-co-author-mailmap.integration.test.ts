@@ -11,14 +11,12 @@ import { analyze } from "./analyze.js";
 const ada = { name: "Ada Lovelace", email: "ada@example.com" };
 const linus = { name: "Linus", email: "linus@example.com" };
 
-/** Both people have one address that `.mailmap` joins to their main one. */
 const MAILMAP = [
   "Ada Lovelace <ada@example.com> <ada@old.example>",
   "Grace Hopper <grace@example.com> <12+grace@users.noreply.github.com>",
   "",
 ].join("\n");
 
-/** Ada co-authors with her own old address; Linus with Grace's noreply address. */
 const commitPairs = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit("2026-02-01T09:00:00Z", { ".mailmap": MAILMAP });

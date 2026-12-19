@@ -1,5 +1,3 @@
-// Owns which category a contributor badge belongs to and the order the categories appear in.
-// Apart from the rules because the category follows from the kind alone and reads no facts.
 import type { ContributorBadge } from "../report/badges.js";
 
 const CATEGORY_OF: Record<
@@ -30,7 +28,6 @@ const CATEGORY_OF: Record<
   reviewer: "collaboration",
 };
 
-/** The order a person's badges appear in: the card shows the first three, so the order is by category and never by importance. */
 const CATEGORY_ORDER: ReadonlyArray<ContributorBadge["category"]> = [
   "focus",
   "craft",
@@ -39,13 +36,8 @@ const CATEGORY_ORDER: ReadonlyArray<ContributorBadge["category"]> = [
   "journey",
 ];
 
-/** A badge a rule earned, before its category is filed. */
 export type EarnedContributorBadge = Omit<ContributorBadge, "category">;
 
-/**
- * The badges with the category of their kind, ordered by category and, within
- * a category, in the order the rules produced them.
- */
 export const categorized = (
   badges: ReadonlyArray<EarnedContributorBadge>,
 ): ReadonlyArray<ContributorBadge> =>

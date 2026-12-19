@@ -20,7 +20,6 @@ const daysAgo = (days: number, hours = 0): string =>
 
 const user = (login: string) => ({ kind: "User", login });
 
-// Ada's pull request is merged a day after it opened; Grace approved it two hours in. Grace's is still open.
 const pullRequests = [
   {
     number: 1,
@@ -58,13 +57,11 @@ const pullRequests = [
   },
 ];
 
-/** The created search finds both pull requests, the closed search only the merged one. */
 const github = (request: GithubRequest): GithubReply =>
   request.search.includes(" closed:")
     ? searchResult(pullRequests.slice(0, 1))
     : searchResult(pullRequests);
 
-// Real clock: the analysis window is resolved against now, and the commits are dated relative to it.
 describe("codesaga analyze without --github", () => {
   it.live("makes no request without --github, even with a token at hand", () =>
     Effect.gen(function* () {
@@ -131,7 +128,6 @@ describe("codesaga analyze --github report", () => {
           opened: 2,
           merged: 1,
           closedUnmerged: 0,
-          // 24 h to merge, first reviews after 2 h and 24 h
           medianHoursToMerge: 24,
           medianHoursToFirstReview: 13,
           authors: [

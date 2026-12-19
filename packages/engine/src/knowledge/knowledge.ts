@@ -1,7 +1,3 @@
-// Owns the knowledge section: experts, truck factor, islands and orphaned directories.
-// Composes the model and the set and directory descriptions over the full history of the scope.
-// One pass over the commits, then one per reported directory.
-
 import { isoOfEpochSeconds } from "../analyze/analysis-window.js";
 import {
   territoryBadgeInputs,
@@ -46,7 +42,6 @@ import {
   TERRITORY_MIN_FILES,
 } from "./territory-tree.js";
 
-/** The knowledge constants, for the report's `thresholds`. */
 export const KNOWLEDGE_THRESHOLDS = {
   expertRatio: EXPERT_RATIO,
   minDirectoryFiles: MIN_DIRECTORY_FILES,
@@ -54,7 +49,6 @@ export const KNOWLEDGE_THRESHOLDS = {
   orphanedShare: ORPHANED_SHARE,
 };
 
-/** How the territories are cut and recommended, for the report's `thresholds.territories`. */
 export const TERRITORY_THRESHOLDS = {
   minFiles: TERRITORY_MIN_FILES,
   maxDetail: MAX_DETAIL,
@@ -71,21 +65,15 @@ export const TERRITORY_THRESHOLDS = {
 
 type KnowledgeFacts = KnowledgeInput &
   TerritoryInput & {
-    /** Repository-relative scope; "." for the whole repository. */
     readonly scope: string;
-    /** The directories of the scope that hold a package manifest, from `packageRootsOf`. */
     readonly packageRoots: ReadonlyArray<string>;
-    /** A shallow clone cannot tell when a territory was created or who arrived, so it has no `new-territory` or `newcomer-friendly` badge. */
     readonly shallow: boolean;
-    /** The detail to start at, from 1, rounded down; a detail beyond the deepest one means the deepest. The recommended detail when absent, not finite or below 1. */
     readonly detail?: number | undefined;
-    /** The deep dive's figures for the files at the given paths; absent without a deep dive. */
     readonly typescriptOf?:
       | ((paths: ReadonlyArray<string>) => Territory["typescript"])
       | undefined;
   };
 
-/** The requested detail rounded down; the recommended one when it is absent, not finite or below 1. */
 const startDetail = (
   requested: number | undefined,
   recommended: number,
@@ -98,13 +86,10 @@ type ImportStructure = ReturnType<NonNullable<TerritoryInput["importsAt"]>>;
 
 type TerritoriesResult = {
   readonly section: NonNullable<Report["knowledge"]["territories"]>;
-  /** The import structure at the detail the section opens at. */
   readonly imports: ImportStructure["section"] | undefined;
-  /** The territories of the recommended detail with their files and experts, for the contributor badges and the stories. */
   readonly recommended: ReadonlyArray<ReturnType<typeof storyTerritoryOf>>;
 };
 
-/** The detail that suits the team: as deep as expertise keeps changing, within the territories its active contributors allow. */
 const recommendationFor = (facts: KnowledgeFacts, tree: TerritoryTree) =>
   recommendDetail({
     details: Array.from({ length: tree.maxDetail }, (_, index) => ({
@@ -125,7 +110,6 @@ const recommendationFor = (facts: KnowledgeFacts, tree: TerritoryTree) =>
 
 type BadgeInputs = ReturnType<typeof territoryBadgeInputs>;
 
-/** The report's territory: the described one with its date and badges, and its children the same. */
 const reportedTerritory = (
   source: MeasuredTerritory,
   inputs: BadgeInputs,
@@ -208,23 +192,12 @@ const territoriesSection = (
   };
 };
 
-/** The report's knowledge section and the facts about the recommended territories the other sections read. */
 type KnowledgeResult = {
   readonly section: Report["knowledge"];
   readonly recommendedTerritories: TerritoriesResult["recommended"];
-  /** The import structure the territories were annotated with; undefined without a deep dive. */
   readonly imports: TerritoriesResult["imports"];
 };
 
-/**
- * Finds who knows the universe files and whether they are still around.
- *
- * `commits` are the classified commits of the scope over the full history,
- * newest first, independent of the activity window; `universe` is the scope's
- * files. Only humans are experts. Returns every directory and every territory of
- * every detail, each territory with its badges; truncating for output belongs to
- * the caller. `recommendedTerritories` serve the contributor badges and stories.
- */
 export const knowledge = (facts: KnowledgeFacts): KnowledgeResult => {
   const model = knowledgeModel(facts);
   const paths = facts.universe.map(({ path }) => path);

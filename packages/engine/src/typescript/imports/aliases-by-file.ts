@@ -1,6 +1,3 @@
-// Owns which `paths` and `baseUrl` apply to a file: those of the config that governs it, else of the nearest config above it, read once per config.
-// A file outside every `include` (a script, a test, an excluded folder) still means `@/util` what its neighbours mean.
-
 import type { LoadedTsconfig } from "../tsconfig/config-file.js";
 import { depthOf } from "../tsconfig/posix-path.js";
 import { aliasesOf } from "./ts-aliases.js";
@@ -12,7 +9,6 @@ const isPlain = ({ path }: LoadedTsconfig): boolean =>
 const isAbove = ({ directory }: LoadedTsconfig, path: string): boolean =>
   directory === "" || path.startsWith(`${directory}/`);
 
-/** The config in the nearest directory above the file, a plain `tsconfig.json` before others, then in path order. */
 const nearestAbove = (
   configs: ReadonlyArray<LoadedTsconfig>,
   path: string,
@@ -26,11 +22,6 @@ const nearestAbove = (
         Number(left.path > right.path) - Number(left.path < right.path),
     )[0];
 
-/**
- * A function from a file's path to the aliases of its governing config
- * (`governingConfigOf` names its path), else of the nearest config above it;
- * undefined when there is none.
- */
 export const aliasesByFile = (
   configs: ReadonlyArray<LoadedTsconfig>,
   governingConfigOf: (path: string) => string | undefined,

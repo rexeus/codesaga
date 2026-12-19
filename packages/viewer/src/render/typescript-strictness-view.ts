@@ -122,11 +122,6 @@ const body = (strictness: Strictness): Node[] => {
   ];
 };
 
-/**
- * The compiler posture: five options, each as the split of governed files by
- * what their config sets. A `tsconfig` that could not be read leaves its
- * files `unknown`, never guessed. The configs follow in a collapsed list.
- */
 export const strictnessCard = (
   strictness: Strictness,
   events: HTMLElement | null,

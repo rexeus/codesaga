@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { planSplit } from "./territory-tree.js";
 import type { SplitContext, TreeTerritory } from "./territory-tree.js";
 
-/** `count` files `<directory>/f0.ts`, `<directory>/f1.ts`, ... */
 const filesIn = (directory: string, count: number): ReadonlyArray<string> =>
   Array.from({ length: count }, (_, index) => `${directory}/f${index}.ts`);
 
@@ -13,7 +12,6 @@ const territoryOf = (
   kind: TreeTerritory["kind"] = "package",
 ): TreeTerritory => ({ path, kind, paths });
 
-/** Every file of the territory is expert-less unless `experts` says whose it is, by folder prefix. */
 const contextOf = (
   totalFiles: number,
   experts: Readonly<Record<string, string>> = {},
@@ -29,7 +27,6 @@ const contextOf = (
 });
 
 describe("planSplit by size", () => {
-  // 40 files of 40: more than 30 files and more than 40% of all files
   const big = [
     ...filesIn("pkg/src", 25),
     ...filesIn("pkg/test", 12),
@@ -51,7 +48,6 @@ describe("planSplit by size", () => {
   });
 
   it("keeps a territory of exactly 40% of the files whole", () => {
-    // 10 of 25 files
     const ten = [...filesIn("pkg/src", 5), ...filesIn("pkg/test", 5)];
 
     expect(planSplit(territoryOf("pkg", ten), contextOf(25))).toBeUndefined();
@@ -61,7 +57,6 @@ describe("planSplit by size", () => {
   });
 
   it("takes a quarter of the files as the bound in between 30 and 150 files", () => {
-    // 60 of 300 files is 20%, below the 40% share; the bound is min(150, max(30, 75)) = 75, and 60 stays under it
     const sixty = [...filesIn("pkg/src", 30), ...filesIn("pkg/test", 30)];
     const eighty = [...filesIn("pkg/src", 40), ...filesIn("pkg/test", 40)];
 
@@ -174,7 +169,6 @@ describe("planSplit of other files and the root package", () => {
 });
 
 describe("planSplit by expertise", () => {
-  // three packages of 10 files in 30: none is big
   const paths = [...filesIn("pkg/src", 5), ...filesIn("pkg/test", 5)];
 
   it("splits folders whose main experts differ and names the two largest of them", () => {
@@ -228,7 +222,6 @@ describe("planSplit by expertise", () => {
   });
 });
 
-/** A context where each file's experts are listed per folder, file by file: `{ "pkg/src": [["ada"], ["ada", "bob"]] }`. */
 const contextOfFiles = (
   totalFiles: number,
   folders: Readonly<Record<string, ReadonlyArray<ReadonlyArray<string>>>>,
@@ -245,14 +238,12 @@ const contextOfFiles = (
 };
 
 describe("planSplit main experts", () => {
-  // three packages of 10 files in 30: none is big
   const paths = [...filesIn("pkg/src", 5), ...filesIn("pkg/test", 5)];
   const ada = ["ada"];
   const bob = ["bob"];
   const both = ["ada", "bob"];
 
   it("has no main expert in a folder where no one is an expert on half the files that have one", () => {
-    // src: bob on 3 of 5 files, ada on 2 -> main bob, 60%; test: ada 2, bob 2, cy 1 -> ada and bob tie on 2 of 5, 40%
     const context = contextOfFiles(30, {
       "pkg/src": [bob, bob, bob, ada, ada],
       "pkg/test": [ada, ada, bob, bob, ["cy"]],
@@ -262,7 +253,6 @@ describe("planSplit main experts", () => {
   });
 
   it("has no main expert in a folder where two people tie for the most files, however many files they cover", () => {
-    // src: ada and bob are both experts on 3 of 5 files, 60% each and tied; test: grace on all
     const context = contextOfFiles(30, {
       "pkg/src": [both, both, both, [], []],
       "pkg/test": Array.from({ length: 5 }, () => ["grace"]),
@@ -272,7 +262,6 @@ describe("planSplit main experts", () => {
   });
 
   it("does not split folders whose main expert is also an expert on half of the other's files", () => {
-    // src: ada on all 5 files, bob on 4; test: bob on all 5, ada on 3 -> both work in both
     const context = contextOfFiles(30, {
       "pkg/src": [both, both, both, both, ada],
       "pkg/test": [both, both, both, bob, bob],
@@ -282,7 +271,6 @@ describe("planSplit main experts", () => {
   });
 
   it("does not split when only one side's main expert works on the other side", () => {
-    // src: ada on all 5 files, bob on 1 (20%); test: bob on all 5, ada on 3 (60%)
     const context = contextOfFiles(30, {
       "pkg/src": [both, ada, ada, ada, ada],
       "pkg/test": [both, both, both, bob, bob],
@@ -292,7 +280,6 @@ describe("planSplit main experts", () => {
   });
 
   it("counts folders that share their people as one circle in the gain", () => {
-    // src: ada; test: grace; docs: linus, with ada an expert on 2 of its 3 files
     const context = contextOfFiles(33, {
       "pkg/src": Array.from({ length: 5 }, () => ada),
       "pkg/test": Array.from({ length: 5 }, () => ["grace"]),
@@ -304,7 +291,6 @@ describe("planSplit main experts", () => {
       context,
     );
 
-    // ada works in docs, so docs and src are one circle, and test is the second
     expect(plan?.reason).toBe("pkg/src and pkg/test have different experts");
     expect(plan?.expertiseGain).toBe(1);
   });

@@ -1,6 +1,5 @@
 import type { Size } from "./plot.js";
 
-/** One week of a contributor's sparkline; `recent` weeks are drawn in the accent. */
 export type WeekBar = {
   readonly x: number;
   readonly y: number;
@@ -12,11 +11,6 @@ export type WeekBar = {
 const MIN_WIDTH = 1.5;
 const MIN_HEIGHT = 3;
 
-/**
- * Lays one thin bar per week out across `size`, scaled to the contributor's
- * own busiest week. Weeks without commits get no bar; every other week gets
- * at least 3 px so a single commit stays visible.
- */
 export const layoutWeeklyBars = (
   weekly: readonly number[],
   size: Size,

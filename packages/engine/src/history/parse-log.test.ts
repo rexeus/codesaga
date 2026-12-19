@@ -19,7 +19,6 @@ type Header = {
   readonly body?: string;
 };
 
-/** One commit's header as `--format` prints it, with its NUL-terminated fields. */
 const header = ({
   sha,
   parents = [],

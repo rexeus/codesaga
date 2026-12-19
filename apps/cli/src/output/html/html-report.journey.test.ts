@@ -30,7 +30,6 @@ const embeddedReport = (html: string) =>
 
 const HOSTILE = "</script><img onerror=alert(1)>";
 
-// Real clock: the analysis window is resolved against now, and the commits are dated relative to it.
 describe("codesaga analyze --html", () => {
   it.live(
     "writes the untruncated report into the dashboard and keeps stdout for --json",
@@ -83,7 +82,6 @@ describe("codesaga analyze --html", () => {
   );
 });
 
-// Not a repository in each case: reading history would end with exit 3, so exit 1 proves the target was checked first.
 const rejectedTargets: ReadonlyArray<{
   readonly name: string;
   readonly out: string;
@@ -124,7 +122,6 @@ describe("codesaga analyze --out", () => {
     "exits 1 naming the missing directory before any history is read",
     () =>
       Effect.gen(function* () {
-        // Not a repository: reading history would end with exit 3, so exit 1 proves the check ran first.
         const cwd = yield* makeTempDirectory;
         const missing = join(cwd, "missing");
 
@@ -183,8 +180,6 @@ describe("the codesaga dashboard file", () => {
   it.live("cannot be broken out of by markup in an author name or a path", () =>
     Effect.gen(function* () {
       const repo = yield* makeGitRepository;
-      // A path cannot hold a slash, so the closing tag is split across a directory and a file.
-      // Git itself strips `<` and `>` from the author name below.
       const directory = "<img onerror=alert(1)>";
       repo.commit(
         3,
@@ -239,9 +234,6 @@ describe("codesaga analyze --html in the browser", () => {
         for (const fifo of [started, release, finished]) {
           execFileSync("mkfifo", [fifo]);
         }
-        // A launcher that keeps the browser in the foreground, as xdg-open's $BROWSER path does.
-        // Each step blocks on a FIFO the test controls, so the launcher outlives the command
-        // for exactly as long as the test holds it, however slow the machine is.
         writeFileSync(
           join(bin, "xdg-open"),
           `#!/bin/sh\necho "started $1" > ${started}\nread _ < ${release}\necho survived > ${finished}\n`,
@@ -249,7 +241,6 @@ describe("codesaga analyze --html in the browser", () => {
         chmodSync(join(bin, "xdg-open"), 0o755);
         yield* withPath(`${bin}:${process.env["PATH"] ?? ""}`);
 
-        // A command that waited for the launcher would never return: it is blocked on `started`.
         const result = yield* journey({
           args: ["analyze", "--html"],
           cwd: repo.root,

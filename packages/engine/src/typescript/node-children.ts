@@ -1,7 +1,3 @@
-// Owns which properties of each ESTree node type hold child nodes, so that a walk reads those and no others.
-// The table is oxc-parser's `visitorKeys` plus `Program.hashbang`, which its visitor skips. `node-children.test.ts` holds it to the installed parser: a parser release that adds a child property fails there until the table follows. A node type that is not in the table is walked by enumerating its properties.
-
-/** One line per node type: the type, then the properties that hold child nodes, in the order the parser makes them. */
 const TABLE = `
 DebuggerStatement
 EmptyStatement
@@ -171,7 +167,6 @@ TSUnionType types
 Hashbang
 `;
 
-/** The child properties of each node type the table knows, in walk order; a type without any is a leaf. */
 export const CHILD_KEYS: ReadonlyMap<string, ReadonlyArray<string>> = new Map(
   TABLE.trim()
     .split("\n")

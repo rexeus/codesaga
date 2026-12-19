@@ -1,6 +1,3 @@
-// Owns searching a repository's pull requests through GitHub's GraphQL search.
-// Two searches, pull requests created and pull requests closed since a date, are merged by number and capped.
-// A search that matched more than it returned, or a pull request with more reviews than were fetched, is reported, never silently dropped.
 import { Effect, Schema } from "effect";
 import type { HttpClient } from "effect/http";
 
@@ -13,7 +10,6 @@ import type {
 import { graphql } from "./graphql.js";
 import type { GithubSource } from "./source.js";
 
-/** Pull requests fetched at most; GitHub's search returns no more than 1,000 per query anyway. */
 const MAX_PULL_REQUESTS = 1000;
 const PAGE_SIZE = 100;
 const MAX_REVIEWS = 100;
@@ -73,7 +69,6 @@ const SearchData = Schema.Struct({
 type Node = typeof PullRequestNode.Type;
 type Page = typeof SearchData.Type.search;
 
-/** The login as the report names it: a bot carries `[bot]`, a deleted account is `ghost`. */
 const loginOf = (actor: typeof Actor.Type): string => {
   if (actor === null) {
     return "ghost";
@@ -100,16 +95,12 @@ const recordOf = (node: Node): PullRequestRecord => ({
   ),
 });
 
-/** What the searches found so far, by pull request number, and what they could not give. */
 type Found = {
   readonly pulls: ReadonlyMap<number, PullRequestRecord>;
-  /** More pull requests matched than were kept. */
   readonly truncated: boolean;
-  /** Some kept pull request has more reviews than were fetched. */
   readonly reviewsTruncated: boolean;
 };
 
-/** Adds a page's pull requests until the cap; one more new pull request than fits marks the result truncated. */
 const absorb = (found: Found, nodes: Page["nodes"]): Found => {
   const pulls = new Map(found.pulls);
   let { truncated, reviewsTruncated } = found;
@@ -129,17 +120,12 @@ const absorb = (found: Found, nodes: Page["nodes"]): Found => {
 
 type Failure = GithubRateLimited | GithubRequestFailed | GithubTokenRejected;
 
-/** Where a search stands: what all searches found, the next page's cursor, and how many results this search returned so far. */
 type Progress = {
   readonly found: Found;
   readonly cursor: string | null;
   readonly seen: number;
 };
 
-/**
- * Pages through one search. The last page compares the results returned with
- * `issueCount`, how many GitHub matched.
- */
 const collect = (
   source: GithubSource,
   search: string,
@@ -174,20 +160,8 @@ const collect = (
     }),
   );
 
-/** GitHub accepts a date-time to the second. */
 const toSearchTime = (iso: string): string => iso.replace(/\.\d+Z$/u, "Z");
 
-/**
- * Searches the repository's pull requests created, and those closed (merged or
- * not), since `since` (ISO 8601), merged by number, newest activity first,
- * 100 per request, each with its first 100 reviews. `truncated` says more
- * pull requests matched than are returned (the cap is 1,000, which is also
- * all GitHub's search returns); `reviewsTruncated` says some pull request has
- * more reviews than were fetched.
- *
- * Fails with `GithubRateLimited`, `GithubTokenRejected` and
- * `GithubRequestFailed` as `graphql` does.
- */
 export const searchPullRequests = (
   source: GithubSource,
   since: string,

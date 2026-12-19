@@ -1,4 +1,3 @@
-// Tests only: achievement facts for a quiet repository, so a test states only what makes its achievement pass.
 import { DateTime } from "effect";
 
 import { achievements } from "../achievements/achievements.js";
@@ -7,13 +6,8 @@ import type { ClassifiedCommit } from "../automation/classify.js";
 import type { Achievement } from "../report/achievements.js";
 import { at, classifiedCommit } from "./classified-commit.js";
 
-/** 2026-07-01T00:00:00Z, a Wednesday. */
 const now = DateTime.makeUnsafe("2026-07-01T00:00:00Z");
 
-/**
- * Facts for 2026-07-01 with no commits, 10 files of TypeScript and no tests, a
- * truck factor of 0, and every path counting as code; `overrides` replace any field.
- */
 export const achievementFacts = (
   overrides: Partial<AchievementFacts> = {},
 ): AchievementFacts => ({
@@ -30,7 +24,6 @@ export const achievementFacts = (
   ...overrides,
 });
 
-/** One commit per ISO timestamp for each of `count` steps of `stepMs` from `start`, newest first. */
 export const commitsEvery = (
   start: string,
   stepMs: number,
@@ -44,7 +37,6 @@ export const commitsEvery = (
     }),
   ).toReversed();
 
-/** The achievement of `kind` for quiet facts that `overrides` change. */
 export const achievementOf = (
   kind: Achievement["kind"],
   overrides: Partial<AchievementFacts> = {},
@@ -53,7 +45,6 @@ export const achievementOf = (
     (entry) => entry.kind === kind,
   );
 
-/** A commit at `time` that changes `files`, a path to its added and deleted lines. */
 export const changing = (
   time: string,
   files: Readonly<Record<string, readonly [number, number]>>,

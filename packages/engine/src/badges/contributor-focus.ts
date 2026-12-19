@@ -1,6 +1,3 @@
-// Owns the focus badges: all-rounder, specialist and keeper, which read where a person works.
-// Apart from `contributor-badges.ts` because they need the territories and the head count of the history.
-// Cost: one pass over the contributor's commits plus one lookup per changed path into the territories.
 import { territoryNameOf, percentOf } from "../report/sentences.js";
 import type { BadgeContext } from "./contributor-badge-facts.js";
 import { CONTRIBUTOR_BADGE_THRESHOLDS } from "./contributor-badge-thresholds.js";
@@ -16,7 +13,6 @@ const {
   minCommitsForShare,
 } = CONTRIBUTOR_BADGE_THRESHOLDS;
 
-/** With one contributor in the history there is nobody to set a person against. */
 const isSolo = ({ historyContributors }: BadgeContext): boolean =>
   historyContributors <= 1;
 

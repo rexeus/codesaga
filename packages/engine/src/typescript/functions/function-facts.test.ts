@@ -5,10 +5,8 @@ import { factsOfText } from "../../testing/file-facts.js";
 const functionsOf = (text: string, path = "a.ts") =>
   factsOfText(path, text).functions;
 
-/** Three nested ifs: 1 + 2 + 3. */
 const SIX = "if (a) { if (b) { if (c) {} } }";
 
-/** The inside of a function that has `lines` non-blank lines with its braces, each comment line followed by a blank one. */
 const body = (lines: number): string =>
   Array.from({ length: lines - 2 }, () => "  // x\n\n").join("");
 

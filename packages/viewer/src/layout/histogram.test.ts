@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { layoutHistogram } from "./histogram.js";
 
-// 344 x 190 leaves a 300 x 150 plot (margins: 14 top, 26 bottom, 38 left, 6 right).
 const SIZE = { width: 344, height: 190 };
 
 const bins = [
@@ -29,7 +28,6 @@ describe("layoutHistogram", () => {
   });
 
   it("scales the bars against the tallest bucket, up from the baseline", () => {
-    // the count axis runs 0 to 10 over 150 px
     expect(layout.bars.map(({ bar }) => [bar.y, bar.height])).toEqual([
       [120, 30],
       [0, 150],
@@ -38,7 +36,6 @@ describe("layoutHistogram", () => {
   });
 
   it("marks the bucket that holds the middle file and annotates it with the tallest", () => {
-    // 2 + 10 = 12 of 16 files reaches half in the second bucket
     expect(layout.bars.map(({ median }) => median)).toEqual([
       false,
       true,

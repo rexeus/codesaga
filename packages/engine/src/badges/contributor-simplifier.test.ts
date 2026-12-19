@@ -12,14 +12,12 @@ import { contributorBadges } from "./contributor-badges.js";
 
 type Notable = ReadonlyArray<readonly [name: string, complexity: number]>;
 
-/** `count` functions `f0`, `f1`, ... of `complexity`, starting at `first`. */
 const functions = (count: number, complexity: number, first = 0): Notable =>
   Array.from({ length: count }, (_, index) => [
     `f${first + index}`,
     complexity,
   ]);
 
-/** One commit that changes a file from `before` to `after` functions. */
 const simplifying = (
   before: { count: number; notable: Notable },
   after: { count: number; notable: Notable },
@@ -32,7 +30,6 @@ const simplifying = (
     ),
   ]);
 
-/** Ten functions of which five share the name `f10`. */
 const twins = (complexity: number): Notable => [
   ...functions(5, complexity),
   ...functions(5, complexity, 10).map(([, value]): [string, number] => [

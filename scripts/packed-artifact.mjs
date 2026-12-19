@@ -1,12 +1,9 @@
-// What the packed `codesaga` tarball may contain.
 import { execFileSync } from "node:child_process";
 
 import { expectPackedLegalFiles } from "./packed-legal-files.mjs";
 import { pinnedParserVersion, valueAt } from "./parser-dependency.mjs";
 
 /**
- * Checks what the tarball ships: the bundle, the legal files, absolute README
- * links, and a manifest whose only dependency is the pinned `oxc-parser`.
  * @param {string} tarball
  * @param {string} repository the workspace root
  */
@@ -32,8 +29,6 @@ export const expectBundledArtifact = (tarball, repository) => {
   if (required.some((file) => !files.includes(file)) || unexpected.length > 0) {
     throw new Error(`Unexpected package contents:\n${files.join("\n")}`);
   }
-  // npm resolves relative links against the package directory, where the
-  // repository's docs do not exist; the packed README must link absolutely.
   const packedReadme = execFileSync(
     "tar",
     ["-xOzf", tarball, "package/README.md"],

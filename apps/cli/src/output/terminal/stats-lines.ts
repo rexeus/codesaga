@@ -1,5 +1,3 @@
-// Owns the stats block of the `analyze` view: size, tests, file length, churn, complexity and style in three lines.
-// Numbers only; no path or name from git appears here, so nothing needs escaping.
 import type { Report } from "@codesaga/engine";
 
 import { count, plural, share } from "./format.js";
@@ -8,10 +6,8 @@ import type { Style } from "./style.js";
 
 const SEPARATOR = " · ";
 
-/** A number with at most one decimal: `3`, `2.5`. */
 const figure = (value: number): string => count(Math.round(value * 10) / 10);
 
-/** `2 spaces`, `tabs`, or `no indentation` when no line is indented. */
 const indentation = ({ indent }: Report["stats"]["style"]): string => {
   if (indent.tabsShare === 0 && indent.spacesShare === 0) {
     return "no indentation";
@@ -21,7 +17,6 @@ const indentation = ({ indent }: Report["stats"]["style"]): string => {
     : plural(indent.width, "space");
 };
 
-/** The stats of the repository as a labelled block; one line without code files. */
 export const statsLines = (
   { stats }: Report,
   style: Style,

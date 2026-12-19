@@ -1,12 +1,8 @@
-// Owns finding the source file a workspace package's name, with or without a subpath, stands for.
-// A name that maps to nothing found stays unresolved; the manifest's targets are read by `sourceOfTargets`.
-
 import type { PackageManifest } from "../ecosystem/read-manifests.js";
 import { directoryOf } from "../tsconfig/posix-path.js";
 import { manifestTargets } from "./manifest-targets.js";
 import { sourceOfTargets } from "./package-targets.js";
 
-/** What a workspace package is: where its manifest lies and what the manifest says. */
 type Package = {
   readonly directory: string;
   readonly entry: PackageManifest["entry"];
@@ -37,7 +33,6 @@ const entryOf = (
     : sourceOfTargets(directory, [`./${subpath}`, `./src/${subpath}`], has);
 };
 
-/** The packages by name; where two manifests share a name the one with the shortest path wins, then the first in path order. */
 const packagesOf = (
   manifests: ReadonlyArray<PackageManifest>,
 ): ReadonlyMap<string, Package> => {
@@ -55,13 +50,6 @@ const packagesOf = (
   return packages;
 };
 
-/**
- * Resolves a workspace package: `resolve(name, subpath)` is the source file of
- * the package called `name` that `subpath` (without a leading slash, empty
- * for the package itself) stands for. Undefined for a name that is no
- * workspace package and for one whose manifest maps the subpath to nothing
- * found. `has` says which repository files exist.
- */
 export const workspaceResolver = (
   manifests: ReadonlyArray<PackageManifest>,
   has: (path: string) => boolean,

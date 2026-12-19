@@ -1,5 +1,3 @@
-/* The Deep dive: TypeScript section, part two: functions, the import map and folded cards. */
-/* Functions and hotspots. */
 .ts-stack .fnlist {
   display: flex;
   flex-direction: column;
@@ -90,7 +88,6 @@
   font-size: 11.5px;
 }
 
-/* The import map. */
 .ts-stack .edges {
   display: flex;
   flex-direction: column;
@@ -261,7 +258,6 @@
   font-size: 13px;
 }
 
-/* A card that folds, and the grid the folded cards sit in. */
 .ts-stack .fold-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

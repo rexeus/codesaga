@@ -1,6 +1,3 @@
-// Owns the craft badges: tidier, tester, documenter and toolsmith, which read what a person's commits change.
-// Apart from `contributor-badges.ts` because they judge changed paths, by kind, rather than territories or times.
-// Cost: a pass over the contributor's commits per rule.
 import type { ClassifiedCommit } from "../automation/classify.js";
 import { isActiveWithin } from "../contributors/activeness.js";
 import { countCodeLines } from "../history/history.js";
@@ -66,11 +63,6 @@ export const documenter = ({ commits }: BadgeContext) => {
 const touchesOnlyTooling = ({ changes }: ClassifiedCommit): boolean =>
   changes.every(({ path }) => isToolingPath(path));
 
-/**
- * At least `toolsmithShare` of the person's human commits of the last
- * `recentWindowDays` days change only tooling files, from `toolsmithMinCommits`
- * commits that change anything. Agent-assisted commits are the agent's work.
- */
 export const toolsmith = ({ commits, now }: BadgeContext) => {
   const own = commits.filter(
     ({ class: commitClass, time, changes }) =>

@@ -6,12 +6,6 @@ import { REPORT_ELEMENT_ID, serializeReport } from "./embedded-report.js";
 const escapeHtmlText = (text: string): string =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-/**
- * The complete viewer page for `report`, as one self-contained HTML document:
- * styles, script and data are inline, and a content security policy forbids
- * loading anything from the network.
- * The report is embedded whole; the page renders every name and path as text.
- */
 export const renderReportHtml = (report: Report): string => `<!doctype html>
 <html lang="en">
 <head>

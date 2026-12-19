@@ -4,7 +4,6 @@ import { factsWith } from "../../testing/file-facts.js";
 import type { ParsedFile } from "../parsed-file.js";
 import { complexityAndChangeOf } from "./complexity-and-change.js";
 
-/** A parsed file whose hardest function scores `hardest`; 0 means one trivial function. */
 const file = (path: string, hardest: number): ParsedFile => ({
   path,
   lines: 100,

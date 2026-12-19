@@ -1,5 +1,3 @@
-// Owns counting the idioms of one file: one walk for the nodes anywhere, and one look at the top-level statements.
-
 import type { Statement } from "@oxc-project/types";
 
 import { declarationOf } from "../node-guards.js";
@@ -17,11 +15,6 @@ import { exportedNames } from "./idiom-syntax.js";
 const isFunctionValue = (type: string | undefined): boolean =>
   type === "ArrowFunctionExpression" || type === "FunctionExpression";
 
-/**
- * Counts what a top-level statement exports. Only top-level statements are
- * read, so the `export` of a member of a `namespace` is not an export of the
- * module.
- */
 const countExports = (statement: Statement, counts: IdiomCounts): void => {
   if (statement.type === "ExportDefaultDeclaration") {
     counts.defaultExports += 1;
@@ -34,7 +27,6 @@ const countExports = (statement: Statement, counts: IdiomCounts): void => {
   }
 };
 
-/** Counts the classes, functions and arrow constants declared at the top of the file's program. */
 const countTopLevel = (
   { program }: ParsedSource,
   counts: IdiomCounts,
@@ -57,7 +49,6 @@ const countTopLevel = (
   }
 };
 
-/** Counts idiom facts over one walk and the file's top-level statements. */
 export const idiomCollector = (): FactsCollector<IdiomFacts> => {
   const counts = noIdioms();
   return {

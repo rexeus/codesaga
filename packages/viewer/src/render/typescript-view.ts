@@ -129,12 +129,6 @@ const imports = ({ imports: graph }: TypeScriptDeepDive): HTMLElement[] =>
         fileGraphCard(graph),
       ];
 
-/**
- * The Deep dive: TypeScript section, or null when the report has no
- * `deepDives.typescript`. A parser that did not load leaves only the
- * coverage card; otherwise every block the report carries gets its cards, in
- * the order of type safety, functions, imports and the folded facts.
- */
 export const renderTypeScript = (report: Report): HTMLElement | null => {
   const deepDive = report.deepDives?.typescript;
   if (deepDive === undefined) {

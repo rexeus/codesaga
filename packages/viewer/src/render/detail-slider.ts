@@ -46,20 +46,11 @@ const recommendation = (
     ),
   );
 
-/** The detail control and the way to move it from outside. */
 export type DetailSlider = {
   readonly element: HTMLElement;
-  /** Moves the slider to the detail at `index`, as if the reader had; `onSelect` follows. */
   readonly select: (index: number) => void;
 };
 
-/**
- * The detail control: a slider over the details with a labelled stop each, the
- * recommendation and a button that jumps to it. The slider is a native range
- * input, so the arrow keys, Home and End work; `onSelect` gets the chosen
- * detail's index on every change, and once for `start`. A single detail has
- * nothing to choose, so only the recommendation shows.
- */
 export const detailSlider = (
   territories: Territories,
   start: number,

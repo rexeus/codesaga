@@ -39,7 +39,6 @@ describe("edgeRows", () => {
       typeOnlyFraction: 6 / 64,
       typeOnly: "6 types only",
     });
-    // 31 of 64
     expect(rows[1]?.fraction).toBeCloseTo(31 / 64, 6);
   });
 

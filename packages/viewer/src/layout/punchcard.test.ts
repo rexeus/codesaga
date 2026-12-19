@@ -2,8 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { layoutPunchcard } from "./punchcard.js";
 
-// A 278 px chart has a 234 px plot (38 px left, 6 px right margin): 9.75 px
-// cells. 4 commits are a fifth of 20 (level 1) and 16 are four fifths (level 4).
 const WIDTH = 278;
 
 const punchcard = (cells: Record<string, number>): number[][] =>

@@ -1,12 +1,8 @@
-// Owns what the import edges say of any one territory, whatever its detail: how many territories of the map it imports, how many import it, and whether a file cycle leaves it.
-// A territory of the map is judged against the others; a territory above or below the map's detail is judged against the map's territories it shares no file with.
-
 import type { TerritoryImports } from "../../report/typescript-imports.js";
 import type { FileCycles } from "./file-cycles.js";
 import type { ImportGraph } from "./import-graph.js";
 import type { Assignment } from "./territory-assignment.js";
 
-/** For each node, the territories of the production files it imports and the ones that import it. */
 const neighboursOf = (
   graph: ImportGraph,
   { of }: Assignment,
@@ -35,7 +31,6 @@ const neighboursOf = (
   return { imports, importedBy };
 };
 
-/** The component of each node among the cycles by value edges, -1 for a node in none, and the size of each. */
 const cycleMembership = (
   graph: ImportGraph,
   { value }: FileCycles,
@@ -52,12 +47,6 @@ const cycleMembership = (
   return { of, sizes: value.map((component) => component.length) };
 };
 
-/**
- * A function from the universe paths of a territory to what the import graph
- * says of it: undefined when none of them is a file of the graph. A territory
- * is in a cycle when a cycle by value edges has a file in it and a file out of
- * it, which a self-import alone does not make.
- */
 export const territoryImportsOf = (
   graph: ImportGraph,
   assignment: Assignment,

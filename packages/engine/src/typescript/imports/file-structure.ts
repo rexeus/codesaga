@@ -1,6 +1,3 @@
-// Owns the file-level figures of the import graph: its size, the specifiers that were not resolved, fan-in and fan-out, and the cycles.
-// Production files and their edges only: a test imports production code by design, so it would swamp every figure.
-
 import type { Imports } from "../../report/typescript-imports.js";
 import { ratioOf } from "../../stats/measures.js";
 import { cyclesFigures } from "./file-cycles.js";
@@ -27,7 +24,6 @@ const median = (values: ReadonlyArray<number>): number => {
     : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2;
 };
 
-/** How many production files each production file imports and is imported by, self-imports left out. */
 const fansOf = (
   graph: ImportGraph,
 ): { readonly fanIn: Array<number>; readonly fanOut: Array<number> } => {
@@ -85,10 +81,6 @@ const edgesOf = (graph: ImportGraph): Imports["files"]["edges"] => {
   return { value, typeOnly, tests };
 };
 
-/**
- * The file-level block over `graph` and its `cycles`; `spanOf` counts the
- * territories a list of paths lies in.
- */
 export const fileStructureOf = (
   graph: ImportGraph,
   cycles: FileCycles,

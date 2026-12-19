@@ -1,4 +1,3 @@
-// Owns what each gate measures in a report and how a measurement meets its limit.
 import { aiShareOf } from "@codesaga/engine";
 import type { Report } from "@codesaga/engine";
 
@@ -7,7 +6,6 @@ import { GATE_NAMES } from "./gate-limits.js";
 import type { GateLimits, GateName } from "./gate-limits.js";
 
 type Gate = {
-  /** `min` gates need at least the limit, `max` gates at most the limit. */
   readonly bound: "min" | "max";
   readonly subject: string;
   readonly measure: (report: Report) => number;
@@ -74,12 +72,6 @@ const reasonFor = (
   return `${gate.subject}: ${gate.format(actual)}, ${comparison} ${gate.format(threshold)}`;
 };
 
-/**
- * Measures `report` against every configured limit, in the fixed order of
- * `GATE_NAMES`. A limit of `undefined` skips its gate. A measurement exactly
- * at its limit passes. The agent share counts agent and agent-assisted commits
- * of the window against all its commits, rounded to 4 decimals.
- */
 export const evaluateGates = (
   report: Report,
   limits: GateLimits,

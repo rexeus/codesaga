@@ -65,8 +65,6 @@ describe("achievements", () => {
 });
 
 describe("achievements in a shallow clone", () => {
-  // The oldest commits are missing: a milestone's day could be earlier, and
-  // nothing that reads who started when can be told.
   const commits = [
     ...commitsEvery("2026-02-01T09:00:00Z", DAY, 30, (index) => ({
       author: { name: `P${index}`, email: `p${index}@example.com` },

@@ -28,9 +28,6 @@ const checkJson = (repo: GitRepository, ...flags: ReadonlyArray<string>) =>
     };
   });
 
-// The team project has a truck factor of 2 (Ada and Grace each carry one of two files),
-// two contributors active in 90 days, and 1 of its 5 commits co-authored by an agent.
-// Real clock: the commits are dated relative to now.
 describe("codesaga check when gates pass", () => {
   it.live("exits 0 and lists every gate when all pass", () =>
     Effect.gen(function* () {

@@ -230,7 +230,6 @@ describe("flagEventsOf over a renamed base config", () => {
           ],
         },
         {
-          // The base is renamed and the child follows it in the same commit.
           time: at("2024-02-05"),
           changes: [
             change("tsconfig.base.json", undefined, "base"),

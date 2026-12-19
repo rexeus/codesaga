@@ -11,7 +11,6 @@ import { territoryBadges } from "./territory-badges.js";
 
 const quiet = quietTerritory();
 
-/** A tenth of the repository's files among ten siblings, unremarkable in every respect the badges compare. */
 const territory = (
   code: Partial<CodeFacts>,
   siblings: Partial<SiblingFacts> = {},
@@ -30,7 +29,6 @@ describe("heavyweight", () => {
   });
 
   it("is earned by a median file of 400 lines and not by 399", () => {
-    // 10% of a larger repository, so only the long files count
     const large = { ...repositoryCode, codeLines: 20_000 };
     const outweighing = { codeLines: 2_000 };
 
@@ -62,7 +60,6 @@ describe("heavyweight", () => {
 
 describe("heavyweight among siblings", () => {
   it("needs twice the fair share among its siblings, not only the repository share", () => {
-    // 4 siblings hold 5,000 lines: the fair share is 25%, twice that is 50% or 2,500 lines
     const four = { count: 4, codeLines: 5_000 };
 
     expect(heavyweight(territory({ codeLines: 2_500 }, four))).toBeDefined();
@@ -81,7 +78,6 @@ describe("heavyweight among siblings", () => {
   });
 
   it("does not badge a territory that is big among its siblings but small in the repository", () => {
-    // 75% of the code lines of three siblings, but 15% of the repository and a median file of 100 lines
     expect(
       heavyweight(
         territory({ codeLines: 1_500 }, { count: 3, codeLines: 2_000 }),
@@ -114,11 +110,9 @@ describe("hotspot", () => {
   });
 
   it("needs twice the fair share among its siblings", () => {
-    // 5 siblings hold 10,000: the fair share is 20%, twice that is 40% or 4,000, and 25% of the repository is 5,000
     const five = { count: 5, revisionLines: 10_000 };
 
     expect(hotspot(territory({ revisionLines: 5_000 }, five))).toBeDefined();
-    // 25% of the repository but only 2,000 of 6,000 (33%) among 4 siblings, whose fair share doubles to 50%
     expect(
       hotspot(
         territory(
@@ -165,7 +159,6 @@ describe("churning", () => {
 
 describe("churning among siblings", () => {
   it("needs 1.5 times the median of its siblings, not only the repository's median", () => {
-    // 6 revisions against a sibling median of 4 is 1.5 times, and 5.9 is not
     expect(
       churning(territory({ medianRevisions: 6 }, { medianRevisions: 4 })),
     ).toBeDefined();
@@ -214,7 +207,6 @@ describe("deeplyNested", () => {
 
 describe("deeplyNested among siblings", () => {
   it("needs 1.5 times the median of its siblings, not only the repository's levels", () => {
-    // 1.5 levels against a sibling median of 1 is 1.5 times, and 1.49 is not
     expect(
       deeplyNested(
         territory({ complexityPerLine: 1.5 }, { complexityPerLine: 1 }),

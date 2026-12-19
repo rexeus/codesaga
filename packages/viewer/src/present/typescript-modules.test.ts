@@ -7,7 +7,6 @@ const modules = sampleBlock("modules");
 
 describe("moduleSegments", () => {
   it("splits the files by module system, with those that use both apart", () => {
-    // 312 ESM and 9 CommonJS files, 2 of them both, of 338
     expect(moduleSegments(modules)).toEqual([
       { label: "ES modules", files: 310, entity: "slot-1" },
       { label: "Both", files: 2, entity: "slot-3" },

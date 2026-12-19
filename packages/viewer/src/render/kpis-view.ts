@@ -107,6 +107,5 @@ const card = ({ label, value, unit, trend, foot }: KeyFigure): HTMLElement =>
     ),
   );
 
-/** The four key figures under the header: commits, active contributors, lines of code and the truck factor. */
 export const renderKeyFigures = (report: Report): HTMLElement =>
   h("ul", "kpis", ...keyFigures(report).map((figure) => card(figure)));

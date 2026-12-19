@@ -3,23 +3,19 @@ import type { Report } from "@codesaga/engine";
 import { formatCount } from "./format.js";
 import type { IconName } from "./icons.js";
 
-/** One part of the commits' authorship bar, with the entity class of its color. */
 type AuthorshipPart = {
   readonly label: string;
   readonly count: number;
   readonly entity: string;
 };
 
-/** A detected bot or agent and what it did. */
 type ToolView = {
   readonly name: string;
   readonly kind: "agent" | "bot";
   readonly icon: IconName;
-  /** `370 authored`, `180 assisted`, or both joined by a dot. */
   readonly counts: string;
 };
 
-/** The Bots & Agents card: who wrote the commits, and which tools took part. */
 export type BotsCard = {
   readonly parts: readonly AuthorshipPart[];
   readonly tools: readonly ToolView[];
@@ -28,10 +24,6 @@ export type BotsCard = {
 const counted = (count: number, verb: string): string[] =>
   count === 0 ? [] : [`${formatCount(count)} ${verb}`];
 
-/**
- * The card's content, or null when the history shows no bot or agent, so a
- * repository without automation shows no card at all.
- */
 export const botsCard = ({ automation }: Report): BotsCard | null => {
   const { human, agentAssisted, agent, bot } = automation.totals;
   if (automation.tools.length === 0 && agent + bot === 0) {

@@ -26,17 +26,6 @@ const dependabot = {
   email: "49699333+dependabot[bot]@users.noreply.github.com",
 };
 
-/**
- * Eight commits by three humans and Dependabot:
- *  1  Mon 01-05 09:00Z  Ada     adds src/a.ts (10 lines), a lockfile and .mailmap
- *  2  Tue 01-06 10:00+02:00  Ada, old email   appends 2 lines to src/a.ts
- *  3  Tue 02-03 23:30-05:00  Grace  adds src/b.ts (5 lines)
- *  4  Tue 02-10 12:00Z  Dependabot  changes the lockfile
- *  5  Mon 03-02 12:00Z  Grace  appends 3 lines to src/b.ts, co-authored by Claude
- *  6  Tue 03-03 12:00Z  Linus  renames src/a.ts to src/core.ts
- *  7  Wed 03-04 12:00Z  Linus  appends 1 line to src/core.ts
- *  8  Thu 03-05 12:00Z  Grace  appends 1 line to src/b.ts
- */
 const commitUntilDependabot = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit(
@@ -197,7 +186,6 @@ layer(analyzeServices)("analyze automation", (it) => {
           lastCommitAt: "2026-03-05T12:00:00.000Z",
           active: true,
           areas: [{ path: "src", commits: 3 }],
-          // the week of Monday 2026-02-02 once, the week of 2026-03-02 twice; now is Tuesday 2026-03-10
           weekly: [...zeros(46), 1, 0, 0, 0, 2, 0],
           status: "new",
           badges: graceBadges,
@@ -244,7 +232,6 @@ layer(analyzeServices)("analyze weeks and punch card", (it) => {
             ["2026-03", 4, 2],
           ],
         );
-        // [weekday, hour, commits] of every non-empty cell; the Dependabot commit is not people's rhythm
         assert.deepStrictEqual(
           punchcard.flatMap((row, weekday) =>
             row.flatMap((count, hour) =>
@@ -315,7 +302,6 @@ layer(analyzeServices)("analyze since and scope", (it) => {
           analyzeOptionsFor(repo, { scope: "src/core.ts" }),
         );
 
-        // the file was src/a.ts when Ada created and edited it
         assert.strictEqual(report.window.commits, 4);
         assert.strictEqual(report.repository.scope, "src/core.ts");
         assert.deepStrictEqual(

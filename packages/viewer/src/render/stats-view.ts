@@ -153,11 +153,6 @@ const styleCard = (rows: readonly StyleRow[]): HTMLElement =>
     h("div", "srows", ...rows.map((row) => styleRow(row))),
   );
 
-/**
- * The code in numbers: file length, revisions and complexity as histograms,
- * the languages, tests against code, the most changed files, and the style and
- * habits. Facts only; nothing is graded or ranked.
- */
 export const renderStats = (report: Report): HTMLElement => {
   const { stats } = report;
   if (!hasStats(stats)) {

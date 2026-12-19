@@ -115,7 +115,6 @@ const card = (story: StoryCard): HTMLElement =>
     h("div", "ev", story.evidence),
   );
 
-/** The strip of notable facts the engine found; null when the report has none, so the section disappears. */
 export const renderStories = (report: Report): HTMLElement | null => {
   const cards = storyCards(report);
   if (cards.length === 0) {

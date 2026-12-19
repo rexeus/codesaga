@@ -25,17 +25,11 @@ const moreChip = ({
   return element;
 };
 
-/**
- * The badges of a card as achievement chips: a glyph, the label, and the rule
- * behind it as a tooltip that the keyboard can reach too. Names and evidence
- * are set as text.
- */
 export const badgeChips = ({ chips, more }: BadgeRow): HTMLElement[] => [
   ...chips.map((badge) => chip(badge)),
   ...(more === null ? [] : [moreChip(more)]),
 ];
 
-/** Every badge with the rule behind it written out beside it, for a place with room. */
 export const badgeList = (badges: readonly BadgeChip[]): HTMLElement =>
   h(
     "div",

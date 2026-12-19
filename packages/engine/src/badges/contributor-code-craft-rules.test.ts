@@ -10,7 +10,6 @@ import {
 } from "../testing/craft-commits.js";
 import { contributorBadges } from "./contributor-badges.js";
 
-/** A commit that deletes `count` top-level functions from `path`, which had 30. */
 const deleting = (day: number, count: number, path = "src/a.ts") =>
   commitOf(day, [
     change(

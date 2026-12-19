@@ -1,31 +1,20 @@
-// Owns the per-person and per-file facts the expertise model reads from the classified history.
-// Only human and agent-assisted commits create people; bot and agent commits never do.
-// One pass over the commits, limited to the paths that matter.
-
 import { isContributorCommit } from "../automation/classify.js";
 import type { ClassifiedCommit } from "../automation/classify.js";
 
-/** A person who can be an expert, over the whole history of the scope. */
 export type Human = {
-  /** Mailmap-normalized, lowercased; the identity. */
   readonly email: string;
   readonly name: string;
-  /** Human and agent-assisted commits. */
   readonly commits: number;
-  /** Time of the last such commit, in seconds since the epoch. */
   readonly lastTime: number;
 };
 
-/** What one person did to one file. */
 export type Contribution = {
   readonly email: string;
   readonly adds: number;
   readonly firstAuthor: boolean;
-  /** Time of the last commit to the file, in seconds since the epoch. */
   readonly lastTime: number;
 };
 
-/** The people behind the human and agent-assisted commits, keyed by email. */
 export const humansOf = (
   commits: ReadonlyArray<ClassifiedCommit>,
 ): ReadonlyMap<string, Human> => {
@@ -64,13 +53,6 @@ const tally = (
   tallies.set(path, byPerson);
 };
 
-/**
- * What each human did to each of `paths`, in the file's current life only: a
- * path deleted and created again gives the old file's work no credit.
- * `commits` run newest first, so the last commit seen for a path is its
- * oldest: its author is the first author unless a bot or an agent wrote it,
- * in which case nobody is.
- */
 export const contributionsByFile = (
   commits: ReadonlyArray<ClassifiedCommit>,
   paths: ReadonlySet<string>,

@@ -45,7 +45,6 @@ const title = (text: string): HTMLElement => h("div", "ptitle", text);
 const pane = (...content: readonly (HTMLElement | null)[]): HTMLElement =>
   h("div", "pane", ...present(content));
 
-/** The line that sends the reader to the detail at which a territory splits. */
 const showLater = (
   view: TerritoryView,
   controls: TreeControls,
@@ -93,7 +92,6 @@ const subHead = (view: TerritoryView, controls: TreeControls): HTMLElement =>
     }),
   );
 
-/** The reason a territory splits and a small card for each territory inside it. */
 const childList = (view: TerritoryView, controls: TreeControls): HTMLElement =>
   h(
     "div",
@@ -113,7 +111,6 @@ const childList = (view: TerritoryView, controls: TreeControls): HTMLElement =>
     ),
   );
 
-/** The small card of a territory inside another: its experts, badges, optional stats and the territories inside it. */
 const subTerritory = (
   view: TerritoryView,
   controls: TreeControls,
@@ -159,7 +156,6 @@ const badgesPane = (view: TerritoryView): HTMLElement[] => [
     : badgeList(view.badges.all),
 ];
 
-/** What an opened card says where its territories inside are not open at this detail. */
 const notSplitNote = (
   view: TerritoryView,
   controls: TreeControls,
@@ -177,7 +173,6 @@ const notSplitNote = (
         `Splits at Detail ${view.node.splitDetail ?? ""}: ${view.node.splitReason ?? ""}`,
       );
 
-/** The body of an opened card: who knows it and its badges beside the territories inside it, or beside the note on why there are none yet. */
 const body = (view: TerritoryView, controls: TreeControls): HTMLElement => {
   const who = whoKnows(view, controls);
   if (splitsAt(view.node, controls.detail)) {
@@ -194,11 +189,6 @@ const body = (view: TerritoryView, controls: TreeControls): HTMLElement => {
     : h("div", "body two", pane(...who), badges);
 };
 
-/**
- * A territory card opened to its full width: the stats band, who knows it, its
- * badges with their evidence, and, where its split is open at the current
- * detail, the territories inside it, each a small card that opens its own stats.
- */
 export const openTerritory = (
   view: TerritoryView,
   controls: TreeControls,

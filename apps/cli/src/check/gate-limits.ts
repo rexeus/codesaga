@@ -1,7 +1,5 @@
-// Owns the gates' names and limits: their shape in `.codesaga.json` and the merge of config and flags.
 import { Option, Schema } from "effect";
 
-/** The gates in the order `check` reports them. */
 export const GATE_NAMES = [
   "minTruckFactor",
   "maxOrphanedDirectories",
@@ -12,7 +10,6 @@ export const GATE_NAMES = [
 
 export type GateName = (typeof GATE_NAMES)[number];
 
-/** The `gates` object of `.codesaga.json`; a gate is checked only when its key is present. */
 export const GateLimitsConfig = Schema.Struct({
   minTruckFactor: Schema.optionalKey(Schema.Natural),
   maxOrphanedDirectories: Schema.optionalKey(Schema.Natural),
@@ -23,13 +20,10 @@ export const GateLimitsConfig = Schema.Struct({
   minActiveContributors: Schema.optionalKey(Schema.Natural),
 });
 
-/** The limit of every gate; `undefined` means the gate is not configured. */
 export type GateLimits = { readonly [Name in GateName]: number | undefined };
 
-/** The limits the command line gave; `None` means "not given". */
 export type GateFlags = { readonly [Name in GateName]: Option.Option<number> };
 
-/** Merges config and flags gate by gate: a flag wins over the config's limit for the same gate. */
 export const resolveGateLimits = (
   config: (typeof GateLimitsConfig)["Type"] | undefined,
   flags: GateFlags,
@@ -56,6 +50,5 @@ export const resolveGateLimits = (
   ),
 });
 
-/** Whether at least one gate is configured. */
 export const hasGates = (limits: GateLimits): boolean =>
   GATE_NAMES.some((name) => limits[name] !== undefined);

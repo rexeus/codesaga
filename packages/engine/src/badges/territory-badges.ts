@@ -1,7 +1,3 @@
-// Owns the badges of one territory: which badges its knowledge state and history earn, in priority order.
-// Apart from the partition because the rules read commits and peers; the thresholds live in `territory-badge-thresholds.ts`.
-// Cost: constant work per territory over the numbers the caller gathered, plus one pass over its files and first commits.
-
 import { DateTime } from "effect";
 
 import { isoDateOfDay, localDayOf } from "../activity/buckets.js";
@@ -108,10 +104,6 @@ const knowledgeFading = ({ experts, nowSeconds }: Context) => {
     : undefined;
 };
 
-/**
- * The previous main expert (the dormant expert on the most files) is replaced
- * by an active main expert who first committed to the territory recently.
- */
 const handover = ({ experts, now, nowSeconds }: Context) => {
   const [main] = experts;
   const previous = experts.find(
@@ -186,7 +178,6 @@ const newcomerFriendly = ({ firstCommits, paths, nowSeconds }: Context) => {
     : undefined;
 };
 
-/** A territory inside a test directory is made of tests by definition, so being well tested says nothing. */
 const wellTested = ({ path, paths }: Context) => {
   const tests = paths.filter((file) => isTestPath(file)).length;
   return paths.length > 0 &&
@@ -222,13 +213,6 @@ const RULES: ReadonlyArray<(context: Context) => EarnedBadge | undefined> = [
   ({ typescript }) => inACycle(typescript),
 ];
 
-/**
- * The badges the territory earns, most important first: island, orphaned, one
- * expert, shared knowledge, knowledge fading, handover, new territory, in focus,
- * quiet, newcomer-friendly, heavyweight, hotspot, churning, deeply nested, well tested, type-safe, strict, complex logic, in a cycle. Each carries its rule and the numbers behind
- * it as evidence. An `other` territory earns none. Pure: the caller gathers the
- * input from the knowledge model and the commits.
- */
 export const territoryBadges = (
   input: TerritoryBadgeInput,
   now: DateTime.Utc,

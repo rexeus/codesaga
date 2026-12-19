@@ -10,7 +10,6 @@ import {
 } from "../testing/craft-commits.js";
 import { contributorBadges } from "./contributor-badges.js";
 
-/** `count` commits that each remove `each` explicit `any` from a file of 60. */
 const tightening = (count: number, each: number, base = 1) =>
   Array.from({ length: count }, (_, index) =>
     commitOf(base + index, [

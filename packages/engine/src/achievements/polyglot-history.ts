@@ -1,20 +1,14 @@
-// Owns telling which languages carry the code: today from the file counts, and in the past from the lines each commit changed.
-// The past is an estimate: the net lines per language over every path that counted as code, deleted files included.
-// Cost: one pass over the commits' changes, and a pass over the languages after each commit that changed code.
-
 import type { ClassifiedCommit } from "../automation/classify.js";
 import { OTHER_LANGUAGE, languageNameOf } from "../universe/languages.js";
 import { ACHIEVEMENT_THRESHOLDS } from "./thresholds.js";
 
 const { polyglotLanguages, polyglotMinShare } = ACHIEVEMENT_THRESHOLDS;
 
-/** A language and its code lines. */
 export type LanguageLines = {
   readonly name: string;
   readonly lines: number;
 };
 
-/** The languages with at least `polyglotMinShare` of the code lines, in the order given; the files of no listed language are not one. */
 export const significantLanguages = (
   languages: ReadonlyArray<LanguageLines>,
 ): ReadonlyArray<LanguageLines> => {
@@ -39,11 +33,6 @@ const netLinesByLanguage = (
   return net;
 };
 
-/**
- * The time, in seconds since the epoch, of the first commit after which
- * `polyglotLanguages` languages each held `polyglotMinShare` of the estimated
- * code lines; undefined when no commit did. `commits` are newest first.
- */
 export const firstPolyglotTime = (
   commits: ReadonlyArray<ClassifiedCommit>,
   isCodePath: (path: string) => boolean,

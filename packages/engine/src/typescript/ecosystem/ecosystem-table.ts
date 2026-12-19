@@ -1,9 +1,5 @@
-// Owns which packages mean which framework or tool: a table of data, not logic.
-// Add a row to teach codesaga a tool. A package ending in `/*` names every package of a scope; `node:test` and `bun:test` are the built-in test runners, matched on their prefixed specifiers.
-
 import type { Ecosystem } from "../../report/typescript-ecosystem.js";
 
-/** One tool: its name, what it is for, and the packages that mean it. */
 export type EcosystemEntry = {
   readonly name: string;
   readonly category: Ecosystem["tools"][number]["category"];

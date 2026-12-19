@@ -1,6 +1,3 @@
-// Owns the commit habits of the repository: how many commits follow Conventional Commits and how big a commit is.
-// Habits belong to the whole repository's activity window, not to a set of files.
-
 import type { ClassifiedCommit } from "../automation/classify.js";
 import type { CodeStats } from "../report/code-stats.js";
 import { roundReported } from "../report/precision.js";
@@ -12,11 +9,6 @@ const CONVENTIONAL_SUBJECT =
 
 type Habits = Pick<CodeStats["style"], "conventionalCommits" | "commitSize">;
 
-/**
- * The Conventional Commits share of `commits` and the size of the commits that
- * changed code, in lines added plus deleted in the paths `isCodePath` accepts,
- * so deleted files count too. Pass the non-merge commits of the window.
- */
 export const commitHabits = (
   commits: ReadonlyArray<Pick<ClassifiedCommit, "subject" | "changes">>,
   isCodePath: (path: string) => boolean,

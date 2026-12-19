@@ -67,7 +67,6 @@ describe("achievements first-commits", () => {
   });
 });
 
-/** The marathon of a history of two commits, the last `lastOffsetMs` after the first on 2020-01-01. */
 const marathonSpanning = (lastOffsetMs: number) =>
   achievementOf("marathon", {
     commits: [
@@ -113,7 +112,6 @@ const person = (index: number) => ({
   author: { name: `Person ${index}`, email: `p${index}@example.com` },
 });
 
-/** One person per day from 2026-01-01; the first person commits again each day, and a bot joins too. */
 const team = (people: number) =>
   achievementOf("community", {
     commits: [

@@ -7,7 +7,6 @@ import type {
   PartitionTerritory,
 } from "./territory-partition.js";
 
-/** A deterministic linear congruential generator, so a failing case can be rebuilt from its seed. */
 const generatorOf = (seed: number): (() => number) => {
   let state = seed;
   return () => {
@@ -19,7 +18,6 @@ const generatorOf = (seed: number): (() => number) => {
 const NAMES = ["a", "b", "c", "src", "test", "lib"];
 const PEOPLE = ["ada", "grace", "linus"];
 
-/** A random tree of files up to 4 directories deep, with manifests in some directories, random experts and a scope that is the root or a directory. */
 const inputOf = (seed: number): PartitionInput => {
   const next = generatorOf(seed);
   const below = (limit: number): number => Math.floor(next() * limit);
@@ -66,12 +64,10 @@ const inputOf = (seed: number): PartitionInput => {
 
 const SEEDS = Array.from({ length: 300 }, (_, index) => index + 1);
 
-/** Why the case failed, naming its seed. */
 const caseOf = (seed: number, what: string): string => `seed ${seed}: ${what}`;
 
 const MIN_FILES = 3;
 
-/** Every territory of the tree, parents before children. */
 const allOf = (
   territories: ReadonlyArray<PartitionTerritory>,
 ): ReadonlyArray<PartitionTerritory> =>

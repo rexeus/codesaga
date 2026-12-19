@@ -12,7 +12,6 @@ type DeepDives = NonNullable<Report["deepDives"]>;
 
 type Ecosystem = NonNullable<NonNullable<DeepDives["typescript"]>["ecosystem"]>;
 
-/** An ecosystem that names no tool. */
 const ECOSYSTEM: Ecosystem = {
   tools: [],
   packages: [],
@@ -22,7 +21,6 @@ const ECOSYSTEM: Ecosystem = {
   hooks: { calls: 0, files: 0 },
 };
 
-/** The sample report with `change` applied to its TypeScript deep dive. */
 const withTypeScript = (
   change: (
     typescript: NonNullable<DeepDives["typescript"]>,

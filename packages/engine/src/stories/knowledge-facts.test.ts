@@ -135,7 +135,6 @@ describe("knowledgeStories orphaned knowledge", () => {
   });
 });
 
-// now is 2026-07-01: 6 calendar months back is 2026-01-01
 const runQuiet = (lastChange: string, territories = [territory()]) =>
   knowledgeStories(
     storyFacts({

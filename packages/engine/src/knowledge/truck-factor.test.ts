@@ -13,7 +13,6 @@ describe("removalOrder", () => {
   });
 
   it("needs two people for two disjoint halves", () => {
-    // After Ada leaves, exactly half of the files is uncovered, which is not more than half
     const removed = removalOrder(
       [["ada"], ["ada"], ["grace"], ["grace"]],
       byName,

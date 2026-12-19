@@ -10,7 +10,6 @@ const detailsOf = (...viableTerritories: ReadonlyArray<number>) =>
 
 describe("recommendDetail", () => {
   it("goes as deep as the team allows, two territories per active contributor, and states the choice", () => {
-    // 6 active contributors allow 12 territories; detail 3 has 20
     expect(
       recommendDetail({
         details: detailsOf(4, 11, 20),
@@ -26,7 +25,6 @@ describe("recommendDetail", () => {
   });
 
   it("allows a detail with exactly as many territories as the team allows", () => {
-    // 4 active contributors allow 8
     expect(
       recommendDetail({
         details: detailsOf(4, 8),
@@ -38,7 +36,6 @@ describe("recommendDetail", () => {
   });
 
   it("stops where further details no longer separate different experts", () => {
-    // 6 active contributors allow 12, but detail 3 only splits by size
     expect(
       recommendDetail({
         details: detailsOf(4, 6, 8),
@@ -50,7 +47,6 @@ describe("recommendDetail", () => {
   });
 
   it("goes past the last expertise split while the territories are fewer than 4", () => {
-    // 4 active contributors allow 8; no expertise gain, but 1, 2 and 3 territories say too little; detail 4 has 9
     expect(
       recommendDetail({
         details: detailsOf(1, 2, 3, 9),
@@ -75,7 +71,6 @@ describe("recommendDetail", () => {
 
 describe("recommendDetail allowance", () => {
   it("allows at least 4 territories for a single contributor", () => {
-    // 2 territories per contributor would be 2; the minimum is 4, which detail 2 (6) exceeds
     expect(
       recommendDetail({
         details: detailsOf(3, 6),
@@ -87,7 +82,6 @@ describe("recommendDetail allowance", () => {
   });
 
   it("allows at most 25 territories for a large team", () => {
-    // 40 active contributors would allow 80; the maximum is 25, which detail 3 (60) exceeds
     expect(
       recommendDetail({
         details: detailsOf(10, 24, 60),
@@ -99,7 +93,6 @@ describe("recommendDetail allowance", () => {
   });
 
   it("sizes the allowance by every contributor of the history when nobody is active", () => {
-    // 5 contributors allow 10
     expect(
       recommendDetail({
         details: detailsOf(4, 9, 30),

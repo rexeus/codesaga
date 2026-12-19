@@ -1,5 +1,3 @@
-// Owns the TypeScript part of a report: the deep dive at HEAD with, where the history was parsed, its trends.
-// Pure, like the rest of the report's composition.
 import type { Report } from "../report/report.js";
 import type { Imports } from "../report/typescript-imports.js";
 import { typescriptAnalysis } from "../typescript/deep-dive.js";
@@ -13,18 +11,10 @@ import type { TrendsResult } from "../typescript/trends/trends.js";
 import type { Analysis } from "./prepare.js";
 import type { ReportFacts } from "./report-facts.js";
 
-/** The deep dive, and what the sections beside it read of the trends before the report cuts them. */
 export type ReportTypeScript = TypeScriptAnalysis & {
-  /**
-   * The trends as the stories and achievements read them: every flip of
-   * `strict` and `noUncheckedIndexedAccess` over the whole history, where
-   * `trends.events` keeps the newest 20, and the day of the commit each month's
-   * point is the state after. Undefined without trends.
-   */
   readonly history: TrendInput | undefined;
 };
 
-/** The trends as the stories and achievements read them: every flag flip, and the day of each month's commit. */
 const trendInputOf = ({
   trends,
   allFlagEvents,
@@ -38,12 +28,6 @@ const trendInputOf = ({
 const hasParsedFile = ({ files }: TypeScriptFacts): boolean =>
   files.some(({ result }) => result.kind === "parsed");
 
-/**
- * The deep dive over HEAD's files, or undefined when the universe has none.
- * It gains `trends` when the history was parsed and some file of it is.
- * `revisions` are the commits per path in its current life; `commits` are
- * those of the activity window.
- */
 export const typescriptOf = (
   facts: ReportFacts,
   revisions: ReadonlyMap<string, number>,
@@ -78,13 +62,11 @@ export const typescriptOf = (
       };
 };
 
-/** The facts of the history's file versions, for the badges that compare code before and after a commit; undefined where the history was not parsed. */
 export const historyLookupOf = ({
   historyFacts,
 }: ReportFacts): FactsLookup | undefined =>
   historyFacts === undefined ? undefined : factsLookupOf(historyFacts);
 
-/** The report's `deepDives`: the TypeScript analysis with the import structure the knowledge pass found, absent when the universe has no TypeScript. */
 export const deepDivesOf = (
   typescript: TypeScriptAnalysis | undefined,
   imports: Imports | undefined,

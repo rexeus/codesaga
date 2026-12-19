@@ -1,13 +1,8 @@
-// Owns finding the strongly connected components of a directed graph: the sets of nodes that can all reach each other.
-// Tarjan's algorithm, iterative, because a repository's import graph can be deeper than the call stack.
-
 type Frame = {
   readonly node: number;
-  /** The position in the node's successors the walk goes on from. */
   next: number;
 };
 
-/** The bookkeeping of one run. */
 type Run = {
   readonly successors: ReadonlyArray<ReadonlyArray<number>>;
   readonly order: Int32Array;
@@ -43,7 +38,6 @@ const close = (run: Run, node: number): void => {
   run.components.push(component);
 };
 
-/** Walks one step from the frame on top of `frames`: into an unseen successor, or back out of a finished node. */
 const step = (run: Run, frames: Array<Frame>, frame: Frame): void => {
   const target = run.successors[frame.node]?.[frame.next];
   if (target === undefined) {
@@ -69,13 +63,6 @@ const step = (run: Run, frames: Array<Frame>, frame: Frame): void => {
   }
 };
 
-/**
- * The strongly connected components of the graph with nodes `0` to
- * `successors.length - 1`, where `successors[n]` lists the nodes `n` points
- * to. Every node is in exactly one component, and a node with no cycle is a
- * component of its own. Components and the nodes in them come in no
- * particular order.
- */
 export const stronglyConnected = (
   successors: ReadonlyArray<ReadonlyArray<number>>,
 ): ReadonlyArray<ReadonlyArray<number>> => {

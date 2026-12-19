@@ -7,7 +7,6 @@ import { makeStyle } from "./style.js";
 
 const plain = makeStyle(false);
 
-/** Characters other than the line breaks we print that could drive a terminal. */
 const controlCharacters = (text: string): ReadonlyArray<string> =>
   text.split("").filter((character) => {
     const code = character.codePointAt(0) ?? 0;
@@ -86,7 +85,6 @@ describe("renderAnalysis stories and automation", () => {
 
 type Stats = ReturnType<typeof sampleReport>["stats"];
 
-/** The sample report's stats with `style.indent` replaced, as the last line of the Stats block shows it. */
 const styleLineWith = (
   indent: Stats["style"]["indent"],
 ): string | undefined => {

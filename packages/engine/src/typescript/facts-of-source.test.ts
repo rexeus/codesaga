@@ -17,7 +17,6 @@ const failing: ParseSource = () => {
 
 describe("factsOfSource parsed files", () => {
   it("counts the syntax tree nodes of a parsed file", () => {
-    // Program, VariableDeclaration, VariableDeclarator, Identifier, Literal
     expect(judge("a.ts", "const a = 1;\n")).toMatchObject({
       kind: "parsed",
       facts: { nodes: 5 },

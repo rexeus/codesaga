@@ -1,16 +1,9 @@
-// Owns the shape of `.codesaga.json` and decoding its text.
-// A new key is one more field of `RepoConfig`; the decoder rejects every key it does not list.
 import { Result, Schema, SchemaIssue } from "effect";
 
 import { GateLimitsConfig } from "../check/gate-limits.js";
 
 const Matcher = Schema.Trim.check(Schema.isNonEmpty());
 
-/**
- * An in-house tool, matched exactly and case-insensitively on any of its
- * emails or names. An empty matcher would match authors without an email or
- * name, so entries are trimmed and non-empty, and at least one must exist.
- */
 const Signature = Schema.Struct({
   name: Schema.NonEmptyString,
   emails: Schema.optionalKey(Schema.Array(Matcher)),
@@ -31,7 +24,6 @@ const RepoConfig = Schema.Struct({
   since: Schema.optionalKey(Schema.String),
   limit: Schema.optionalKey(Schema.Natural),
   detail: Schema.optionalKey(Detail),
-  /** Deprecated alias of `detail`, from before the glossary named the concept; `detail` wins when both are set. */
   depth: Schema.optionalKey(Detail),
   blame: Schema.optionalKey(Schema.Boolean),
   signatures: Schema.optionalKey(
@@ -43,7 +35,6 @@ const RepoConfig = Schema.Struct({
   gates: Schema.optionalKey(GateLimitsConfig),
 });
 
-/** The defaults a repository sets for its analyses; every key is optional. */
 export type RepoConfig = (typeof RepoConfig)["Type"];
 
 const decodeText = Schema.decodeUnknownResult(
@@ -72,11 +63,6 @@ const keyPath = (
     return text === "" ? String(key) : `${text}.${String(key)}`;
   }, "");
 
-/**
- * Decodes the text of a config file. Fails with one line per problem, each
- * led by the key path it concerns: invalid JSON, an unknown key, or a value of
- * the wrong type.
- */
 export const decodeRepoConfig = (
   text: string,
 ): Result.Result<RepoConfig, ReadonlyArray<string>> =>

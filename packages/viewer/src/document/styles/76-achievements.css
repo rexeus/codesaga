@@ -1,4 +1,3 @@
-/* Achievements as medallions: a ring and an icon, a check or a lock, tier pips and a progress bar. */
 .ach-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

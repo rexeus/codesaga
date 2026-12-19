@@ -23,8 +23,6 @@ const ToolList = Schema.Struct({
   ),
 });
 
-// The team project has two contributors besides Dependabot, a truck factor of 2
-// and 1 of 5 commits co-authored by an agent. Real clock: its commits are dated relative to now.
 describe("codesaga mcp discovery and inspect", () => {
   it.live(
     "lists analyze, inspect and check with inspect requiring patterns",

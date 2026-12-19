@@ -1,5 +1,3 @@
-// Owns turning the test facts of the parsed test files into the report's `tests` block.
-
 import type { Ecosystem } from "../../report/typescript-ecosystem.js";
 import type { Tests } from "../../report/typescript-tests.js";
 import { sum, sumColumns } from "../../stats/measures.js";
@@ -10,7 +8,6 @@ import type { TestFacts } from "./test-facts.js";
 
 const MAX_FOCUSED_FILES = 5;
 
-/** The tests of the test files among `files`; the frameworks are those the ecosystem detected. */
 export const testsOf = (
   files: ReadonlyArray<ParsedFile>,
   ecosystem: Ecosystem,

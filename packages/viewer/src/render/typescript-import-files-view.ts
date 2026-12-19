@@ -49,11 +49,6 @@ const cycle = ({ title, files, more }: CycleRow): HTMLElement =>
     ),
   );
 
-/**
- * The file graph behind the territory map: its size, the files that the most
- * others import and that import the most, and the cycles. A cycle describes
- * the code and does not judge it, and type-only imports are told apart.
- */
 export const fileGraphCard = (imports: Imports): HTMLElement => {
   const view = importFilesView(imports);
   return card(

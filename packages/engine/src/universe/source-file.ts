@@ -1,4 +1,3 @@
-// Owns reading a candidate file and deciding whether it is analyzable text.
 import { Effect, FileSystem, Path } from "effect";
 import type { ByteSize } from "effect";
 
@@ -7,9 +6,7 @@ import { measureText } from "../stats/measure-text.js";
 import type { TextMeasure } from "../stats/measure-text.js";
 import { languageOf } from "./languages.js";
 
-/** Larger files count as binary. */
 const MAX_FILE_BYTES = 1_048_576;
-/** Text with longer lines on average counts as minified. */
 const MAX_MEAN_LINE_LENGTH = 300;
 const BINARY_SNIFF_BYTES = 8192;
 
@@ -19,12 +16,6 @@ const isBinary = (bytes: Uint8Array): boolean =>
 const exceedsLimit = (size: ByteSize.ByteSize): boolean =>
   size > BigInt(MAX_FILE_BYTES);
 
-/**
- * What reading `<root>/<file>` revealed (its non-blank lines, indentation,
- * line lengths and comments), or undefined when the file cannot be analyzed:
- * unreadable (missing) or not a regular file (a directory, a device), binary,
- * or minified.
- */
 export const measureSourceFile = (
   root: string,
   file: string,

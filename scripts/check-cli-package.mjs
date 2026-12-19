@@ -1,10 +1,3 @@
-// Proves the packed `codesaga` package works the way `npx codesaga` will run it:
-// one bundled file with `oxc-parser` as its one runtime dependency, installable
-// with npm and pnpm, and able to analyze and inspect a real git repository, with
-// `--json` documents that decode with the engine's schemas and a TypeScript deep
-// dive that parsed files, to list its MCP tools over `codesaga mcp`, and to
-// degrade to a coverage note when the parser's native binding is gone.
-// Run after `pnpm --filter codesaga build`.
 import { spawnSync } from "node:child_process";
 import {
   existsSync,
@@ -24,7 +17,6 @@ import { expectBundledArtifact } from "./packed-artifact.mjs";
 import { removeParserBindings, valueAt } from "./parser-dependency.mjs";
 
 /**
- * A counter read from untrusted JSON, or 0 when it is missing.
  * @param {unknown} value
  * @returns {number}
  */
@@ -33,7 +25,6 @@ const countOf = (value) => (typeof value === "number" ? value : 0);
 const repository = resolve(import.meta.dirname, "..");
 
 /**
- * Reads one field of a JSON object without trusting its shape.
  * @param {string} json
  * @param {string} field
  * @returns {unknown}
@@ -71,7 +62,6 @@ const run = (command, args, cwd = repository) => {
   }
 };
 
-/** Packs the CLI and returns the tarball path. */
 const pack = () => {
   const destination = join(temporary, "pack");
   mkdirSync(destination);
@@ -92,13 +82,11 @@ const pack = () => {
 };
 
 /**
- * Runs a packed command with `--json` and decodes its output with the engine
- * schema from the workspace source, which the bundle itself does not ship.
  * @param {string} bin
  * @param {"analyze" | "inspect"} command
  * @param {string} repositoryRoot
  * @param {string} installer
- * @returns {string} the document
+ * @returns {string}
  */
 const decodedJson = (bin, command, repositoryRoot, installer) => {
   const args = command === "inspect" ? [command, "a.ts"] : [command];
@@ -150,8 +138,6 @@ const expectWorkingInstall = async (
   }
   const coverage = ["deepDives", "typescript", "coverage"];
   const parsed = valueAt(analysis, ...coverage, "parsed");
-  // The payload crashes the native parser or overflows the walker, depending
-  // on the machine's stack size; either way exactly that one file is skipped.
   const crashed = valueAt(analysis, ...coverage, "skipped", "parser-crashed");
   const tooDeep = valueAt(analysis, ...coverage, "skipped", "too-deep");
   const lost = countOf(crashed) + countOf(tooDeep);
@@ -184,8 +170,6 @@ const expectNoEffect = (applicationRoot, installer) => {
 };
 
 /**
- * Without the native binding the run still succeeds, and the deep dive says
- * why it has no parser. Destroys the installation, so it runs last.
  * @param {string} applicationRoot
  * @param {string} installer
  * @param {string} repositoryRoot
@@ -229,7 +213,6 @@ try {
   expectNoEffect(pnpmApplication, "pnpm");
   expectDegradedWithoutBinding(pnpmApplication, "pnpm", repositoryRoot);
 
-  // npm (and therefore npx) resolves dependencies differently from pnpm.
   const npmApplication = join(temporary, "application-npm");
   mkdirSync(npmApplication);
   writeFileSync(

@@ -1,17 +1,10 @@
-// The repository the package check analyzes with the packed CLI.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** A ternary chain with no brackets: 20,000 levels kill the native parser's process. */
 const CRASH_PAYLOAD = `x = ${"a ?\nb :\n".repeat(20_000)}c;\n`;
 
-/**
- * Creates a tiny repository with three commits by one author. It holds one
- * file that crashes the TypeScript parser, so the package check proves the
- * run survives it.
- * @param {string} root directory to create
- */
+/** @param {string} root directory to create */
 export const makeRepository = (root) => {
   mkdirSync(root);
   const env = {

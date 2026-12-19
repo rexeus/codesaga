@@ -15,7 +15,6 @@ const statsWith = (...lines: ReadonlyArray<number>) => ({
   languages: languages(...lines),
 });
 
-/** Four languages with at least 1% each of 1,300 lines. */
 const fourLanguages = changing("2026-01-01T09:00:00Z", {
   "a.ts": [1000, 0],
   "b.py": [100, 0],
@@ -104,7 +103,6 @@ describe("achievements polyglot history", () => {
   });
 
   it("passes the share when a commit deletes the lines of the dominant language", () => {
-    // 10 of 1,310 lines are 0.76%; after 500 deleted lines 10 of 810 are 1.2%
     const commits = [
       changing("2026-03-01T09:00:00Z", { "a.ts": [0, 500] }),
       changing("2026-02-01T09:00:00Z", { "e.rs": [10, 0] }),

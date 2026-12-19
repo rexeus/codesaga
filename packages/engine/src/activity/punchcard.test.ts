@@ -13,7 +13,6 @@ describe("punchcard", () => {
   });
 
   it("counts a commit at 23:30+02:00 in its local weekday and hour 23", () => {
-    // Monday 2026-03-02 23:30 at +02:00, which is 21:30 UTC
     const card = punchcard([
       classifiedCommit({
         time: at("2026-03-02T21:30:00Z"),
@@ -26,7 +25,6 @@ describe("punchcard", () => {
   });
 
   it("moves a commit across midnight when the author's offset changes its local day", () => {
-    // The same instant, Sunday 2026-03-01 23:30 UTC: Monday 00:30 at +01:00
     const time = at("2026-03-01T23:30:00Z");
     const card = punchcard([
       classifiedCommit({ time, offsetMinutes: 0 }),
@@ -50,7 +48,6 @@ describe("punchcard", () => {
       classifiedCommit({ time, class: "agent", tools: ["Jules"] }),
     ]);
 
-    // Wednesday is row 2
     expect(card[2]?.[10]).toBe(2);
   });
 });

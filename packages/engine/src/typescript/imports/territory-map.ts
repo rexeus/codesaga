@@ -1,6 +1,3 @@
-// Owns the dependency map between territories: how many import edges run from each territory into each other, and what that says of their stability.
-// Instability is Robert C. Martin's `ce / (ca + ce)`, here counted in import edges between files: a description of how a territory is coupled, not a verdict on it.
-
 import type { Imports, TerritoryRef } from "../../report/typescript-imports.js";
 import { ratioOf } from "../../stats/measures.js";
 import type { ImportGraph } from "./import-graph.js";
@@ -9,18 +6,14 @@ import { refOf } from "./territory-assignment.js";
 import type { Assignment } from "./territory-assignment.js";
 import { IMPORT_THRESHOLDS } from "./thresholds.js";
 
-/** A territory of the map while it is measured. */
 type Member = {
   readonly index: number;
   readonly ref: TerritoryRef;
-  /** Production files in it. */
   files: number;
-  /** Edges in from other territories, and out to them. */
   ca: number;
   ce: number;
 };
 
-/** The edges from the production files of one territory into those of another. */
 type Pair = {
   readonly from: Member;
   readonly to: Member;
@@ -51,7 +44,6 @@ const membersOf = (
   return { members, of: memberOf };
 };
 
-/** The pairs of territories joined by an edge between production files; counts each member's `ca` and `ce` on the way. */
 const pairsOf = (
   graph: ImportGraph,
   memberOf: ReadonlyArray<Member | undefined>,
@@ -94,7 +86,6 @@ const instabilityOf = ({ ca, ce }: Member): number | undefined =>
 
 const isModule = ({ ref }: Member): boolean => ref.kind !== "other";
 
-/** The groups of territories that reach each other over `pairs`, by member positions; `other` territories are nodes like the rest. */
 const groupsOf = (
   members: ReadonlyArray<Member>,
   pairs: ReadonlyArray<Pair>,
@@ -116,7 +107,6 @@ const cycleKey = (cycle: ReadonlyArray<TerritoryRef>): string =>
 
 const GAP_TOLERANCE = 1e-9;
 
-/** Whether the pair points toward a territory at least `instabilityGap` less stable, between modules that each have `minEdges` edges. */
 const pointsToLessStable = ({ from, to }: Pair): boolean => {
   const { instabilityGap, minEdges } = IMPORT_THRESHOLDS;
   const fromInstability = instabilityOf(from);
@@ -185,12 +175,6 @@ const mutualImportsOf = (
     .toSorted((left, right) => cycleKey(left).localeCompare(cycleKey(right)))
     .map((territories) => ({ territories }));
 
-/**
- * The map over the territories of `assignment` at `detail`, from the edges
- * between production files: each territory with its coupling, the territory
- * pairs, the pairs toward a less stable territory and the groups of
- * territories that import each other.
- */
 export const territoryMapOf = (
   graph: ImportGraph,
   assignment: Assignment,

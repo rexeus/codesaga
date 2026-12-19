@@ -1,7 +1,3 @@
-// Owns the stories that restate the TypeScript deep dive at HEAD: a committed focused test, a hard core of functions and a territory the others import.
-// Reads the report's own blocks, so a story and the dashboard say the same figures; the stories that need the history are in `typescript-trend-stories.ts`.
-// Cost: one pass over the import map's edges.
-
 import { compareCodeUnits } from "../collections/compare-code-units.js";
 import { countOf, nounOf, territoryNameOf } from "../report/sentences.js";
 import type { Story } from "../report/stories.js";
@@ -40,7 +36,6 @@ const focusedTest = ({ tests }: TypeScriptDeepDive): ReadonlyArray<Story> => {
   ];
 };
 
-/** A share as a whole percent, "under 1%" for a share that rounds to none. */
 const lineShareOf = (share: number): string =>
   share > 0 && share < 0.005 ? "under 1%" : `${Math.round(share * 100)}%`;
 
@@ -73,7 +68,6 @@ const complexCore = ({
   ];
 };
 
-/** The named territory that the most other named territories import, with that count; a tie goes to the path first in order. */
 const mostImported = ({
   territories,
 }: NonNullable<TypeScriptDeepDive["imports"]>):
@@ -121,15 +115,6 @@ const coreTerritory = ({
   ];
 };
 
-/**
- * The `focused-test`, `complex-core` and `core-territory` findings that pass
- * their thresholds. `focused-test` needs a focused case in the test files;
- * `complex-core` needs at least `complexCoreMinFunctions` production functions
- * and a hardest one of at least `complexCoreMinComplexity`; `core-territory`
- * needs at least `coreTerritoryMinTerritories` named territories in the import
- * map and one that at least `coreTerritoryShare` of the others import. Without
- * the deep dive there are none.
- */
 export const typescriptStories = ({
   typescript,
 }: StoryFacts): ReadonlyArray<Story> =>

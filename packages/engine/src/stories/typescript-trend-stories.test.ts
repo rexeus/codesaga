@@ -11,11 +11,9 @@ import type { TrendInput } from "../typescript/trend-input.js";
 type FlagChange = TrendInput["events"][number];
 import { stories } from "./stories.js";
 
-/** `count` months from 2024-01, with the given series; each value is the series at every month, or a function of the month's index. */
 const monthOf = (index: number): string =>
   `${2024 + Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, "0")}`;
 
-/** Months from 2024-01, whose last commit is on the 28th; each series value is a function of the month's index. */
 const trendsOf = (
   count: number,
   series: Record<string, (index: number) => number>,
@@ -56,7 +54,6 @@ const dive = (strict: boolean) =>
 
 describe("strict-since", () => {
   it("names the day strict was turned on in the config that governs the most files", () => {
-    // 2024-01 to 2026-03 is 27 months; 2024-03 to 2026-03 is 24.
     expect(
       storiesFor(trendsOf(27, {}, [strictOn("tsconfig.json")]), dive(true)),
     ).toStrictEqual([
@@ -138,7 +135,6 @@ describe("strict-since and base configs", () => {
 const escapeRate = (before: number, now: number, lines = 10_000) =>
   trendsOf(14, {
     "production.lines": () => lines,
-    // 14 points: index 1 is 12 months before the last point, index 13.
     "production.escapes": (index) => (index === 13 ? now : before),
   });
 
@@ -208,7 +204,6 @@ const modules = (
 
 describe("module-era", () => {
   it("names the month since which no production file uses CommonJS", () => {
-    // CommonJS until index 5 (2024-06), none from index 6 (2024-07).
     expect(
       storiesFor(modules(30, (index) => (index <= 5 ? 4 : 0))),
     ).toStrictEqual([

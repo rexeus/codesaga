@@ -1,11 +1,8 @@
-// Owns the syntax questions behind the idiom counts: what an alias, a namespace or an export declares.
-
 import type { Node, TSType } from "@oxc-project/types";
 
 import { stringValue } from "../node-guards.js";
 import type { NodeOfType } from "../walk.js";
 
-/** Whether the type is a union of at least two string literals, such as `"a" | "b"`. */
 export const isStringUnion = (type: TSType): boolean =>
   type.type === "TSUnionType" &&
   type.types.length > 1 &&
@@ -22,10 +19,6 @@ const isTypeOnlyStatement = (statement: Node): boolean =>
     statement.declaration !== null &&
     isTypeOnlyStatement(statement.declaration));
 
-/**
- * Whether a namespace has runtime code: it is not ambient, and its body is
- * not only types, which erase.
- */
 export const isRuntimeNamespace = (
   node: NodeOfType<"TSModuleDeclaration">,
 ): boolean =>
@@ -42,7 +35,6 @@ const declaredNames = (declaration: Node | null): number => {
     : 1;
 };
 
-/** How many names an `export { }` or `export <declaration>` exports; `export * from` and the default specifier are counted elsewhere. */
 export const exportedNames = (
   node: NodeOfType<"ExportNamedDeclaration">,
 ): number => {

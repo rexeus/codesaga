@@ -1,7 +1,3 @@
-// Owns the stories read off the clock: longest streak, busiest day, night owls and weekend share.
-// Separate from `history-events.ts` because these four only need commit times and the author's local time.
-// Cost: one pass over the commits.
-
 import {
   isoDateOfDay,
   localDayOf,
@@ -41,7 +37,6 @@ const commitsPerDay = (
   return days;
 };
 
-/** The first day and length of the longest run of consecutive days; the earliest wins a tie. */
 const longestRun = (days: ReadonlyArray<number>): DayRun =>
   dayRuns(days).reduce<DayRun>(
     (best, run) => (run.length > best.length ? run : best),
@@ -94,7 +89,6 @@ const isNight = (hour: number): boolean =>
 
 const isWeekend = (day: number): boolean => weekdayOfDay(day) >= SATURDAY;
 
-/** The night owls and the weekend share over the human commits; bots and agents work around the clock. */
 const habitStories = (
   commits: ReadonlyArray<ClassifiedCommit>,
 ): ReadonlyArray<Story> => {
@@ -132,14 +126,6 @@ const habitStories = (
   ];
 };
 
-/**
- * The `streak`, `busiest-day`, `night-owls` and `weekend` findings that pass
- * their thresholds. Days are the author's local days. The busiest day counts
- * commits of every class; the streak, night owls (22:00 to 05:00 local time)
- * and the weekend share count human and agent-assisted commits only, as the
- * Unbroken achievement does, and the last two need at least `rhythmMinCommits`
- * of them.
- */
 export const rhythmStories = ({
   commits,
 }: StoryFacts): ReadonlyArray<Story> => {

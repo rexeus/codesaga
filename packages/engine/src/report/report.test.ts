@@ -92,7 +92,6 @@ layer(NodeServices.layer)("Report", (it) => {
 type SampleTerritory =
   Report["knowledge"]["territories"]["territories"][number];
 
-/** Every list of siblings in the tree: the first cut and the children of each split territory. */
 const siblingLists = (
   territories: ReadonlyArray<SampleTerritory>,
 ): ReadonlyArray<ReadonlyArray<SampleTerritory>> => [

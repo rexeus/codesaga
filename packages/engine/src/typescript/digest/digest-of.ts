@@ -1,5 +1,3 @@
-// Owns computing the digest of one parsed file: one walk with the collectors the history reads, and a look at the top-level statements.
-// The collectors that only HEAD needs (idioms, ecosystem, markers) do not run, which is most of the cost of a file's facts.
 import type { Node } from "@oxc-project/types";
 
 import { sum } from "../../stats/measures.js";
@@ -16,16 +14,13 @@ import { FILE_DIGEST_VERSION } from "./file-digest.js";
 import type { FileDigest } from "./file-digest.js";
 import { kindOf } from "./type-nodes.js";
 
-/** Functions in the last two complexity bands, 15 or more. */
 const COMPLEX_BANDS = 2;
 
-/** A text without the word `any` has no `any` keyword, and the type-safety facts of the digest are about no other keyword. */
 const MENTIONS_ANY = /\bany\b/u;
 
 const isFunctionValue = (type: string | undefined): boolean =>
   type === "ArrowFunctionExpression" || type === "FunctionExpression";
 
-/** The classes, functions and arrow-function constants at the top of the program, and the functions among them that are exported where they are declared. */
 const topLevelOf = ({
   program,
 }: ParsedSource): { declarations: number; exportedFunctions: number } => {
@@ -48,18 +43,12 @@ const topLevelOf = ({
   return { declarations, exportedFunctions };
 };
 
-/** How many bindings of a `const` declaration hold an arrow function or a function expression. */
 const functionConstants = (declaration: Node | null | undefined): number =>
   declaration?.type === "VariableDeclaration" && declaration.kind === "const"
     ? declaration.declarations.filter(({ init }) => isFunctionValue(init?.type))
         .length
     : 0;
 
-/**
- * The digest of one parsed file; `text` is the source the parse read. Pure
- * over the parse and synchronous. Throws a `RangeError` where the tree is
- * nested deeper than the stack allows.
- */
 export const fileDigestOf = (
   parsed: ParsedSource,
   text: string,

@@ -1,22 +1,15 @@
-// Owns putting the chains of the head and of its absorbed histories into one order that a replay can follow.
-// Each chain keeps its own order. Commits are interleaved by time, so a month's state holds every history as far as it had come, and a merge comes after the histories it absorbs.
 import type { FirstParentChange, FirstParentCommit } from "../first-parent.js";
 
-/** An absorbed history as read: its chain, oldest first, and where its merge put it. */
 export type AbsorbedChain = {
-  /** The merge that absorbed it. */
   readonly mergedAt: string;
-  /** The directory, with its trailing slash, that the merge put the files under in its own tree; "" when they kept their paths. */
   readonly prefix: string;
   readonly commits: ReadonlyArray<FirstParentCommit>;
 };
 
-/** A chain being emitted. */
 type Queue = {
   readonly line: number;
   readonly commits: ReadonlyArray<FirstParentCommit>;
   next: number;
-  /** The time of the last commit emitted from it, which a commit without a readable date takes. */
   last: number;
 };
 
@@ -28,12 +21,6 @@ const prefixed = (
     ? changes
     : changes.map((change) => ({ ...change, path: `${prefix}${change.path}` }));
 
-/**
- * The chains with each absorbed line numbered from 1 in the order of `absorbed`,
- * paths named as the head's tree names them: the prefix of the merge, and
- * of the merges of the histories that absorbed this one. A merge commit lists
- * the lines it absorbs.
- */
 const labelled = (
   head: ReadonlyArray<FirstParentCommit>,
   absorbed: ReadonlyArray<AbsorbedChain>,
@@ -76,7 +63,6 @@ const timeOf = (queue: Queue): number => {
   return Number.isNaN(time) ? queue.last : time;
 };
 
-/** The chains whose merge is on one of the chains: without it a history would never end. */
 const mergedOnto = (
   head: ReadonlyArray<FirstParentCommit>,
   absorbed: ReadonlyArray<AbsorbedChain>,
@@ -89,13 +75,6 @@ const mergedOnto = (
   return absorbed.filter(({ mergedAt }) => known.has(mergedAt));
 };
 
-/**
- * The commits of the head's chain and of the histories absorbed along it, in
- * one order: each chain in its own, the oldest head of a chain first, and a
- * merge only after every chain it absorbs is through. Ties go to the head's
- * chain, then to the lower line. The chain of the head keeps its commits
- * unchanged apart from `absorbs`.
- */
 export const combineChains = (
   head: ReadonlyArray<FirstParentCommit>,
   absorbed: ReadonlyArray<AbsorbedChain>,

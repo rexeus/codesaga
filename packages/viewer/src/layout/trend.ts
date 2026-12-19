@@ -7,39 +7,27 @@ import { timeAxisOf } from "./time-axis.js";
 
 const Y_TICKS = 3;
 
-/** How a line's value axis is written. */
 export type TrendAxis = {
-  /** The tick's text, given the value and the fraction digits its step needs. */
   readonly label: (value: number, digits: number) => string;
-  /** True for a count: only whole numbers get a tick. */
   readonly whole: boolean;
 };
 
-/** The fraction digits that tell ticks `step` apart: none for a step of 1 or more, one for 0.5 or 0.1, two for 0.05. */
 const digitsOf = (step: number): number =>
   step >= 1 ? 0 : Math.max(0, Math.ceil(-Math.log10(step) - 1e-9));
 
-/** A month of the series as a point in plot pixels; `y` is null where the series has no value. */
 type TrendPoint = {
   readonly x: number;
   readonly y: number | null;
 };
 
-/** A line chart of one value per month in pixels of its plotting area. */
 export type TrendLayout = {
   readonly plot: Size;
   readonly points: readonly TrendPoint[];
-  /** The line as an SVG path, broken where the series has no value; empty without two neighbouring values. */
   readonly path: string;
-  /** The points to draw a dot on: the last one, and every value with no neighbour to join to. */
   readonly dots: readonly { readonly x: number; readonly y: number }[];
-  /** The value axis. */
   readonly ticks: readonly Tick[];
-  /** The month labels. */
   readonly timeTicks: readonly Tick[];
-  /** One zone per month, each as wide as the space between its neighbours' midpoints. */
   readonly zones: readonly Zone[];
-  /** The plot y of zero, where the baseline sits. */
   readonly zero: number;
 };
 
@@ -81,13 +69,6 @@ const ticksOf = (
   return shown.map((value) => ({ value, label: label(value, digits) }));
 };
 
-/**
- * Lays one value per month out as a line of `size`, from zero up to the
- * highest value, with the months spread by date. A month without a value
- * (`null`) breaks the line. Null for fewer than two months, which have no
- * line to draw. The axis ticks are written with the fraction digits their
- * step needs, so two ticks never read alike.
- */
 export const layoutTrend = (
   months: readonly string[],
   values: readonly (number | null)[],

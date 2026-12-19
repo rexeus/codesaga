@@ -1,9 +1,5 @@
-// Owns which `any` keywords are benign: the ones TypeScript offers no better type for.
-// A rest parameter `...args: any[]` and a generic constraint `T extends any` say "anything", which is what they mean; an `any` anywhere else is a hole.
-
 import type { Node, TSType } from "@oxc-project/types";
 
-/** The `any` keyword node of `any`, `any[]`, `Array<any>` and `ReadonlyArray<any>`; undefined for any other type. */
 const anyKeywordOf = (type: TSType): Node | undefined => {
   if (type.type === "TSAnyKeyword") {
     return type;
@@ -21,7 +17,6 @@ const anyKeywordOf = (type: TSType): Node | undefined => {
   return argument?.type === "TSAnyKeyword" ? argument : undefined;
 };
 
-/** Adds to `benign` the `any` keyword that `type`, the type of a rest parameter or a generic constraint, consists of. */
 export const benignAnyOf = (
   type: TSType | null | undefined,
   benign: WeakSet<Node>,

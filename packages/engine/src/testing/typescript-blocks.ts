@@ -3,12 +3,10 @@ import type {
   Functions,
   FunctionsPart,
 } from "../report/typescript-functions.js";
-// Tests only: complete blocks of the TypeScript deep dive with chosen figures, so a test states only what its rule reads.
 import type { Imports } from "../report/typescript-imports.js";
 import type { Strictness } from "../report/typescript-strictness.js";
 import type { Tests } from "../report/typescript-tests.js";
 
-/** A parsed repository's coverage; the blocks below join it. */
 const COVERAGE: TypeScriptDeepDive["coverage"] = {
   files: 10,
   parsed: 10,
@@ -17,12 +15,10 @@ const COVERAGE: TypeScriptDeepDive["coverage"] = {
   parser: { name: "oxc-parser", version: "9.9.9" },
 };
 
-/** The deep dive with `coverage` and the given blocks. */
 export const deepDiveWith = (
   blocks: Omit<TypeScriptDeepDive, "coverage">,
 ): TypeScriptDeepDive => ({ coverage: COVERAGE, ...blocks });
 
-/** Test figures with no case, apart from `overrides`. */
 export const testsBlock = (overrides: Partial<Tests> = {}): Tests => ({
   files: 0,
   frameworks: [],
@@ -39,7 +35,6 @@ export const testsBlock = (overrides: Partial<Tests> = {}): Tests => ({
   ...overrides,
 });
 
-/** Function figures of one set of files, apart from `overrides`. */
 export const functionsPart = (
   overrides: Partial<FunctionsPart> = {},
 ): FunctionsPart => ({
@@ -55,7 +50,6 @@ export const functionsPart = (
   ...overrides,
 });
 
-/** Function figures of production code and none of tests. */
 export const functionsBlock = (
   production: Partial<FunctionsPart>,
 ): Functions => ({
@@ -63,7 +57,6 @@ export const functionsBlock = (
   tests: functionsPart(),
 });
 
-/** Strictness with the given configs and no file outside them. */
 export const strictnessBlock = (
   configs: Strictness["configs"],
   overrides: Partial<Strictness> = {},
@@ -77,7 +70,6 @@ export const strictnessBlock = (
   ...overrides,
 });
 
-/** One config with the given governed files and `strict`; its other options are off. */
 export const configPosture = (
   path: string,
   files: number,
@@ -105,7 +97,6 @@ type ImportMap = Imports["territories"];
 
 const refOf = (path: string) => ({ path, kind: "package" as const });
 
-/** An import map over the named territories (kind `package`) with `edges` as `[from, to]` pairs. */
 export const importsBlock = (
   territories: ReadonlyArray<string>,
   edges: ReadonlyArray<readonly [string, string]>,

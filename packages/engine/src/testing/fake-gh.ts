@@ -1,13 +1,8 @@
-// Tests only: a stand-in for the `gh` CLI first on PATH, so no test reads the machine's GitHub login.
 import { Effect, FileSystem, Path } from "effect";
 import type { PlatformError, Scope } from "effect";
 
 import { setScopedEnv } from "./scoped-env.js";
 
-/**
- * Puts a fake `gh` first on PATH for the scope. Logged in, `gh auth token
- * --hostname <host>` prints `gh-token-for-<host>`; logged out, every call fails.
- */
 export const installFakeGh = (
   state: "logged-in" | "logged-out",
 ): Effect.Effect<

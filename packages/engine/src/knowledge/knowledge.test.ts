@@ -11,7 +11,6 @@ const ada = { name: "Ada", email: "ada@example.com" };
 const grace = { name: "Grace", email: "grace@example.com" };
 const dependabot = { name: "dependabot[bot]", email: "bot@example.com" };
 
-/** One commit that adds 10 lines to each of `paths`. */
 const touching = (
   time: string,
   paths: ReadonlyArray<string>,
@@ -128,7 +127,6 @@ describe("knowledge of humans and agents", () => {
 
 describe("knowledge islands and orphaned directories", () => {
   it("reports an island and an orphaned directory with their reasons", () => {
-    // Ada last committed 2025-06-01, long before now: src is her island and nobody active knows it
     const result = run(
       [touching("2025-06-01T00:00:00Z", srcFiles, { author: ada })],
       srcFiles,

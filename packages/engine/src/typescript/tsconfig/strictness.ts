@@ -1,6 +1,3 @@
-// Owns the strictness block and each territory's `strict`: the configs read, their effective options and the files each governs.
-// Pure over the loaded configs, so the report's figures and a territory's come from the same assignment.
-
 import type {
   Strictness,
   TerritoryStrict,
@@ -18,32 +15,25 @@ import type { Posture } from "./effective-options.js";
 import { FIRST_STRICT_BY_DEFAULT_MAJOR } from "./typescript-version.js";
 import type { DeclaredTypeScript } from "./typescript-version.js";
 
-/** What reading the repository's configs and manifests found. */
 export type TsconfigProject = {
   readonly configs: ReadonlyArray<LoadedTsconfig>;
   readonly typescript: DeclaredTypeScript;
 };
 
-/** The block, and the `strict` of any set of files. */
 export type StrictnessAnalysis = {
   readonly section: Strictness;
-  /** `strict` over the governed files among `paths`; undefined when none is governed. */
   readonly strictOf: (
     paths: ReadonlyArray<string>,
   ) => TerritoryStrict | undefined;
-  /** `noUncheckedIndexedAccess` over the governed files among `paths`, on the same terms as `strictOf`. */
   readonly indexedAccessOf: (
     paths: ReadonlyArray<string>,
   ) => TerritoryStrict | undefined;
-  /** The path of the config that governs the file at `path`; undefined when none does or the path was not assigned. */
   readonly governingConfigOf: (path: string) => string | undefined;
 };
 
-/** Whether the file is a plain `tsconfig.json`, which is a project of its directory even when others extend it. */
 const isPlainName = (path: string): boolean =>
   path === "tsconfig.json" || path.endsWith("/tsconfig.json");
 
-/** On when every declared major defaults `strict` to true, off when none does, `unknown` when they differ or none is known. */
 const strictByDefaultOf = ({ majors }: DeclaredTypeScript): Tri => {
   const strict = majors.map((major) => major >= FIRST_STRICT_BY_DEFAULT_MAJOR);
   if (strict.length === 0 || strict.includes(true) === strict.includes(false)) {
@@ -65,7 +55,6 @@ const summarize = (values: ReadonlySet<Tri>): TerritoryStrict | undefined => {
   return values.has(false) ? false : undefined;
 };
 
-/** One flag over the governed files among `paths`, as the configs that govern them set it. */
 const summarizeFlag = (
   paths: ReadonlyArray<string>,
   governor: ReadonlyMap<string, string | undefined>,
@@ -85,7 +74,6 @@ const summarizeFlag = (
     ),
   );
 
-/** The config each path is governed by, undefined for a path no config governs. */
 const assignmentOf = (
   configs: ReadonlyArray<LoadedTsconfig>,
   postures: ReadonlyMap<string, Posture>,
@@ -111,10 +99,6 @@ const byFilesThenPath = (
   right.files - left.files ||
   Number(left.path > right.path) - Number(left.path < right.path);
 
-/**
- * Reads the posture of every config and assigns `paths`, the universe's
- * TypeScript and JavaScript files, to the config that governs each.
- */
 export const strictnessOf = (
   { configs, typescript }: TsconfigProject,
   paths: ReadonlyArray<string>,

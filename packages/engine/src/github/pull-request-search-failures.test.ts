@@ -35,7 +35,6 @@ const rateLimits: ReadonlyArray<RateLimitCase> = [
     },
     resetAt: "2026-07-01T10:00:00.000Z",
   },
-  // the test clock starts at the epoch
   {
     name: "a 403 with retry-after",
     reply: { status: 403, headers: { "retry-after": "60" } },
@@ -51,7 +50,6 @@ const rateLimits: ReadonlyArray<RateLimitCase> = [
     },
     resetAt: "2026-07-01T10:00:00.000Z",
   },
-  // a secondary limit: the reset header may name the end of the whole hour
   {
     name: "a 403 with both retry-after and a reset header, which retry-after wins",
     reply: { status: 403, headers: { ...RESET, "retry-after": "60" } },
@@ -178,7 +176,6 @@ describe("searchPullRequests gateway failures", () => {
       yield* TestClock.adjust("1 second");
       yield* Fiber.join(fiber);
 
-      // the 503, its retry, then the closed search
       assert.strictEqual(recovering.requests.length, 3);
     }),
   );

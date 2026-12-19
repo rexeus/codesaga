@@ -1,8 +1,3 @@
-/**
- * The Lucide icons the page draws. `scripts/build.ts` inlines exactly these
- * from `lucide-static` and fails when one does not exist, so adding a glyph
- * means adding its Lucide name here.
- */
 export const ICON_NAMES = [
   "activity",
   "align-left",

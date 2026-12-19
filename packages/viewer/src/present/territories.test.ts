@@ -40,7 +40,6 @@ const territory = (overrides: Partial<Territory>): Territory => ({
 
 const NOW = "2026-10-02T09:00:00.000Z";
 
-/** The sample report with 100 universe files, dated `NOW`; `solo` leaves one contributor. */
 const reportOf = (solo = false): Report => {
   const report = sampleReport();
   return {
@@ -76,7 +75,6 @@ describe("territoryViews", () => {
   );
 
   it("says when the territory last changed, relative to the report's date", () => {
-    // 14 Aug to 2 Oct 2026 is 49 days
     expect(card?.changed).toBe("7 weeks ago");
   });
 
@@ -176,7 +174,6 @@ describe("the experts of a card", () => {
   });
 
   it("leaves the bar weight no expert holds as unclaimed", () => {
-    // 12 + 5 + 2 + 1 of 20 files
     expect(card?.unclaimed).toBe(0);
     expect(other?.unclaimed).toBe(5);
   });

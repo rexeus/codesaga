@@ -1,6 +1,3 @@
-// Owns turning per-file blame into the line owners of a set of files.
-// Counts every author, bots and agents included, and marks which they are.
-
 import { Order } from "effect";
 
 import { authorKind } from "../automation/classify.js";
@@ -9,7 +6,6 @@ import { roundReported } from "../report/precision.js";
 import type { Report } from "../report/report.js";
 import type { LineAuthors } from "./parse-blame.js";
 
-/** The owners of a set of files, as the report shows them. */
 export type LineOwners = NonNullable<
   Report["knowledge"]["directories"][number]["lineOwners"]
 >;
@@ -18,13 +14,9 @@ type LineOwner = LineOwners["owners"][number];
 
 const MAX_OWNERS = 5;
 
-/** What the owners of lines are read from. */
 export type Ownership = {
-  /** The authors of every blamed universe file, by path. */
   readonly files: ReadonlyMap<string, LineAuthors>;
-  /** The universe files whose blame failed. */
   readonly failed: ReadonlySet<string>;
-  /** The identities of the history, by email, which name an author as the rest of the report does. */
   readonly signatures: ReadonlyArray<Signature>;
   readonly identities: ReadonlyMap<string, { readonly name: string }>;
 };
@@ -39,12 +31,6 @@ const byLinesThenName = Order.combine(
   ),
 );
 
-/**
- * The five authors with the most lines among `paths`, the lines of all
- * authors together, and how many of the paths git failed to blame. A path
- * without blame adds no lines. A name comes from the history when the
- * email appears there, from blame otherwise.
- */
 export const lineOwnersOf = (
   paths: ReadonlyArray<string>,
   { files, failed, identities, signatures }: Ownership,
@@ -82,7 +68,6 @@ export const lineOwnersOf = (
   };
 };
 
-/** `{ lineOwners }` when there are owners, nothing otherwise: the key is absent without `--blame`. */
 export const lineOwnersField = (
   lineOwners: LineOwners | undefined,
 ): { readonly lineOwners?: LineOwners } =>

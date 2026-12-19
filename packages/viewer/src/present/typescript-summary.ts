@@ -9,29 +9,23 @@ import {
 } from "./format.js";
 import { strictFiles } from "./typescript-strictness.js";
 
-/** The TypeScript deep dive of a report, which only reports with TypeScript or JavaScript files carry. */
 export type TypeScriptDeepDive = NonNullable<
   NonNullable<Report["deepDives"]>["typescript"]
 >;
 
 type Coverage = TypeScriptDeepDive["coverage"];
 
-/** What the deep dive could read, in words. */
 export type CoverageView = {
-  /** `1,685 of 1,687 files read`. */
   readonly headline: string;
-  /** The rest: declaration files, skipped files by reason, the parser. */
   readonly notes: readonly string[];
 };
 
-/** A figure of the summary strip with what it counts. */
 export type SummaryFigure = {
   readonly label: string;
   readonly value: string;
   readonly note: string;
 };
 
-/** What the section can show: only its coverage, or the figures and cards of every block the report carries. */
 export type TypeScriptState =
   | {
       readonly kind: "unavailable" | "unread";
@@ -40,7 +34,6 @@ export type TypeScriptState =
     }
   | {
       readonly kind: "ready";
-      /** False for a repository whose code is JavaScript only: it has no types to escape from or to check. */
       readonly typed: boolean;
       readonly coverage: CoverageView;
       readonly figures: readonly SummaryFigure[];
@@ -65,7 +58,6 @@ const skippedNote = ({ skipped }: Coverage): string[] => {
   return parts.length === 0 ? [] : [`Skipped: ${parts.join(", ")}.`];
 };
 
-/** The words of the coverage block: how many files were read and what was left out. */
 const coverageView = (coverage: Coverage): CoverageView => {
   const { files, parsed, declarationFiles, parser } = coverage;
   return {
@@ -135,7 +127,6 @@ const testFigure = ({ cases, files }: Block<"tests">): SummaryFigure => ({
       : `in ${formatNoun(files, "test file")}`,
 });
 
-/** One figure per block the report carries, in a fixed order. */
 const figuresOf = (
   deepDive: TypeScriptDeepDive,
   typed: boolean,
@@ -150,17 +141,10 @@ const figuresOf = (
   ];
 };
 
-/** Whether the repository has TypeScript files, as its code stats list the languages. */
 export const hasTypeScriptFiles = (
   languages: readonly { readonly name: string }[],
 ): boolean => languages.some(({ name }) => name === "TypeScript");
 
-/**
- * What the section shows. A parser that did not load, or a universe where no
- * file could be read, leaves the coverage and a calm note; otherwise the
- * figures of every block the report carries, in a fixed order. `typed` is
- * false for a JavaScript-only repository, which has no figure on types.
- */
 export const typeScriptState = (
   deepDive: TypeScriptDeepDive,
   typed: boolean,

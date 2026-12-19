@@ -30,7 +30,6 @@ describe("territoryTypeScript", () => {
   it("holds the escape rate against the repository's on one bar", () => {
     const view = territoryTypeScript(byPath("packages/db"), repository);
 
-    // 4.1 against 4.974 per 1,000 lines, on a bar scaled to 4.974 + 12 %
     expect(view?.escapes?.figure).toBe("4.1");
     expect(view?.escapes?.value).toBeCloseTo(4.1 / (4.974 * 1.12), 6);
     expect(view?.escapes?.reference).toBeCloseTo(1 / 1.12, 6);

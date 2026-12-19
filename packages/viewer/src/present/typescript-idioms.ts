@@ -4,7 +4,6 @@ import type { TypeScriptDeepDive } from "./typescript-summary.js";
 
 type Idioms = NonNullable<TypeScriptDeepDive["idioms"]>;
 
-/** One way of writing something, with its share of the pair or trio. */
 type IdiomSide = {
   readonly label: string;
   readonly count: number;
@@ -13,7 +12,6 @@ type IdiomSide = {
   readonly entity: string;
 };
 
-/** Ways of writing the same thing, drawn as one 100% bar. */
 export type IdiomRow = {
   readonly title: string;
   readonly sides: readonly IdiomSide[];
@@ -38,12 +36,6 @@ const row = (
   };
 };
 
-/**
- * The paired counts of the production code as bars of shares. A pair with no
- * occurrence on either side has nothing to compare and is left out. The sides
- * keep their color from row to row only by position: the report says no side
- * is better.
- */
 export const idiomRows = ({
   declarations,
   enums,
@@ -102,7 +94,6 @@ export const idiomRows = ({
     ]),
   ].filter(({ sides }) => sides.some(({ count }) => count > 0));
 
-/** What the folded card says before it is opened. */
 export const idiomsTeaser = (
   { files }: Idioms,
   rows: readonly IdiomRow[],

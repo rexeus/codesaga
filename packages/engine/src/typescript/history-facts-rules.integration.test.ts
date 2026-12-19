@@ -10,7 +10,6 @@ import {
 import { makeTempRepository } from "../testing/temp-repository.js";
 import type { TempRepository } from "../testing/temp-repository.js";
 
-/** Valid TypeScript, a syntax error as TSX. */
 const ANGLE_CAST = "const x = <string>y;\n";
 
 const run = (

@@ -24,7 +24,6 @@ const footer = ({ tool, generatedAt }: Report): HTMLElement =>
     ),
   );
 
-/** Renders the whole dashboard for `report` into `root`. */
 export const mountApp = (report: Report, root: HTMLElement): void => {
   const stories = renderStories(report);
   const pullRequests = renderPullRequests(report);

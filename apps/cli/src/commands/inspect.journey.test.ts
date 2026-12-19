@@ -13,7 +13,6 @@ const decode = (stdout: string) =>
 
 const RELATIVE_TO_ROOT = "(patterns are relative to the repository root)";
 
-// Real clock: the analysis window is resolved against now, and the commits are dated relative to it.
 describe("codesaga inspect --json", () => {
   it.live(
     "aggregates a glob into one entry that decodes with the InspectResult schema",

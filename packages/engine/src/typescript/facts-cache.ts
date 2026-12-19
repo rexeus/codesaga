@@ -1,7 +1,3 @@
-// Owns the facts cache: the digest of every parsed blob, by blob id and parse options, in the git directory.
-// A blob id is a content address, so an entry stays valid until the fingerprint changes.
-// A digest is a row of about 200 bytes, so the whole history of a repository of Effect's size is one file of a few megabytes.
-// The cache is an optimization only: reading or writing it never fails.
 import { Effect, FileSystem, Schema } from "effect";
 import type { Path } from "effect";
 
@@ -18,7 +14,6 @@ import { INPUT_GUARD_LIMITS } from "./input-guards.js";
 import { parseOptionsOf } from "./source-kinds.js";
 import type { ParserStatus } from "./typescript-parser.js";
 
-/** The file name changes with the cache document, together with its version. */
 const FACTS_CACHE_FILE = "syntax-v1.json";
 
 const OPTION_EXTENSIONS = [
@@ -32,12 +27,6 @@ const OPTION_EXTENSIONS = [
   "cjs",
 ];
 
-/**
- * What the cache file holds. A file whose `version` differs is unreadable, so
- * change the version and the file name together when this shape changes.
- * Digests are keyed by blob id and parse options (`factsKey`), and each is a
- * `digestRow` or `{ skipped }`.
- */
 const CacheDocument = Schema.fromJsonString(
   Schema.Struct({
     version: Schema.Literal(1),
@@ -61,14 +50,6 @@ const entryOf = (result: DigestResult): unknown =>
     ? digestRow(result.facts)
     : { skipped: result.reason };
 
-/**
- * What decides the digest of a blob besides its content: the parser and its
- * version, the version of `FileDigest`, the tool's own version, the limits of
- * the input guards, and how each extension is read. Digests cached under
- * another fingerprint are stale. The tool version is there so that a release
- * that changed a collector never reuses digests even if nobody raised a
- * version constant; the first run after an upgrade parses the history again.
- */
 export const factsFingerprint = (
   parser: Extract<ParserStatus, { kind: "ready" }>,
   toolVersion: string,
@@ -84,20 +65,11 @@ export const factsFingerprint = (
     ),
   });
 
-/**
- * The cache file of the repository `Git` runs in, or undefined when git
- * cannot say where its directory is.
- */
 export const factsCacheFile = (
   root: string,
 ): Effect.Effect<string | undefined, never, Git | Path.Path> =>
   cacheFile(root, FACTS_CACHE_FILE);
 
-/**
- * The digests in `file` by key, or none when it is missing, unreadable, of
- * another version, or written under another `fingerprint`. An entry that
- * does not read as a verdict is left out.
- */
 export const loadFactsCache = (
   file: string,
   fingerprint: string,
@@ -126,11 +98,6 @@ export const loadFactsCache = (
     ),
   );
 
-/**
- * Replaces the cache in `file` atomically with `kept` when it holds other
- * keys than `loaded`, the digests `loadFactsCache` returned; a failure leaves
- * the old file in place and is ignored.
- */
 export const storeFactsCache = (
   file: string,
   fingerprint: string,

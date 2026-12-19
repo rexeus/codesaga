@@ -25,7 +25,6 @@ const meter = (fraction: number): HTMLElement => {
 type Entry = {
   readonly name: Node;
   readonly place: Node;
-  /** The figure over the largest of the list, 0 to 1. */
   readonly fraction: number;
   readonly figure: string;
   readonly unit: string;
@@ -57,13 +56,11 @@ const functionRow = ({
     unit: lines,
   });
 
-/** The histograms of function complexity and length, as the Stats section draws its own. */
 export const functionHistograms = (functions: Functions): HTMLElement[] => [
   histogramCard(complexityHistogram(functions)),
   histogramCard(lengthHistogram(functions)),
 ];
 
-/** The five hardest production functions, and a line on the tests' own. */
 export const topFunctionsCard = (functions: Functions): HTMLElement => {
   const rows = topFunctionRows(functions);
   const tests = testFunctionsLine(functions);
@@ -77,7 +74,6 @@ export const topFunctionsCard = (functions: Functions): HTMLElement => {
   );
 };
 
-/** Where hard functions meet many revisions: the files that are in the top decile of both. */
 export const changeCard = (change: ComplexityAndChange): HTMLElement => {
   const view = changeView(change);
   return card(

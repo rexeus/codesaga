@@ -1,7 +1,3 @@
-// Owns what the deep dive keeps of one parsed file: small, serialisable facts, never the syntax tree.
-// An AST is about a dozen times the source and costs more to move between threads than to parse, so only facts cross the parser's boundary.
-// Every fact is a count, or a small list, that adds up over files.
-
 import { ecosystemCollector } from "./ecosystem/hook-facts.js";
 import type { EcosystemFacts } from "./ecosystem/hook-facts.js";
 import { functionCollector } from "./functions/function-collector.js";
@@ -19,16 +15,10 @@ import { typeSafetyCollector } from "./type-safety/type-safety-facts.js";
 import type { TypeSafetyFacts } from "./type-safety/type-safety-facts.js";
 import { walk } from "./walk.js";
 
-/**
- * The version of `FileFacts`. Facts a cache holds under another version are
- * stale, so it rises with every change to what the facts mean or contain.
- */
 const FILE_FACTS_VERSION = 10;
 
-/** The facts of one parsed file. */
 export type FileFacts = {
   readonly version: typeof FILE_FACTS_VERSION;
-  /** Syntax tree nodes the walk visited: how much code the facts rest on. */
   readonly nodes: number;
   readonly typeSafety: TypeSafetyFacts;
   readonly modules: ModuleFacts;
@@ -39,19 +29,12 @@ export type FileFacts = {
   readonly markers: MarkerFacts;
 };
 
-/** Whether a value that crossed a process boundary is the facts of the current version. */
 export const isFileFacts = (value: unknown): value is FileFacts =>
   typeof value === "object" &&
   value !== null &&
   "version" in value &&
   value.version === FILE_FACTS_VERSION;
 
-/**
- * The facts of one parsed file, from a single walk over its program; `text`
- * is the source the parse read, for the facts that need lines. Pure over the
- * parse and synchronous. Throws a `RangeError` where the tree is nested
- * deeper than the stack allows.
- */
 export const fileFactsOf = (parsed: ParsedSource, text: string): FileFacts => {
   let nodes = 0;
   const typeSafety = typeSafetyCollector();

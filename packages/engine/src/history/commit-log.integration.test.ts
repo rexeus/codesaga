@@ -12,7 +12,6 @@ const cacheFileOf = (repo: TempRepository) =>
     path.join(repo.directory, ".git", "codesaga", "history-v2.json"),
   );
 
-/** Reads the commits of HEAD and reports the revisions every `git log` of the read was asked for. */
 const read = (
   repo: TempRepository,
   options: {
@@ -314,7 +313,6 @@ layer(NodeServices.layer)(
         const fs = yield* FileSystem.FileSystem;
         const repo = yield* makeTempRepository;
         yield* commitTwice(repo);
-        // A file where the cache directory belongs, which fails for any user.
         yield* fs.writeFileString(`${repo.directory}/.git/codesaga`, "");
 
         const first = yield* read(repo);

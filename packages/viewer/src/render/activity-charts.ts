@@ -41,7 +41,6 @@ const peakLabel = ({ commits }: ActivityLayout): SVGElement[] => {
   return [label];
 };
 
-/** Commits per week or month: older bars softened, the average dashed, the peak named. */
 export const commitsChart = (layout: ActivityLayout): Required<Plot> => {
   const { commits, buckets, plot } = layout;
   const hover = hoverZones(layout.zones, plot.height, (index) => ({
@@ -78,7 +77,6 @@ export const commitsChart = (layout: ActivityLayout): Required<Plot> => {
   };
 };
 
-/** Lines added above the zero line and deleted below it, on one scale. */
 export const churnChart = (layout: ActivityLayout): Required<Plot> => {
   const hover = hoverZones(layout.zones, layout.plot.height, (index) => ({
     title: layout.buckets[index]?.label ?? "",
@@ -108,7 +106,6 @@ export const churnChart = (layout: ActivityLayout): Required<Plot> => {
   };
 };
 
-/** People with at least one commit, per month. */
 export const contributorsChart = (layout: ActivityLayout): Required<Plot> => {
   const { bars, ticks, zones, timeTicks } = layout.contributors;
   const hover = hoverZones(zones, layout.plot.height, (index) => ({

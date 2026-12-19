@@ -1,6 +1,3 @@
-// Owns turning the function facts of many files into the report's `functions` block and the figures a territory carries.
-// Percentiles come from the files' score tallies, so they are exact; the bands are the sums of the files' bands.
-
 import type {
   FunctionsPart,
   Functions,
@@ -18,11 +15,9 @@ import {
 
 const functionsOf = (file: ParsedFile) => file.facts.functions;
 
-/** The functions in the bands at or above the complexity limit. */
 const overLimit = (bands: ReadonlyArray<number>): number =>
   sum(bands.slice(COMPLEXITY_EDGES.indexOf(COMPLEXITY_LIMIT) + 1));
 
-/** The highest score among the files' functions; 0 for none. */
 const maxScoreOf = (files: ReadonlyArray<ParsedFile>): number =>
   files.reduce(
     (highest, file) =>
@@ -96,7 +91,6 @@ const partOf = (files: ReadonlyArray<ParsedFile>): FunctionsPart => {
   };
 };
 
-/** Production code and tests apart. */
 export const functionsReportOf = (
   files: ReadonlyArray<ParsedFile>,
 ): Functions => ({
@@ -104,7 +98,6 @@ export const functionsReportOf = (
   tests: partOf(files.filter(({ path }) => isTestPath(path))),
 });
 
-/** What a territory carries of its production functions. */
 export type TerritoryFunctions = {
   readonly functions: number;
   readonly complexFunctions: number;
@@ -112,7 +105,6 @@ export type TerritoryFunctions = {
   readonly maxComplexity: number;
 };
 
-/** The count of production functions, the share at 15 or more and the highest score, undefined when the files hold no production function. */
 export const productionFunctionFigures = (
   files: ReadonlyArray<ParsedFile>,
 ): TerritoryFunctions | undefined => {

@@ -11,7 +11,6 @@ import type { FirstParentCommit } from "./first-parent.js";
 const lines = (count: number, tag: string) =>
   Array.from({ length: count }, (_, index) => `${tag} ${index}\n`).join("");
 
-/** The files the commits leave behind when applied in order: path to blob id. */
 const replayed = (commits: ReadonlyArray<FirstParentCommit>) => {
   const state = new Map<string, string>();
   for (const { changes } of commits) {
@@ -28,7 +27,6 @@ const replayed = (commits: ReadonlyArray<FirstParentCommit>) => {
   );
 };
 
-/** `git ls-tree -r HEAD` as path to blob id. */
 const treeOf = (repo: TempRepository) =>
   repo.git("ls-tree", "-r", "HEAD").pipe(
     Effect.map((listing) =>
@@ -45,7 +43,6 @@ const treeOf = (repo: TempRepository) =>
     ),
   );
 
-/** The first-parent chain of HEAD, and whether replaying it ends in HEAD's tree. */
 const chainOf = (repo: TempRepository) =>
   Effect.gen(function* () {
     const chain = yield* readFirstParent("HEAD").pipe(

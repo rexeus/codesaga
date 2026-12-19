@@ -9,7 +9,6 @@ const storiesOf = (times: ReadonlyArray<string>, extra = {}) =>
 const kindsOf = (times: ReadonlyArray<string>, extra = {}) =>
   storiesOf(times, extra).map(({ kind }) => kind);
 
-/** `count` noon commits spread over weekdays from Monday 2026-06-01, one per day. */
 const weekdayNoons = (count: number): ReadonlyArray<string> =>
   Array.from({ length: count }, (_, index) =>
     new Date(
@@ -17,7 +16,6 @@ const weekdayNoons = (count: number): ReadonlyArray<string> =>
     ).toISOString(),
   );
 
-/** A sample of 20 weekday commits where the first `replaced` happen at `time` of day instead. */
 const withReplaced = (replaced: number, time: string) =>
   weekdayNoons(20).map((noon, index) =>
     index < replaced ? `${noon.slice(0, 10)}T${time}Z` : noon,
@@ -32,7 +30,6 @@ const days = (from: number, to: number) =>
 const dayOf = (count: number) =>
   Array.from({ length: count }, () => "2026-03-10T09:00:00Z");
 
-// Saturday 2026-06-06 and Sunday 2026-06-07
 const withWeekend = (weekendCommits: number) => [
   ...weekdayNoons(20 - weekendCommits),
   ...["2026-06-06T12:00:00Z", "2026-06-07T12:00:00Z"]
@@ -58,7 +55,6 @@ describe("rhythmStories streak", () => {
   });
 
   it("counts a commit on the author's local day, not the UTC day", () => {
-    // 23:30 UTC on June 3 is June 4, 01:30 at +02:00: only then are the days consecutive
     const times = [...days(1, 3), ...days(5, 7)];
     const local = commitsAt(["2026-06-03T23:30:00Z"], { offsetMinutes: 120 });
 
@@ -158,7 +154,6 @@ describe("rhythmStories night owls", () => {
   });
 
   it("reads the hour in the author's local time", () => {
-    // 20:00 UTC is 23:00 at +03:00
     const kinds = kindsOf(withReplaced(4, "20:00:00"), { offsetMinutes: 180 });
 
     expect(kinds).toContain("night-owls");

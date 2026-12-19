@@ -1,4 +1,3 @@
-// An HttpClient that answers GitHub GraphQL requests from a script and records them, so no journey touches a network.
 import { Effect, Layer, Schema } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
@@ -11,23 +10,19 @@ const RequestBody = Schema.fromJsonString(
   }),
 );
 
-/** What the command under test sent to GitHub. */
 export type GithubRequest = {
   readonly url: string;
   readonly authorization: string | undefined;
-  /** The search string and page cursor of the GraphQL variables. */
   readonly search: string;
   readonly cursor: string | null;
 };
 
-/** One scripted answer. */
 export type GithubReply = {
   readonly status?: number;
   readonly headers?: Readonly<Record<string, string>>;
   readonly body?: unknown;
 };
 
-/** A GraphQL search result with `nodes` and no further page. */
 export const searchResult = (nodes: ReadonlyArray<unknown>): GithubReply => ({
   body: {
     data: {
@@ -40,13 +35,11 @@ export const searchResult = (nodes: ReadonlyArray<unknown>): GithubReply => ({
   },
 });
 
-/** The answer to a request nobody scripted: an error, so an unexpected request fails loudly. */
 export const unscripted: GithubReply = {
   status: 500,
   body: { message: "unscripted request" },
 };
 
-/** A client answering with `reply`; `requests` fills as the command sends them. */
 export const stubGithub = (
   reply: (request: GithubRequest) => GithubReply,
 ): {

@@ -4,7 +4,6 @@ import { vi } from "vitest";
 
 import { loadOxcParser } from "./oxc-loader.js";
 
-// The generated loader throws like this from the first call into the binding when no platform package matches.
 vi.mock("oxc-parser", () => ({
   rawTransferSupported: () => {
     throw new Error(

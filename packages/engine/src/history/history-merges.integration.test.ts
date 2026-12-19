@@ -18,7 +18,6 @@ const history = (repo: TempRepository) =>
     });
   }).pipe(Effect.provide(Git.layer(repo.directory)));
 
-/** main and feature fork after a.ts, each add a file, and feature is merged back with a merge commit. */
 const commitMergedBranches = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit("2026-03-01T12:00:00Z", { "a.ts": "a\n" });

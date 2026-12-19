@@ -1,43 +1,30 @@
-// Owns the import graph of the files: one node per TypeScript or JavaScript file, one edge per file pair where one imports the other.
-// Built from the module requests each parsed file stored and resolved by `createResolver`; the pure data the figures are computed from.
-
 import { isTestPath } from "../../universe/path-kinds.js";
 import type { ParsedFile } from "../parsed-file.js";
 import { createResolver } from "./resolve.js";
 import type { Resolution, ResolverInputs } from "./resolve.js";
 
-/** A file importing another; `isType` when every request of the pair only brings types. */
 type ImportEdge = {
   readonly from: number;
   readonly to: number;
   readonly isType: boolean;
 };
 
-/** How many files name each specifier that points into the repository where no file can be found. */
 type UnresolvedCounts = ReadonlyMap<string, number>;
 
-/** The graph and what the resolver made of the requests that are no edge. */
 export type ImportGraph = {
-  /** The nodes' paths, in path order; a node's number is its position. */
   readonly paths: ReadonlyArray<string>;
-  /** The number of each path. */
   readonly indexOf: ReadonlyMap<string, number>;
-  /** Whether the node at that position is a test file. */
   readonly isTest: ReadonlyArray<boolean>;
-  /** Each file pair once, in the order of the importing file; a self-import is an edge from a node to itself. */
   readonly edges: ReadonlyArray<ImportEdge>;
-  /** Specifiers resolved to a file, and those counted without being resolved, each counted once per file that names it. */
   readonly requests: {
     readonly resolved: number;
     readonly external: number;
     readonly assets: number;
-    /** Calls to `import()` and `require()` with a computed argument. */
     readonly dynamicUnresolvable: number;
     readonly unresolved: UnresolvedCounts;
   };
 };
 
-/** What one file's requests came to: the files it imports, each with whether only types, and what each distinct specifier resolved to. */
 type FileRequests = {
   readonly targets: ReadonlyMap<number, boolean>;
   readonly outcomes: ReadonlyMap<string, Resolution>;
@@ -86,12 +73,6 @@ const tally = (counts: Tally, outcomes: ReadonlyMap<string, Resolution>) => {
   }
 };
 
-/**
- * The graph over `paths`, every TypeScript and JavaScript file of the
- * universe, with the edges of `parsed`, the files whose requests are known.
- * Files that were skipped or are declaration files are nodes without outgoing
- * edges. `aliasesFor` and `manifests` say how bare specifiers resolve.
- */
 export const importGraphOf = (
   paths: ReadonlyArray<string>,
   parsed: ReadonlyArray<ParsedFile>,

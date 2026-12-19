@@ -22,7 +22,6 @@ const punchcard = (cells: Record<string, number>): number[][] =>
 
 describe("rhythmOf", () => {
   it("shares the weekend and night commits out of all commits", () => {
-    // Monday 10:00 (6), Tuesday 23:00 (2), Saturday 03:00 (1), Sunday 10:00 (1)
     const rhythm = rhythmOf(
       punchcard({ "0:10": 6, "1:23": 2, "5:3": 1, "6:10": 1 }),
       NIGHT,

@@ -8,7 +8,6 @@ describe("layoutSparkline", () => {
   it("puts the lowest value at the bottom and the highest at the top, end to end", () => {
     const sparkline = layoutSparkline([2, 10, 6], SIZE, 2);
 
-    // x runs from 2 to 102; y from 35 (height less 5) up to 7
     expect(sparkline?.history).toBe("M2.0,35.0L52.0,7.0L102.0,21.0");
     expect(sparkline?.end).toEqual({ x: 102, y: 21 });
   });

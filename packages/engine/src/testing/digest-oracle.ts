@@ -1,4 +1,3 @@
-// Tests only: the digest of a source next to what the full facts of the same source say, for suites that hold the digest walk's skips to the walk of every collector over every node.
 import {
   digestOfSource,
   factsOfSource,
@@ -6,7 +5,6 @@ import {
 import type { FileFacts } from "../typescript/file-facts.js";
 import { oxcParse } from "./oxc-parser.js";
 
-/** What a digest holds that the full facts of the same file hold too, computed from those facts alone: the walk of every collector over every node. */
 const sharedWith = (facts: FileFacts, text: string) => {
   const { typeSafety, modules, functions, tests } = facts;
   const suppressions =
@@ -37,7 +35,6 @@ const sharedWith = (facts: FileFacts, text: string) => {
   };
 };
 
-/** The shared part of the digest and of the facts of one source, or the reason either was not made. */
 export const bothOf = (path: string, text: string) => {
   const digest = digestOfSource(oxcParse, { path, text });
   const facts = factsOfSource(oxcParse, { path, text });

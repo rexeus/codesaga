@@ -88,8 +88,6 @@ describe("codesaga inspect --json TypeScript figures", () => {
 
 describe("codesaga analyze --json when a file crashes the parser", () => {
   it.live(
-    // Whether this payload crashes the native parser or overflows the walker
-    // depends on the machine's stack size; either way the run survives.
     "still produces the JSON when a file is too deep to parse, and counts it",
     () =>
       Effect.gen(function* () {

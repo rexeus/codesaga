@@ -10,7 +10,6 @@ import type { TempRepository } from "../testing/temp-repository.js";
 import { InvalidCompare } from "./analysis-window.js";
 import { analyze } from "./analyze.js";
 
-// --compare 30d: the window starts 2026-02-08T00:00Z, the previous span 2026-01-09T00:00Z.
 const setNow = TestClock.setTime(Date.parse("2026-03-10T00:00:00Z"));
 
 const lines = (prefix: string, count: number): string =>
@@ -24,15 +23,6 @@ const dependabot = {
   email: "49699333+dependabot[bot]@users.noreply.github.com",
 };
 
-/**
- *  1  01-05 before both spans  Ada  adds src/a.ts (10 lines) and a lockfile
- *  2  01-09 00:00:00Z, previous.since  Ada  appends 2 lines to src/a.ts
- *  3  01-20  Grace  adds src/b.ts (5 lines)
- *  4  02-07 23:59:59Z, last second before the window  Dependabot  changes the lockfile
- *  5  02-08 00:00:00Z, window.since  Grace  appends 3 lines to src/b.ts, co-authored by Claude
- *  6  02-20  Linus  adds src/c.ts (4 lines)
- *  7  03-05  Ada  appends 1 line to src/a.ts
- */
 const commitAroundTheBoundary = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit(
@@ -99,7 +89,6 @@ const expectedComparison = {
   delta: {
     commits: { change: 0, ratio: 0 },
     activeContributors: { change: 1, ratio: 0.5 },
-    // 1 / 7
     added: { change: 1, ratio: 0.1429 },
     deleted: { change: 0, ratio: null },
     aiShare: 0.3333,
@@ -136,7 +125,6 @@ layer(analyzeServices)("analyze --compare", (it) => {
         const repo = yield* makeTempRepository;
         yield* commitAroundTheBoundary(repo);
 
-        // 60d: the window starts 2026-01-09, the previous span 2025-11-10, before the first commit on 2026-01-05
         const report = yield* analyze(
           analyzeOptionsFor(repo, { compare: "60d" }),
         );

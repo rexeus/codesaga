@@ -53,8 +53,6 @@ describe("typeScriptState", () => {
   it("explains each figure with the counts behind it", () => {
     const state = stateOf(deepDive);
 
-    // 191 sites; 294 of 338 governed files are strict (the admin config is not);
-    // 47 of 1,840 functions score 15 or more; 1 cycle exists only through types
     expect(
       state.kind === "ready" && state.figures.map(({ note }) => note),
     ).toEqual([

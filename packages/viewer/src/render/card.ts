@@ -1,7 +1,6 @@
 import { h } from "./dom.js";
 import { bindTooltip } from "./tooltip.js";
 
-/** A chart-styled card: a title and a subtitle, then its content. */
 export const card = (
   title: string,
   subtitle: string,
@@ -23,7 +22,6 @@ export const card = (
     ...content,
   );
 
-/** One part of a stacked bar: it takes a share of the bar by `weight`, and its tooltip says `tip`. */
 export const weightedSegment = (
   weight: number,
   entity: string,

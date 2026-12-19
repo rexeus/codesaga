@@ -10,7 +10,6 @@ import {
 } from "../testing/contributor-badge-facts.js";
 import { contributorBadges } from "./contributor-badges.js";
 
-// the six months back from 2026-07-01 are (06-01, 07-01], (05-01, 06-01], ... (01-01, 02-01]
 const monthly = (...months: ReadonlyArray<string>) =>
   months.map((month) => commit(at(`2026-${month}-15T12:00:00Z`)));
 const sixMonths = ["06", "05", "04", "03", "02", "01"];

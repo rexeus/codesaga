@@ -42,7 +42,6 @@ const footerNote = (
   );
 };
 
-/** The footer of a collapsed card: what is inside it at this detail, and the button that opens it. */
 const footer = (view: TerritoryView, controls: TreeControls): HTMLElement =>
   h(
     "div",
@@ -74,7 +73,6 @@ const badgeRow = (view: TerritoryView): HTMLElement[] => {
   return footerChips.length === 0 ? [] : [h("div", "badges", ...footerChips)];
 };
 
-/** A collapsed territory card: its experts as a stacked bar and rows, its truck factor, badges and what is inside it. */
 export const territoryCard = (
   view: TerritoryView,
   controls: TreeControls,
@@ -94,7 +92,6 @@ export const territoryCard = (
   return focusable(element, `node:${view.key}`);
 };
 
-/** A solo repository's collapsed card: its lines as a number and a bar against the biggest territory, since every expert is the same person. */
 export const soloTerritoryCard = (
   view: TerritoryView,
   controls: TreeControls,

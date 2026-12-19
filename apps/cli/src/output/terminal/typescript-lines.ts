@@ -1,5 +1,3 @@
-// Owns the "Deep dive: TypeScript" block of the `analyze` view: coverage, type safety, strictness, complexity, modules, ecosystem, imports and tests in at most eight lines.
-// Counts only, except the parser's own words and the names of tools, which pass terminal-safe escaping.
 import type { Report } from "@codesaga/engine";
 
 import { escapeForTerminal } from "../escape.js";
@@ -11,10 +9,8 @@ type TypeScript = NonNullable<NonNullable<Report["deepDives"]>["typescript"]>;
 
 const SEPARATOR = " · ";
 const TOP_TOOLS = 4;
-/** The tools worth naming beside the code: what the code is built with, not how it is checked or built. */
 const STACK = new Set(["framework", "server", "data", "library", "validation"]);
 
-/** One decimal at most: `4`, `4.1`. */
 const figure = (value: number): string => count(Math.round(value * 10) / 10);
 
 const coverageLine = ({ coverage }: TypeScript): string => {
@@ -122,7 +118,6 @@ const testsLine = ({
     ...(focused === 0 ? [] : [`${count(focused)} focused`]),
   ].join(SEPARATOR);
 
-/** The lines of the blocks that exist, in the order of the plan. */
 const linesOf = (typescript: TypeScript): ReadonlyArray<string> => {
   const {
     typeSafety,
@@ -145,7 +140,6 @@ const linesOf = (typescript: TypeScript): ReadonlyArray<string> => {
   ];
 };
 
-/** The TypeScript deep dive as a labelled block of at most eight lines; no lines at all without it. */
 export const typescriptLines = (
   { deepDives }: Report,
   style: Style,

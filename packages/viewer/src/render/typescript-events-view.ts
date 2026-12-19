@@ -26,11 +26,6 @@ const eventRow = ({
   );
 };
 
-/**
- * A timeline of the compiler flags that were turned on or off, newest first:
- * the day, the flag, what happened and the config. Configs that changed the
- * same way on the same day share one row. Null without a change.
- */
 export const eventsBlock = (events: Events): HTMLElement | null => {
   const rows = eventRows(events);
   if (rows.length === 0) {

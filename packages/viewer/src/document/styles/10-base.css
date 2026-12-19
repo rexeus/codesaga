@@ -81,7 +81,6 @@ svg {
   color: var(--accent-ink);
 }
 
-/* Sections of the page: an eyebrow, a title and a line, then the cards. */
 .block {
   padding-top: 72px;
 }

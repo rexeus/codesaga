@@ -1,6 +1,3 @@
-// Owns joining complexity to change: how many of the revisions landed in files whose hardest function is hard, and which files are in the top decile of both.
-// A file's complexity is its hardest function's, so a long file of easy functions is not inflated. One line on purpose: codeheat owns hotspots.
-
 import type { ComplexityAndChange } from "../../report/typescript-functions.js";
 import { percentile, tallyOf } from "../../stats/distribution.js";
 import { ratioOf, sum } from "../../stats/measures.js";
@@ -31,12 +28,6 @@ const byRevisionsThenHardnessThenPath = (left: Row, right: Row): number =>
   right.complexity - left.complexity ||
   Number(left.path > right.path) - Number(left.path < right.path);
 
-/**
- * The join of the production files' hardest functions with their revisions,
- * `revisions` being the commits per path in its current life, and `shallow`
- * whether the history is a shallow clone, which the block says. Undefined when
- * no production file holds a function.
- */
 export const complexityAndChangeOf = (
   files: ReadonlyArray<ParsedFile>,
   revisions: ReadonlyMap<string, number>,

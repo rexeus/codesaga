@@ -9,7 +9,6 @@ const ANY = MEASURES.indexOf("any");
 const FILES = MEASURES.indexOf("files");
 const ESM = MEASURES.indexOf("esmFiles");
 
-/** Digests named by blob id. */
 const blobs = new Map<string, FileDigest>([
   ["one", digestWith({ any: 1 })],
   ["three", digestWith({ any: 3 })],
@@ -17,7 +16,6 @@ const blobs = new Map<string, FileDigest>([
   ["esm", digestWith({ esm: true })],
   ["cjs", digestWith({ commonjs: true })],
 ]);
-/** Digests exist for scripts only, as the history's facts have them. */
 const lookup = (oid: string, path: string) =>
   path.endsWith(".md") ? undefined : blobs.get(oid);
 
@@ -41,7 +39,6 @@ const remove = (path: string, previousOid: string): Change => ({
 
 const jan = monthOf(at("2026-01-15"));
 
-/** `[files, any]` of production code after each of `months` months from January. */
 const replay = (
   commits: ReadonlyArray<{
     time: number;
@@ -117,7 +114,6 @@ describe("monthlyTotals over merges and renames", () => {
         { time: at("2026-01-10"), changes: [add("a.ts", "one")] },
         { time: at("2026-02-10"), changes: [edit("a.ts", "two", "one")] },
         {
-          // The merge against its first parent: a.ts is gone, b.ts holds the edit.
           time: at("2026-03-10"),
           changes: [remove("a.ts", "two"), add("b.ts", "three")],
         },

@@ -22,7 +22,6 @@ const edit = (path: string, added: number, deleted: number) => [
 ];
 const isCodePath = (path: string): boolean => path.endsWith(".ts");
 
-// 4 commits, 2 contributors, 15 lines added and 2 deleted in code files, no AI
 const before: ReadonlyArray<ClassifiedCommit> = [
   classifiedCommit({ author: ada, changes: edit("src/a.ts", 10, 2) }),
   classifiedCommit({ author: grace, changes: edit("src/b.ts", 5, 0) }),
@@ -34,7 +33,6 @@ const before: ReadonlyArray<ClassifiedCommit> = [
   classifiedCommit({ author: ada }),
 ];
 
-// 6 commits, 3 contributors, 40 lines added and 10 deleted, 3 of 6 commits with AI
 const after: ReadonlyArray<ClassifiedCommit> = [
   classifiedCommit({ author: ada, changes: edit("src/a.ts", 20, 4) }),
   classifiedCommit({
@@ -88,7 +86,6 @@ describe("comparison", () => {
       delta: {
         commits: { change: 2, ratio: 0.5 },
         activeContributors: { change: 1, ratio: 0.5 },
-        // 25 / 15 and 8 / 2
         added: { change: 25, ratio: 1.6667 },
         deleted: { change: 8, ratio: 4 },
         aiShare: 0.5,

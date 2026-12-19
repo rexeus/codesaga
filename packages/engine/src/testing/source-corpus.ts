@@ -1,9 +1,7 @@
-// Tests only: the engine's own TypeScript sources as a corpus of real files, for suites that compare two ways of reading the same code.
 import { Effect, FileSystem, Path } from "effect";
 
 import type { SourceText } from "../typescript/facts-of-source.js";
 
-/** Every non-declaration `.ts` file below the engine's `src`, with its path relative to it. */
 export const engineSources: Effect.Effect<
   ReadonlyArray<SourceText>,
   never,

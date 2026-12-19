@@ -5,7 +5,6 @@ import type { InventoryFile } from "../universe/inventory.js";
 import { codeStats } from "./code-stats.js";
 import { withRepositoryDetail } from "./repository-detail.js";
 
-/** Tab-indented lines at the given levels: complexity is their sum over their count. */
 const withLevels = (...levels: ReadonlyArray<number>): string =>
   levels.map((level) => `${"\t".repeat(level)}x\n`).join("");
 
@@ -37,7 +36,6 @@ describe("withRepositoryDetail histograms", () => {
   });
 
   it("puts levels per line of 0.2, 0.25, 0.5, 1, 1.5 and 2 into the next bucket from each edge", () => {
-    // four lines each, except 0.2 which is one level over five lines
     const files = [
       ["a", withLevels(1, 0, 0, 0, 0)],
       ["b", withLevels(1, 0, 0, 0)],

@@ -14,7 +14,6 @@ describe("optionRows", () => {
   it("splits the governed files by what their config sets, on first", () => {
     const rows = optionRows(strictness);
 
-    // 338 governed files: only apps/admin (44 files) has strict off
     expect(rows[0]).toEqual({
       option: "strict",
       share: "87%",
@@ -28,7 +27,6 @@ describe("optionRows", () => {
   it("weights each config by the files it governs", () => {
     const rows = optionRows(strictness);
 
-    // apps/web 96 + packages/api 64 = 160 of 338 files check indexed access
     expect(
       rows.find(({ option }) => option === "noUncheckedIndexedAccess"),
     ).toMatchObject({

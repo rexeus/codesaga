@@ -11,7 +11,6 @@ type OptionKey =
   | "noImplicitOverride"
   | "verbatimModuleSyntax";
 
-/** How the compiler option stands in a config: on, off, or left open by a config that could not be read. */
 export type OptionState = "on" | "off" | "unknown";
 
 const OPTIONS: readonly OptionKey[] = [
@@ -29,11 +28,8 @@ const stateOf = (setting: true | false | "unknown"): OptionState => {
   return setting ? "on" : "off";
 };
 
-/** One compiler option over the files the configs govern. */
 export type OptionRow = {
-  /** The option as the compiler names it. */
   readonly option: string;
-  /** The files governed by a config with the option on, and the segments of its bar, on first. */
   readonly share: string;
   readonly segments: readonly {
     readonly state: OptionState;
@@ -53,11 +49,6 @@ const filesIn = (
     .filter((config) => stateOf(config[option]) === state)
     .reduce((sum, { files }) => sum + files, 0);
 
-/**
- * The five options that tell how strict the compiler is, each as the split of
- * governed files by their config's setting. Empty without a governed file, so
- * a repository with no `tsconfig` shows no bars.
- */
 export const optionRows = ({ configs }: Strictness): OptionRow[] => {
   const total = configs.reduce((sum, { files }) => sum + files, 0);
   if (total === 0) {
@@ -78,12 +69,6 @@ export const optionRows = ({ configs }: Strictness): OptionRow[] => {
   });
 };
 
-/**
- * The files whose config has `strict` on, of the files the listed configs
- * govern; null when no config governs a file. When the report lists fewer
- * configs than it read, these are the files of the listed ones, and
- * `listedOnly` says so.
- */
 export const strictFiles = ({
   configs,
   totalConfigs,
@@ -102,16 +87,13 @@ export const strictFiles = ({
       };
 };
 
-/** A config with the five options as small flags. */
 export type ConfigRow = {
   readonly path: string;
-  /** `494 files`. */
   readonly files: string;
   readonly flags: readonly {
     readonly option: string;
     readonly state: OptionState;
   }[];
-  /** What else the config says: strict parts set apart, presets that were not found. */
   readonly notes: readonly string[];
 };
 
@@ -124,7 +106,6 @@ const notesOf = ({ strictExceptions, unresolved }: Config) => [
     : [`could not read ${unresolved.join(", ")}`]),
 ];
 
-/** The configs in the report's order, the one governing the most files first. */
 export const configRows = ({ configs }: Strictness): ConfigRow[] =>
   configs.map((config) => ({
     path: config.path,
@@ -136,10 +117,8 @@ export const configRows = ({ configs }: Strictness): ConfigRow[] =>
     notes: notesOf(config),
   }));
 
-/** What the section says around the bars and the table. */
 export type StrictnessFacts = {
   readonly lines: readonly string[];
-  /** Words for a config list the output limit cut, or null when it is whole. */
   readonly truncated: string | null;
 };
 
@@ -150,7 +129,6 @@ const defaultPhrase = (byDefault: true | false | "unknown"): string => {
   return `an unset strict is ${byDefault ? "on" : "off"} by default`;
 };
 
-/** The facts around the bars: the declared TypeScript, the default of `strict`, and how many files the configs govern. */
 export const strictnessFacts = (strictness: Strictness): StrictnessFacts => {
   const { typescript, configs, totalConfigs, governedFiles, ungovernedFiles } =
     strictness;

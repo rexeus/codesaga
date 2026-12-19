@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { stronglyConnected } from "./scc.js";
 
-/** Components as sorted lists in sorted order, since the algorithm promises no order. */
 const componentsOf = (
   successors: ReadonlyArray<ReadonlyArray<number>>,
 ): ReadonlyArray<ReadonlyArray<number>> =>
@@ -16,7 +15,6 @@ describe("stronglyConnected", () => {
   });
 
   it("joins the nodes of a cycle and leaves the nodes that only lead into it", () => {
-    // 0 -> 1 -> 2 -> 0, and 3 -> 0, 2 -> 4
     expect(componentsOf([[1], [2], [0, 4], [0], []])).toStrictEqual([
       [0, 1, 2],
       [3],
@@ -25,7 +23,6 @@ describe("stronglyConnected", () => {
   });
 
   it("separates two cycles joined by a one-way edge", () => {
-    // 0 <-> 1, 2 <-> 3, 1 -> 2
     expect(componentsOf([[1], [0, 2], [3], [2]])).toStrictEqual([
       [0, 1],
       [2, 3],

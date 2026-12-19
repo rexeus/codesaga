@@ -4,18 +4,12 @@ import type { TypeScriptDeepDive } from "./typescript-summary.js";
 
 type Modules = NonNullable<TypeScriptDeepDive["modules"]>;
 
-/** A part of the files, by the module system they use. */
 export type ModuleSegment = {
   readonly label: string;
   readonly files: number;
   readonly entity: string;
 };
 
-/**
- * The parsed files split by module system: ES modules only, both systems,
- * CommonJS only, and neither (a script with no import and no export). Empty
- * parts are left out, and the parts add up to the files.
- */
 export const moduleSegments = ({
   files,
   esmFiles,
@@ -33,12 +27,9 @@ export const moduleSegments = ({
   ].filter((segment) => segment.files > 0);
 };
 
-/** A kind of syntax Node's type stripping cannot erase, with how often the code uses it. */
 type NonErasableRow = { readonly label: string; readonly count: string };
 
-/** The facts of the module card besides the bar. */
 export type ModulesView = {
-  /** `98% ES modules`, in the headline of the folded card. */
   readonly teaser: string;
   readonly importLine: string;
   readonly packageLine: string;
@@ -59,7 +50,6 @@ const packageLine = ({ packageTypes }: Modules): string => {
   return `package.json "type": ${formatCount(module)} module, ${formatCount(commonjs)} commonjs, ${formatCount(unspecified)} unspecified (read as CommonJS).`;
 };
 
-/** The words and rows around the module bar. */
 export const modulesView = (modules: Modules): ModulesView => {
   const { files, esmFiles, imports, nonErasable } = modules;
   return {

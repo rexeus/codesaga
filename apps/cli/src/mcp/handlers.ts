@@ -1,4 +1,3 @@
-// Owns what each MCP tool does: the CLI's settings resolution and engine calls, answered as documents.
 import { analyze, analyzeWithGithub, inspect } from "@codesaga/engine";
 import type { AnalyzeOptions, TypeScriptParser } from "@codesaga/engine";
 import { Effect, Option } from "effect";
@@ -43,7 +42,6 @@ type Params = {
   readonly exclude?: ReadonlyArray<string> | undefined;
   readonly limit?: number | undefined;
   readonly detail?: number | undefined;
-  /** Deprecated alias of `detail`. */
   readonly depth?: number | undefined;
   readonly blame?: boolean | undefined;
   readonly github?: boolean | undefined;
@@ -73,13 +71,11 @@ const resolveAnalysis = (params: Params) =>
 
 type Analysis = Effect.Success<ReturnType<typeof resolveAnalysis>>;
 
-/** `github` is the call's own switch: no config file can turn on a credentialed request. */
 const runAnalysis = (
   { target, settings }: Analysis,
   extras: {
     readonly compare?: string | undefined;
     readonly github?: boolean | undefined;
-    /** Whether to parse the TypeScript history; the report of `analyze` needs it, the gates of `check` do not. */
     readonly typescriptHistory?: boolean | undefined;
   } = {},
 ) => {
@@ -148,7 +144,6 @@ const checkGates = (
   },
 ) =>
   Effect.gen(function* () {
-    // Like the command, a gate check reads neither blame nor GitHub, whatever the config says.
     const analysis = yield* resolveAnalysis({ ...params, blame: false });
     const limits = resolveGateLimits(analysis.settings.gates, {
       minTruckFactor: Option.fromNullishOr(params.minTruckFactor),
@@ -159,7 +154,6 @@ const checkGates = (
       maxAgentShare: Option.fromNullishOr(params.maxAgentShare),
       minActiveContributors: Option.fromNullishOr(params.minActiveContributors),
     });
-    // Without a gate there is nothing to decide: fail before the slow analysis.
     if (!hasGates(limits)) {
       return yield* new NoGatesConfigured();
     }
@@ -183,11 +177,6 @@ const asToolError = <A, R>(
     (error) => new ToolFailed({ message: failureMessage(error) }),
   );
 
-/**
- * Implements the toolkit against the platform services in the current
- * context. Every call runs in the server's working directory repository,
- * honors its `.codesaga.json` and reuses the history cache.
- */
 export const makeHandlers = Effect.gen(function* () {
   const services = yield* Effect.context<Services>();
   return CodesagaToolkit.of({

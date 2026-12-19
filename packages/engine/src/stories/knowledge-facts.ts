@@ -1,7 +1,3 @@
-// Owns the stories that restate the knowledge section: truck-factor alert, orphaned knowledge and quiet territory.
-// Separate from the other families because it reads the territories and the truck factor rather than the commits alone.
-// Cost: one pass over the commits and the files of the territories.
-
 import { DateTime } from "effect";
 
 import { isoDateOfDay, localDayOf } from "../activity/buckets.js";
@@ -96,14 +92,6 @@ const quietTerritory = (
   ];
 };
 
-/**
- * The `quiet-territory`, `truck-factor-alert` and `orphaned-knowledge` findings
- * that pass their thresholds. The quiet territory is the one untouched longest, at
- * least `quietTerritoryMonths`; the alert needs a repository truck factor of 1 with
- * more than one contributor; the orphaned territory is the largest one flagged
- * orphaned. Territories are those of the recommended detail; `other` territories are never
- * named, and without territories only the alert can appear.
- */
 export const knowledgeStories = (facts: StoryFacts): ReadonlyArray<Story> => {
   const territories = facts.territories ?? [];
   return [

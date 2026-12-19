@@ -42,10 +42,8 @@ describe("resolveTimeRange", () => {
     "2026-02-30",
     "2026-1-1",
     "yesterday",
-    // after the clock's now of 2026-06-15
     "2026-06-16",
     "2030-01-01",
-    // before the earliest date JavaScript can represent
     "999999999y",
     "999999999m",
   ])("rejects %j", (since) =>
@@ -62,7 +60,6 @@ describe("resolveTimeRange", () => {
   );
 });
 
-// `previous` is as long as `current`, in milliseconds, even where months and years differ in length.
 const comparedCases = [
   {
     now: "2026-06-15T10:30:00Z",
@@ -74,19 +71,16 @@ const comparedCases = [
     duration: "2w",
     previous: ["2026-05-18T10:30:00.000Z", "2026-06-01T10:30:00.000Z"],
   },
-  // March 15 to June 15 is 92 days, so the previous span starts 92 days before March 15
   {
     now: "2026-06-15T10:30:00Z",
     duration: "3m",
     previous: ["2025-12-13T10:30:00.000Z", "2026-03-15T10:30:00.000Z"],
   },
-  // February 2026 has 28 days, so the previous span is 28 days too
   {
     now: "2026-03-01T00:00:00Z",
     duration: "1m",
     previous: ["2026-01-04T00:00:00.000Z", "2026-02-01T00:00:00.000Z"],
   },
-  // 2027-02-28 to the leap day 2028-02-29 is 366 days
   {
     now: "2028-02-29T00:00:00Z",
     duration: "1y",
@@ -120,12 +114,9 @@ describe("resolveComparedRanges", () => {
     "3",
     "5x",
     "-3d",
-    // a date is not a duration
     "2026-01-31",
-    // the span would start before the earliest date JavaScript can represent
     "999999999y",
     "999999999m",
-    // the current span is representable, the previous one twice as far back is not
     "200000y",
   ])("rejects %j", (duration) =>
     Effect.gen(function* () {

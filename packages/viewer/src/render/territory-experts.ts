@@ -17,7 +17,6 @@ const segment = (expert: ExpertView): HTMLElement => {
   return element;
 };
 
-/** The experts as a stacked bar: a segment each, the files nobody is expert on in the neutral rest. */
 export const expertBar = (
   territory: TerritoryView,
   thin = false,
@@ -50,7 +49,6 @@ const expertRow = (expert: ExpertView): HTMLElement =>
     h("span", "pc", expert.share),
   );
 
-/** The first `count` experts, a row each, with their share of the files. */
 export const expertRows = (
   { experts }: TerritoryView,
   count: number,
@@ -61,7 +59,6 @@ export const expertRows = (
     ...experts.slice(0, count).map((expert) => expertRow(expert)),
   );
 
-/** The two biggest experts on one line, for the small card of a territory inside another. */
 export const ownerLine = ({ experts }: TerritoryView): HTMLElement =>
   h(
     "div",
@@ -80,7 +77,6 @@ export const ownerLine = ({ experts }: TerritoryView): HTMLElement =>
       ),
   );
 
-/** The authors of the most lines, when the analysis ran with blame; bots and agents are named as such. */
 export const lineOwners = ({
   lineOwners: owners,
 }: TerritoryView): HTMLElement[] =>

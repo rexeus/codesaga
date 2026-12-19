@@ -1,6 +1,3 @@
-// Owns turning imports and manifests into the report's ecosystem block.
-// Imports are counted per file; the table decides which package means which tool.
-
 import type { Ecosystem } from "../../report/typescript-ecosystem.js";
 import { sum } from "../../stats/measures.js";
 import type { ParsedFile } from "../parsed-file.js";
@@ -24,7 +21,6 @@ const SCOPES = ECOSYSTEM_TABLE.flatMap((entry) =>
     .map((name): [string, EcosystemEntry] => [name.slice(0, -1), entry]),
 );
 
-/** The table's tool for a package name, undefined where it names none. */
 const toolOf = (name: string): EcosystemEntry | undefined =>
   EXACT.get(name) ?? SCOPES.find(([prefix]) => name.startsWith(prefix))?.[1];
 
@@ -43,7 +39,6 @@ const incrementAll = <Key>(
 
 type Counted = ReadonlyMap<string, number>;
 
-/** What the files import: for each package, built-in and tool, how many files import it, and the names no manifest declares. */
 type Imports = {
   readonly packages: Counted;
   readonly builtins: Counted;
@@ -51,7 +46,6 @@ type Imports = {
   readonly undeclared: ReadonlySet<string>;
 };
 
-/** The package names the manifests declare in any section and the workspace packages they name. */
 const knownPackages = (
   manifests: ReadonlyArray<PackageManifest>,
 ): ReadonlySet<string> =>
@@ -101,7 +95,6 @@ const importsOf = (
   return { packages, builtins, tools, undeclared };
 };
 
-/** For each tool, how many manifests declare any of its packages. */
 const declarationsOf = (
   manifests: ReadonlyArray<PackageManifest>,
 ): ReadonlyMap<EcosystemEntry, number> => {
@@ -135,7 +128,6 @@ const top = (counts: Counted): Ecosystem["packages"] =>
 const distinct = (lists: ReadonlyArray<ReadonlyArray<string>>): number =>
   new Set(lists.flat()).size;
 
-/** The ecosystem of the parsed files and the manifests read. */
 export const ecosystemOf = (
   files: ReadonlyArray<ParsedFile>,
   manifests: ReadonlyArray<PackageManifest>,

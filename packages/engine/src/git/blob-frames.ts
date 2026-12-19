@@ -1,24 +1,13 @@
-// Owns the framing of `git cat-file --batch` output: `<oid> <type> <size>\n`,
-// then exactly `<size>` bytes of content, then `\n`; or `<oid> missing\n`.
-// The frames are cut by byte count, because the content may hold any byte,
-// newlines and invalid UTF-8 included.
-
-/** An object read from the batch output. */
 export type Frame =
   | { readonly oid: string; readonly content: Uint8Array }
-  /** The object does not exist or is not a blob. */
   | { readonly oid: string; readonly unreadable: true }
-  /** The blob is larger than the parser's `maxBytes`; its content was skipped, not kept. */
   | { readonly oid: string; readonly tooLarge: true }
-  /** A header git would never print; the framing cannot recover, so no frame follows. */
   | { readonly malformed: string };
 
 type OpenFrame = {
   readonly oid: string;
   readonly isBlob: boolean;
-  /** Whether the content is counted and dropped rather than kept. */
   readonly discard: boolean;
-  /** The content and its closing newline. */
   readonly length: number;
   readonly parts: Array<Uint8Array>;
   received: number;
@@ -58,26 +47,16 @@ const completed = (open: OpenFrame): Frame => {
     : { oid: open.oid, content: joined(open.parts, open.length - 1) };
 };
 
-/**
- * Turns chunks of `cat-file --batch` output into frames. It holds the state
- * between chunks, so use one instance per process.
- */
 export class FrameParser {
   #header: Uint8Array = new Uint8Array(0);
   #open: OpenFrame | undefined;
   #broken = false;
   readonly #maxBytes: number;
 
-  /** A blob larger than `maxBytes` (default: no limit) is reported as too large without keeping its content. */
   constructor(maxBytes = Number.POSITIVE_INFINITY) {
     this.#maxBytes = maxBytes;
   }
 
-  /**
-   * Consumes the next chunk and returns the frames it completed. A header git
-   * would never print ends the output with a `malformed` frame, and every
-   * later chunk yields nothing.
-   */
   push(chunk: Uint8Array): ReadonlyArray<Frame> {
     const frames: Array<Frame> = [];
     let position = 0;
@@ -91,7 +70,6 @@ export class FrameParser {
     return frames;
   }
 
-  /** The frame the output ended in the middle of, as unreadable; call once after the last `push`. */
   end(): ReadonlyArray<Frame> {
     const open = this.#open;
     this.#open = undefined;

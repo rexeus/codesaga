@@ -9,7 +9,6 @@ const MINUTES_PER_HOUR = 60;
 const MAX_HOURS_SHOWN = 48;
 const NOT_AVAILABLE = "–";
 
-/** A time in hours in the unit that reads best: `45 min`, `8.5 h`, `3.2 days`; a dash without a value. */
 const formatDuration = (hours: number | null): string => {
   if (hours === null) {
     return NOT_AVAILABLE;
@@ -22,14 +21,12 @@ const formatDuration = (hours: number | null): string => {
     : `${Number((hours / HOURS_PER_DAY).toFixed(1))} days`;
 };
 
-/** One headline figure of the pull request section. */
 export type PullRequestFigure = {
   readonly label: string;
   readonly value: string;
   readonly detail: string;
 };
 
-/** The section's tiles: how many were opened, and the two median times. */
 export const pullRequestFigures = ({
   opened,
   merged,
@@ -54,7 +51,6 @@ export const pullRequestFigures = ({
   },
 ];
 
-/** A sentence for each of the authors and reviewers lists the report cut short with `--limit`. */
 export const listLimitNotes = ({
   authors,
   reviewers,
@@ -70,7 +66,6 @@ export const listLimitNotes = ({
         `Showing ${formatCount(shown)} of ${formatCount(all)} ${noun}: the report was limited.`,
     );
 
-/** The caveats of the section's numbers, each a sentence. */
 export const pullRequestNotes = ({
   host,
   repository,

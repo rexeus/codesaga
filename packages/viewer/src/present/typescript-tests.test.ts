@@ -14,7 +14,6 @@ describe("testsView", () => {
   });
 
   it("splits the cases by how many direct assertions they make", () => {
-    // 88, 502, 610 and 216 of 1,416 cases that have a body
     expect(testsView(tests).assertionSegments).toEqual([
       { label: "none", count: 88, share: "6%", entity: "slot-other" },
       { label: "1", count: 502, share: "35%", entity: "slot-1" },

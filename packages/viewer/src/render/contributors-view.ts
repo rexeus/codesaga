@@ -155,13 +155,6 @@ const peopleHead = (filters: HTMLElement): HTMLElement =>
     ),
   );
 
-/**
- * Everyone with a human or agent-assisted commit in the window as a list:
- * status, a sparkline of commits per week, main folders, badges and last activity.
- * Filters by status and "show all" past twelve redraw the list from the
- * report; the buttons themselves stay in place, so the keyboard focus stays
- * on the control that was used.
- */
 export const renderContributors = (report: Report): HTMLElement => {
   const rows = personRows(report);
   const limit = { rows: PEOPLE_SHOWN, noun: "contributors" };

@@ -6,7 +6,6 @@ import { ICON_NAMES } from "./icons.js";
 
 type ContributorBadge = Report["contributors"][number]["badges"][number];
 
-/** The tone every kind of the contract is drawn in; the type makes a missing kind a compile error. */
 const TONE_OF: Record<ContributorBadge["kind"], ContributorBadge["category"]> =
   {
     "all-rounder": "focus",

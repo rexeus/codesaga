@@ -1,12 +1,9 @@
-// Owns turning the marker facts of the production files into the report's `markers` block.
-
 import type { Markers } from "../../report/typescript-markers.js";
 import { ratioOf, sum } from "../../stats/measures.js";
 import { isTestPath } from "../../universe/path-kinds.js";
 import type { ParsedFile } from "../parsed-file.js";
 import type { MarkerFacts } from "./marker-facts.js";
 
-/** The debt markers of the files that are not tests. */
 export const markersReportOf = (files: ReadonlyArray<ParsedFile>): Markers => {
   const production = files.filter(({ path }) => !isTestPath(path));
   const total = (count: (facts: MarkerFacts) => number): number =>

@@ -1,4 +1,3 @@
-// Owns the universe: which files count as code for an analysis.
 import { Effect, Order } from "effect";
 import type { FileSystem, Path } from "effect";
 
@@ -11,20 +10,14 @@ import { measureSourceFile } from "./source-file.js";
 import { withoutGeneratedFiles } from "./tracked-files.js";
 
 export type InventoryOptions = {
-  /** Absolute path of the work tree root. */
   readonly root: string;
-  /** The regular files git tracks in the scope and does not ignore, from `listTrackedFiles`. */
   readonly tracked: ReadonlyArray<string>;
-  /** Globs that replace the language allow-list when non-empty. */
   readonly include: ReadonlyArray<string>;
-  /** Globs removed after `include`. */
   readonly exclude: ReadonlyArray<string>;
 };
 
-/** A file that counts, with what reading it revealed: its `loc` of non-blank lines and the measures the stats add up. */
 export type InventoryFile = { readonly path: string } & TextMeasure;
 
-/** Files read at once; bounds open file handles. */
 const READ_CONCURRENCY = 16;
 
 const EXCLUDED_DIRECTORIES = new Set([
@@ -43,11 +36,6 @@ export const inExcludedDirectory = (path: string): boolean =>
     .slice(0, -1)
     .some((directory) => EXCLUDED_DIRECTORIES.has(directory));
 
-/**
- * Name-based rules: default excluded directories, minified names, the
- * language allow-list or `include`, then `exclude`. They need no file access,
- * so they also judge paths of files that no longer exist.
- */
 export const namedAsCode = (
   options: Pick<InventoryOptions, "include" | "exclude">,
 ): ((path: string) => boolean) => {
@@ -63,14 +51,6 @@ export const namedAsCode = (
     !excluded(path);
 };
 
-/**
- * Builds the universe from the tracked files: those not marked
- * `linguist-generated` or `linguist-vendored`, named like code (a language
- * allow-list, or `include` instead of it, then `exclude`), and readable as
- * unminified text. Files come back sorted by path.
- *
- * Git must run in `options.root`.
- */
 export const inventory = (
   options: InventoryOptions,
 ): Effect.Effect<

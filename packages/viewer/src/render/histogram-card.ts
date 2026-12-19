@@ -97,11 +97,6 @@ const facts = ({ facts: figures, named }: HistogramView): HTMLElement =>
         ]),
   );
 
-/**
- * A histogram of files as a card: thin bars with the median bucket in the full
- * accent, the figures that sum it up, and a table view of the same buckets.
- * The chart redraws to the card's width and can be read with the keyboard.
- */
 export const histogramCard = (view: HistogramView): HTMLElement => {
   const { figure, host } = chartFigure(
     view.title,

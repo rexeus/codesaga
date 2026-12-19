@@ -1,6 +1,3 @@
-// Owns recognizing the calls of a test file: a test case or suite declared the way Jest, Vitest, Mocha, node:test, Bun and Playwright do, and its assertions.
-// Recognition is by name over the call's shape, since no imports or types are resolved: `it`, `test` and `describe` are taken for the runners' own.
-
 import type {
   CallExpression,
   MemberExpression,
@@ -9,10 +6,8 @@ import type {
 
 import { stringValue } from "../node-guards.js";
 
-/** A declared test case or suite and how it is marked. */
 export type TestCall = {
   readonly kind: "case" | "suite";
-  /** A parameterized declaration: `test.each(table)(name, fn)`, counted once however many rows. */
   readonly each: boolean;
   readonly skipped: boolean;
   readonly focused: boolean;
@@ -29,7 +24,6 @@ const SUITE_ROOTS = new Set([
 ]);
 const SKIP_ROOTS = new Set(["xit", "xtest", "xdescribe"]);
 const FOCUS_ROOTS = new Set(["fit", "fdescribe"]);
-/** Members of `it` and `test` that do something else than declare: hooks, fixtures and steps. */
 const NOT_DECLARING = new Set([
   "step",
   "beforeEach",
@@ -42,17 +36,14 @@ const NOT_DECLARING = new Set([
   "setTimeout",
   "expect",
 ]);
-/** Members that turn a declaration into a suite: `test.describe`, `it.layer(layer)("name", ...)`. */
 const SUITE_MODIFIERS = new Set(["describe", "suite", "layer"]);
 
-/** A callee read as a chain: its root name, the members after it in order, and which of them were called on the way. */
 type Chain = {
   readonly root: string;
   readonly members: ReadonlyArray<string>;
   readonly called: ReadonlyArray<string>;
 };
 
-/** The callee a call or a tagged template applies, undefined for any other node. */
 const appliedCallee = (node: Node): Node | undefined => {
   if (node.type === "CallExpression") {
     return node.callee;
@@ -60,7 +51,6 @@ const appliedCallee = (node: Node): Node | undefined => {
   return node.type === "TaggedTemplateExpression" ? node.tag : undefined;
 };
 
-/** The chain of `it.effect.each(table)("name", fn)`'s callee, undefined for anything that is not names, members and calls. */
 const chainOf = (callee: Node): Chain | undefined => {
   if (callee.type === "Identifier") {
     return { root: callee.name, members: [], called: [] };
@@ -82,11 +72,9 @@ const chainOf = (callee: Node): Chain | undefined => {
 type Shape = {
   readonly root: string;
   readonly modifiers: ReadonlyArray<string>;
-  /** The modifier that was called before the test's own call, if any. */
   readonly applied?: string;
 };
 
-/** The dotted path of an assertion's callee: the root name and the members after it; a call only where a modifier is applied. */
 const shapeOf = (callee: Node): Shape | undefined => {
   if (callee.type === "Identifier") {
     return { root: callee.name, modifiers: [] };
@@ -111,7 +99,6 @@ const isFunction = (node: Node | undefined): boolean =>
   node?.type === "ArrowFunctionExpression" ||
   node?.type === "FunctionExpression";
 
-/** How a call's arguments read as a test's: no test, a pending one without a body, or one with a body. */
 const bodyOf = (
   args: CallExpression["arguments"],
 ): "none" | "pending" | "body" => {
@@ -131,12 +118,10 @@ const bodyOf = (
     : "none";
 };
 
-/** Whether the chain is rooted at a test or suite name and uses no member that does something else than declare. */
 const isDeclaringChain = ({ root, members }: Chain): boolean =>
   (CASE_ROOTS.has(root) || SUITE_ROOTS.has(root)) &&
   !members.some((member) => NOT_DECLARING.has(member));
 
-/** The declaration a chain makes, read from its root and members. */
 const callOf = (chain: Chain, pending: boolean): TestCall => {
   const marked = (name: string): boolean => chain.members.includes(name);
   const isSuite =
@@ -151,14 +136,6 @@ const callOf = (chain: Chain, pending: boolean): TestCall => {
   };
 };
 
-/**
- * The test case or suite a call declares, undefined for any other call. Any
- * member chain rooted at `it`, `test` or `describe` (and their aliases) counts
- * that ends in a call with a title and a function, so `it.effect`, `it.live`,
- * `it.prop`, `it.effect.each(table)(...)`, `it.layer(layer)(...)` and
- * `.only`, `.skip` and `.todo` anywhere in the chain are seen; a title alone
- * is a pending case, which Mocha reports as todo.
- */
 export const testCallOf = ({
   callee,
   arguments: args,
@@ -171,7 +148,6 @@ export const testCallOf = ({
   return body === "none" ? undefined : callOf(chain, body === "pending");
 };
 
-/** A bare call that asserts: `assert(...)` and the `assertX(...)` helpers, and node's equality functions imported by name. */
 const ASSERT_HELPER = /^assert(?:[A-Z]\w*)?$/u;
 const EQUALITY = new Set([
   "strictEqual",
@@ -193,15 +169,8 @@ const SNAPSHOT_MATCHERS = new Set([
   "toHaveScreenshot",
 ]);
 
-/** What a call that is not a test declaration is, among the things a test file counts. */
 export type TestSignal = "assertion" | "type-test" | "snapshot";
 
-/**
- * Whether the call asserts: `expect(x)`, `expect.soft(x)`, `expect.poll(fn)`,
- * `assert(x)`, `assert.equal(a, b)` and `chai.assert.equal(a, b)`, a bare
- * `assertTrue(x)` or `strictEqual(a, b)`, and a member named `expect` such as
- * supertest's `request(app).get("/").expect(200)`.
- */
 const isAssertion = (callee: Node): boolean => {
   if (
     callee.type === "Identifier" &&
@@ -232,7 +201,6 @@ const isNamedExpect = (callee: MemberExpression): boolean =>
   callee.property.type === "Identifier" &&
   callee.property.name === "expect";
 
-/** What a call is among the things a test file counts, if anything. `expect(x).toMatchSnapshot()` is two calls: an assertion and a snapshot matcher. */
 export const signalOf = ({
   callee,
 }: CallExpression): TestSignal | undefined => {

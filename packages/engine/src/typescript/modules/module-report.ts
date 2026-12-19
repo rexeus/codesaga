@@ -1,6 +1,3 @@
-// Owns turning the module facts of many files into the report's block, and the ES module share of a territory.
-// File counts are over parsed files; a file that uses both module systems is in both counts.
-
 import type { Modules } from "../../report/typescript-modules.js";
 import { ratioOf, sum } from "../../stats/measures.js";
 import type { PackageManifest } from "../ecosystem/read-manifests.js";
@@ -22,7 +19,6 @@ const totalOf = (
   count: (file: ParsedFile) => number,
 ): number => sum(files.map((file) => count(file)));
 
-/** The module systems of `files`, and the `package.json` types of `manifests`. */
 export const modulesOf = (
   files: ReadonlyArray<ParsedFile>,
   manifests: ReadonlyArray<PackageManifest>,
@@ -52,10 +48,6 @@ export const modulesOf = (
   },
 });
 
-/**
- * The files with ESM syntax over the files with ESM syntax and the files
- * with CommonJS, undefined when no file uses either.
- */
 export const esmShareOf = (
   files: ReadonlyArray<ParsedFile>,
 ): number | undefined => {

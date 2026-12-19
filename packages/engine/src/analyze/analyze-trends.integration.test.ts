@@ -16,7 +16,6 @@ const anys = (count: number) =>
     (_, index) => `export const v${index}: any = 1;\n`,
   ).join("");
 
-/** January adds 3 `any` and a strict config, February nothing, March removes 2 `any` and turns strict on. */
 const commitAnyHistory = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit("2026-01-15T09:00:00Z", {
@@ -152,7 +151,6 @@ layer(analyzeServices)("analyze trends of a shallow clone", (it) => {
           "2026-02",
           "2026-03",
         ]);
-        // b.ts, which no visible commit touches, is in the boundary commit's tree.
         assert.deepStrictEqual(trends?.series["production.any"], [4, 6, 2]);
         assert.deepStrictEqual(trends?.series["production.files"], [2, 2, 2]);
       }),

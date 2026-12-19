@@ -1,6 +1,5 @@
 import type { Zone } from "./plot.js";
 
-/** A vertical bar in plot pixels; `direction` is where its rounded data end points. */
 export type Bar = {
   readonly x: number;
   readonly y: number;
@@ -15,11 +14,6 @@ const DEFAULT_MAX_WIDTH = 16;
 const BAR_GAP = 2;
 const MIN_GAPPED_STEP = 6;
 
-/**
- * A thin bar centred in its zone from `top` to `bottom` (plot pixels):
- * at most `maxWidth` (16 px by default) wide, 2 px narrower than a zone of 6 px
- * or more, with a rounded data end of up to 4 px.
- */
 export const barInZone = (
   { x, width: zoneWidth }: Zone,
   [top, bottom]: readonly [number, number],
@@ -39,7 +33,6 @@ export const barInZone = (
   };
 };
 
-/** The SVG path of a bar: square at the baseline, rounded at the data end. */
 export const barPath = (bar: Bar): string => {
   const { x, y, width, height, radius: r, direction } = bar;
   const right = x + width;

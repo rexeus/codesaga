@@ -73,7 +73,6 @@ describe("contributors", () => {
 
 describe("contributors time and lines", () => {
   it("counts distinct local dates as active days", () => {
-    // Sunday 23:30 at -05:00 and Monday 02:00 UTC are both Sunday locally
     const result = run([
       classifiedCommit({
         time: at("2026-03-02T04:30:00Z"),
@@ -142,7 +141,6 @@ describe("contributors areas", () => {
 
 describe("contributors activity", () => {
   it("marks a contributor active with a commit exactly 183 days before now, and not active one day earlier", () => {
-    // 183 days before 2026-07-01T00:00:00Z is 2025-12-30T00:00:00Z
     const result = run([
       classifiedCommit({ time: at("2025-12-30T00:00:00Z") }),
       classifiedCommit({ time: at("2025-12-29T00:00:00Z"), author: grace }),

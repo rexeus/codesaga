@@ -1,11 +1,3 @@
-/*
- * Design tokens, one role per name and a light and a dark value per role
- * (`light-dark()` follows `color-scheme`, which the theme toggle overrides).
- * The categorical slots follow the dataviz reference palette in its fixed
- * order (blue, orange, aqua, yellow, magenta, green, violet); the dark values
- * are the same hues stepped for the dark surface, validated as sets with the
- * palette validator. Entities keep their hue across charts.
- */
 :root {
   color-scheme: light dark;
   --page: light-dark(#f4f4f1, #0d0d0d);
@@ -39,19 +31,16 @@
   --s7: light-dark(#4a3aa7, #9085e9);
   --other: light-dark(#c3c2b7, #4a4a46);
 
-  /* Badge categories take three of the categorical hues; risk badges keep the warning colors. */
   --cat-knowledge: var(--s3);
   --cat-code: var(--s7);
   --cat-activity: var(--s4);
 
-  /* A person's badge categories: none uses the warning colors, and journey is neutral. */
   --cat-focus: var(--s1);
   --cat-craft: var(--s7);
   --cat-rhythm: var(--s5);
   --cat-collaboration: var(--s3);
   --cat-journey: var(--ink-3);
 
-  /* The sequential ramp of the weekday and hour heatmap, empty cell first. */
   --cell0: light-dark(#ecebe6, #242423);
   --h1: light-dark(#cde2fb, #104281);
   --h2: light-dark(#9ec5f4, #1c5cab);
@@ -79,7 +68,6 @@
   color-scheme: dark;
 }
 
-/* Entity colors: a mark, a legend swatch and a tooltip key share one class. */
 .c-commits,
 .c-opened,
 .c-people,

@@ -1,5 +1,3 @@
-// Owns the human view of `analyze`: one screen with the headline, stories, activity, people, knowledge, stats, the TypeScript deep dive, achievements, automation and languages.
-// Every name that came from git or the file system passes through terminal-safe escaping.
 import type { Report } from "@codesaga/engine";
 
 import { escapeForTerminal } from "../escape.js";
@@ -65,7 +63,6 @@ const summary = (report: Report): string => {
   ].join(SEPARATOR);
 };
 
-/** A change in relative terms, or in counts when the previous span had none to relate to. */
 const relativeChange = ({
   change,
   ratio,
@@ -74,10 +71,6 @@ const relativeChange = ({
   readonly ratio: number | null;
 }): string => (ratio === null ? signedCount(change) : signedPercent(ratio));
 
-/**
- * The deltas of a comparison on one line, named by the dates of the span they
- * compare with. A share of no commits is not a number, so its change reads n/a.
- */
 const comparisonLine = ({ previous, delta }: Comparison): string => {
   const deltas = [
     `vs ${day(previous.since)} – ${day(previous.until)}`,
@@ -135,7 +128,6 @@ const contributorLines = (
   );
 };
 
-/** The shares and top tools; the caller shows them only when a tool was detected. */
 const automationLines = (report: Report): ReadonlyArray<string> => {
   const { totals, tools } = report.automation;
   const all = totals.human + totals.agentAssisted + totals.agent + totals.bot;
@@ -168,11 +160,6 @@ const languageLine = (report: Report): string => {
         .join(SEPARATOR);
 };
 
-/**
- * Renders the terminal view of an `analyze` report. The report must not be
- * cut to `--limit`: the view picks its own top entries. The result has no
- * trailing newline.
- */
 export const renderAnalysis = (report: Report, style: Style): string =>
   [
     style.bold(headline(report)),

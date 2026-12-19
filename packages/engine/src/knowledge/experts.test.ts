@@ -29,8 +29,6 @@ describe("expertsOf", () => {
   });
 
   it("leaves out a person whose degree is below 0.7 of the best", () => {
-    // Ada: 5.28223 + 0.23173·ln 201 + 0.36151 − 0.28761·ln 100 ≈ 5.548
-    // Grace, last commit 1000 days ago: 5.28223 + 0.23173·ln 2 − 0.19421·ln 1001 − 0.28761·ln 100 ≈ 2.777, 0.50 of Ada's
     const experts = expertsOf(
       [
         contribution("ada", { adds: 200, firstAuthor: true }),

@@ -7,7 +7,6 @@ import { territoryBadges } from "./territory-badges.js";
 
 const now = DateTime.makeUnsafe("2026-07-01T00:00:00Z");
 
-/** A territory of TypeScript that earns none of the four badges, with `overrides` on its figures. */
 const figures = (
   overrides: Partial<TerritoryTypeScript> = {},
 ): TerritoryTypeScript => ({
@@ -110,7 +109,6 @@ describe("complex-logic", () => {
   });
 
   it("decides on the counts, not on the share rounded to four decimals", () => {
-    // 2,999 of 30,000 is 9.9967%, which the report rounds to 0.1.
     expect(
       kindsOf({ functions: 30_000, complexFunctions: 2_999, over15Share: 0.1 }),
     ).toStrictEqual([]);

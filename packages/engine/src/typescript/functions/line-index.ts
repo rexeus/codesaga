@@ -1,15 +1,8 @@
-// Owns turning a span of a source text into lines: which line it starts on and how many non-blank lines it covers.
-// Offsets are the parser's own, in UTF-16 code units of the text it read.
-
-/** Line questions about one source text. */
 export type LineIndex = {
-  /** The 1-based line holding the character at `offset`. */
   readonly lineAt: (offset: number) => number;
-  /** The non-blank lines the span from `start` up to `end` touches, `end` excluded. */
   readonly nonBlankLines: (start: number, end: number) => number;
 };
 
-/** Whether a code unit is no content of a line: a space, a tab or a carriage return. */
 const isBlankUnit = (unit: number): boolean =>
   unit === 32 || unit === 9 || unit === 13;
 
@@ -22,7 +15,6 @@ const hasText = (text: string, start: number, end: number): boolean => {
   return false;
 };
 
-/** The first offset of each line, and how many non-blank lines come before each. */
 const scan = (text: string) => {
   const starts: number[] = [0];
   const nonBlankBefore: number[] = [0];
@@ -45,11 +37,9 @@ const scan = (text: string) => {
   return { starts, nonBlankBefore, nonBlank, lineHasText };
 };
 
-/** The index of `text`; the scan is deferred to the first question, since many files have no function. */
 export const lineIndexOf = (text: string): LineIndex => {
   let scanned: ReturnType<typeof scan> | undefined;
   const lines = () => (scanned ??= scan(text));
-  /** The 0-based index of the last line that starts at or before `offset`. */
   const indexAt = (offset: number): number => {
     const { starts } = lines();
     let low = 0;

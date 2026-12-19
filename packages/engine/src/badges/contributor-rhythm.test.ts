@@ -7,10 +7,6 @@ import { rhythmBadges } from "./contributor-rhythm.js";
 
 const WEEK = 7;
 
-/**
- * A commit on `weekday` (0 Monday to 6 Sunday) of the `week`-th week after
- * Monday 2025-08-04, at `time` on the author's clock with `offset`.
- */
 const local = (
   week: number,
   weekday: number,
@@ -28,7 +24,6 @@ const local = (
   });
 };
 
-/** `count` commits on consecutive Mondays, one per week. */
 const mondays = (
   count: number,
   time: string,

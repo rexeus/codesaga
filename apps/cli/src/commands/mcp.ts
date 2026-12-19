@@ -7,10 +7,8 @@ export const mcpCommand = Command.make(
   "mcp",
   {},
   Effect.fn(function* () {
-    // The server interrupts its own fiber when stdin closes, so it runs in a child.
     const server = yield* Layer.launch(McpServerLive).pipe(Effect.forkChild);
     const exit = yield* Fiber.await(server);
-    // Closing stdin is the normal end; anything else is a server that broke.
     return yield* Exit.isFailure(exit) && !Cause.hasInterruptsOnly(exit.cause)
       ? Effect.die(Cause.squash(exit.cause))
       : Effect.void;

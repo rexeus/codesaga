@@ -17,7 +17,6 @@ import { makeTeamProject } from "../testing/projects.js";
 import { stubGithub, unscripted } from "../testing/stub-github.js";
 import { WorkingDirectory } from "../working-directory.js";
 
-// A host that cannot read stdin leaves no server to run: the build of the server breaks.
 const brokenStdio = Stdio.make({
   args: Effect.succeed([]),
   stdout: () => Sink.drain,

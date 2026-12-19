@@ -5,18 +5,12 @@ type Event = NonNullable<
   NonNullable<TypeScriptDeepDive["trends"]>["events"]
 >[number];
 
-/** One day's change of one compiler flag, over the configs that changed with it. */
 export type EventRow = {
-  /** `27 Dec 2023`. */
   readonly date: string;
   readonly flag: string;
-  /** `turned on`, `turned off`, `created with it on`, `created with it off`. */
   readonly change: string;
-  /** Whether the flag ended up on. */
   readonly on: boolean;
-  /** The first config, and how many changed with it: `tsconfig.json and 2 more`. */
   readonly configs: string;
-  /** The config paths as written, for a tooltip. */
   readonly paths: string;
 };
 
@@ -49,11 +43,6 @@ const rowOf = (events: readonly Event[]): EventRow => {
   };
 };
 
-/**
- * The flag changes of the report, newest first, with the configs that changed
- * the same flag the same way on the same day as one row: a flip in a base
- * config shows on every config that extends it.
- */
 export const eventRows = (events: readonly Event[]): EventRow[] => {
   const groups: Event[][] = [];
   for (const event of events) {

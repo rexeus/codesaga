@@ -1,6 +1,3 @@
-// Owns describing the knowledge over a set of files: directory, inspected path set or the repository.
-// Who is expert on what, who must leave for the set to lose its experts, and whether it is an island or orphaned.
-
 import { Order } from "effect";
 
 import { lineOwnersOf } from "../blame/line-owners.js";
@@ -13,29 +10,22 @@ import { isActive, personOf } from "./model.js";
 import type { KnowledgeModel, Person } from "./model.js";
 import { removalOrder } from "./truck-factor.js";
 
-/** A directory is a knowledge island when one person is the sole expert on at least this share of its files. */
 export const ISLAND_SHARE = 0.8;
-/** A directory is orphaned when more than this share of its files have no active expert. */
 export const ORPHANED_SHARE = 0.5;
 
 const MAX_EXPERTS = 5;
 
 type Expert = Report["knowledge"]["directories"][number]["experts"][number];
 
-/** The knowledge state of a set of files. */
 export type FileSetKnowledge = {
   readonly files: number;
   readonly withoutExpert: number;
   readonly withoutActiveExpert: number;
-  /** The people whose departure leaves more than half of the files without an expert, in order. */
   readonly truckFactor: ReadonlyArray<Person>;
   readonly island: boolean;
   readonly orphaned: boolean;
-  /** The five people expert on the most files. */
   readonly experts: ReadonlyArray<Expert>;
-  /** Explanations of `island` and `orphaned`. */
   readonly reasons: ReadonlyArray<string>;
-  /** Who wrote the lines; undefined when the model has no blame. */
   readonly lineOwners: LineOwners | undefined;
 };
 
@@ -60,7 +50,6 @@ const byFilesThenName = Order.combine(
   ),
 );
 
-/** Every expert of the set, most files first. */
 const expertsOfSet = (
   fileExperts: ReadonlyArray<ReadonlyArray<Human>>,
   model: KnowledgeModel,
@@ -101,11 +90,6 @@ const orphanedReason = (
   return `no active expert for ${withoutActive.length} of ${filesLabel(files)}${when}`;
 };
 
-/**
- * Describes the knowledge over `paths`, universe files that all have an
- * entry in `model`: the experts on the most files, the truck factor, and the
- * island and orphaned flags with their reasons.
- */
 export const describeFileSet = (
   paths: ReadonlyArray<string>,
   model: KnowledgeModel,

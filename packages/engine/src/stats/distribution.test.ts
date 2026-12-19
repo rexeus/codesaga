@@ -12,14 +12,12 @@ describe("percentile", () => {
   });
 
   it("interpolates the 90th percentile between the two closest ranks", () => {
-    // ten values: rank 9 * 0.9 = 8.1, between the 9th value 9 and the 10th value 10
     expect(
       percentile(tallyOf([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), 0.9),
     ).toBeCloseTo(9.1, 10);
   });
 
   it("reads a repeated value as often as it occurs", () => {
-    // 5, 5, 5, 100: the middle ranks both hold 5; rank 3 * 0.9 = 2.7 gives 5 + (100 - 5) * 0.7
     expect(percentile(tallyOf([5, 5, 5, 100]), 0.5)).toBe(5);
     expect(
       percentile(

@@ -41,7 +41,6 @@ const chainsOf = (
     });
   }).pipe(Effect.provide(Git.layer(repo.directory)));
 
-/** The files of each line after the commits, a merge replacing the lines it absorbs: line to path to blob id. */
 const replayed = (chain: ReadonlyArray<FirstParentCommit>) => {
   const lines = new Map<number, Map<string, string>>();
   for (const { line = 0, absorbs = [], changes } of chain) {
@@ -66,7 +65,6 @@ const replayed = (chain: ReadonlyArray<FirstParentCommit>) => {
   );
 };
 
-/** The script files of HEAD's tree: path to blob id. */
 const treeOf = (repo: TempRepository) =>
   repo.git("ls-tree", "-r", "HEAD").pipe(
     Effect.map((listing) =>
@@ -84,14 +82,12 @@ const treeOf = (repo: TempRepository) =>
     ),
   );
 
-/** The branch the repository starts on, which git names by its configuration. */
 const mainBranch = (repo: TempRepository) =>
   repo.git("branch", "--show-current").pipe(Effect.map((name) => name.trim()));
 
 const blobOf = (repo: TempRepository, spec: string) =>
   repo.git("rev-parse", spec).pipe(Effect.map((text) => text.trim()));
 
-/** The default branch with `app.ts` and `shared.ts`, and an unrelated history of three commits before it. */
 const commitUnrelatedHistory = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit("2026-03-10T12:00:00Z", {
@@ -124,7 +120,6 @@ const mergeOther = (repo: TempRepository) =>
     yield* repo.commit("2026-03-20T12:00:00Z");
   });
 
-/** `git merge -s subtree` without the guessing: the history's tree under `lib/`. */
 const mergeOtherUnderLib = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.git(

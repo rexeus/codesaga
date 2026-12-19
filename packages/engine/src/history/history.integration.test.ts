@@ -8,8 +8,6 @@ import type { TempRepository } from "../testing/temp-repository.js";
 import { readHistory } from "./history.js";
 import type { HistoryCommit } from "./history.js";
 
-// Ten distinct lines keep a file similar enough for git to detect a rename
-// after one appended line.
 const tenLines = Array.from(
   { length: 10 },
   (_, index) => `line ${index}\n`,
@@ -30,7 +28,6 @@ const history = (
     return commits;
   }).pipe(Effect.provide(Git.layer(repo.directory)));
 
-/** a.ts is created, edited, renamed to b.ts, edited, renamed to c.ts, edited. */
 const commitRenamedTwice = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit("2026-03-01T12:00:00Z", {
@@ -133,7 +130,6 @@ layer(NodeServices.layer)("readHistory renames", (it) => {
   );
 });
 
-/** The path and life of every change, newest commit first. */
 const lives = (commits: ReadonlyArray<HistoryCommit>) =>
   commits.map((commit) =>
     commit.changes.map(({ path, previousLife }) => [

@@ -137,7 +137,6 @@ const activityTables = (report: Report): HTMLElement[] => [
 const DESCRIPTION =
   "Commit rhythm, size of changes and the hours people actually work.";
 
-/** Commits and lines per week, active contributors per month and the weekday-and-hour heatmap. */
 export const renderActivity = (report: Report): HTMLElement => {
   const notice = emptyWindowNotice(report);
   if (notice !== null) {

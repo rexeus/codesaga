@@ -5,8 +5,6 @@ import { layoutActivity } from "./activity.js";
 
 type Activity = Report["activity"];
 
-// 359 x 140 leaves a 315 x 100 plot (margins: 14 top, 26 bottom, 38 left, 6
-// right). The three weeks span 21 days, so one day is 15 px and a week 105 px.
 const SIZE = { width: 359, height: 140 };
 
 const week = (start: string, commits: number, added = 0, deleted = 0) => ({
@@ -49,14 +47,12 @@ describe("layoutActivity weekly bars", () => {
   it("scales bar heights to the largest week, with empty weeks as zero", () => {
     const { commits } = layoutOf(threeWeeks);
 
-    // the axis is rounded up to 8, the busiest week
     expect(commits.bars.map(({ height }) => height)).toEqual([50, 0, 100]);
   });
 
   it("mirrors lines added above and deleted below one shared zero line", () => {
     const { churn } = layoutOf(threeWeeks);
 
-    // the largest of 200 deleted and 100 added sets both halves: 200 → 50 px
     expect(churn.zero).toBe(50);
     expect(churn.added.map(({ y, height }) => [y, height])).toEqual([
       [25, 25],
@@ -73,7 +69,6 @@ describe("layoutActivity weekly bars", () => {
   it("draws each month's contributors as a bar over the month's span of the shared time axis", () => {
     const { contributors } = layoutOf(threeWeeks);
 
-    // January alone spans the 315 px; the bar is 12 px wide at most
     expect(
       contributors.bars.map(({ bar, month, contributors: n }) => [
         bar.x,
@@ -99,8 +94,6 @@ describe("layoutActivity commit marks", () => {
   it("marks the busiest week as the peak", () => {
     const { commits } = layoutOf(threeWeeks);
 
-    // the third week's 16 px bar is centred at 262.5 and its top is the plot
-    // top; the label has under 60 px to the right of it
     expect(commits.peak).toEqual({
       x: 262.5,
       y: 0,
@@ -112,7 +105,6 @@ describe("layoutActivity commit marks", () => {
   it("puts the average of all weeks on the same scale as the bars", () => {
     const { commits } = layoutOf(threeWeeks);
 
-    // (4 + 0 + 8) / 3 = 4 commits of an axis up to 8
     expect(commits.average).toEqual({ value: 4, y: 50 });
   });
 
@@ -167,7 +159,6 @@ describe("layoutActivity resolution", () => {
 
     const [january] = layoutOf(activity).buckets;
 
-    // Mondays of January 2020: the 6th, 13th, 20th and 27th
     expect(january).toMatchObject({ added: 40, deleted: 20 });
   });
 

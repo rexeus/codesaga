@@ -1,4 +1,3 @@
-// Owns the MCP tool contracts: names, parameters and result documents.
 import { InspectResult, Report } from "@codesaga/engine";
 import { Context, Schema } from "effect";
 import { Tool, Toolkit } from "effect/ai";
@@ -7,7 +6,6 @@ import { CheckResult } from "../check/check-result.js";
 import { GateLimitsConfig } from "../check/gate-limits.js";
 import { DEFAULT_LIMIT } from "../output/limit-report.js";
 
-/** A tool call that failed; the message is the line the command line would print on stderr. */
 export class ToolFailed extends Schema.TaggedError<ToolFailed>()("ToolFailed", {
   message: Schema.String,
 }) {}
@@ -39,14 +37,12 @@ const exclude = optional(
   "Globs of files that do not count as code",
 );
 
-// The cache in the git directory is the only thing a call writes.
 const readOnlyHints = Context.make(Tool.Readonly, true).pipe(
   Context.add(Tool.Destructive, false),
   Context.add(Tool.Idempotent, true),
   Context.add(Tool.OpenWorld, false),
 );
 
-/** `codesaga analyze --json`: the story of the repository. */
 const AnalyzeTool = Tool.make("analyze", {
   description:
     "Tell the story of a git repository: activity, people, knowledge and AI agent involvement. Returns the report document of `codesaga analyze --json`. For repositories with TypeScript or JavaScript it holds `deepDives.typescript`: type safety, strictness, function complexity, imports and tests, and the TypeScript achievements; territories carry TypeScript figures and badges (type-safe, strict, complex-logic, in-a-cycle).",
@@ -81,10 +77,8 @@ const AnalyzeTool = Tool.make("analyze", {
   failure: ToolFailed,
 })
   .annotateMerge(readOnlyHints)
-  // Only `github` leaves the machine.
   .annotate(Tool.OpenWorld, true);
 
-/** `codesaga inspect --json`: who knows a file, directory or glob. */
 const InspectTool = Tool.make("inspect", {
   description:
     "Show who knows files, directories or globs and whether they are still around, before editing or picking reviewers. Returns the result document of `codesaga inspect --json`: one answer per pattern. For TypeScript and JavaScript files an entry also answers how complex they are (`typescript.maxComplexity`, the hardest functions), how many escape hatches they hold, which files import them (`importedBy`) and which tests do (`testedBy`).",
@@ -102,7 +96,6 @@ const InspectTool = Tool.make("inspect", {
   failure: ToolFailed,
 }).annotateMerge(readOnlyHints);
 
-/** `codesaga check --json`: knowledge-risk gates. */
 const CheckTool = Tool.make("check", {
   description:
     "Evaluate knowledge-risk gates: a minimum truck factor, a maximum of orphaned or island directories, a maximum agent share (0 to 1) and a minimum of active contributors. Gates left out fall back to `.codesaga.json`; at least one must be set. A failed gate is reported in the result, not as an error.",

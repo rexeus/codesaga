@@ -12,16 +12,13 @@ import { formatCount, formatNoun } from "./format.js";
 import { languageShares } from "./languages.js";
 import type { LanguageShare } from "./languages.js";
 
-/** How many languages the legend under a territory's language bar names. */
 const LEGEND_LANGUAGES = 4;
 
-/** A figure held against the repository's: both on one bar. */
 type Held = {
   readonly figure: string;
   readonly comparison: Comparison;
 };
 
-/** The stats of one territory, worded for its stats panel and held against the repository's where that tells something. */
 export type TerritoryStatsView = {
   readonly languages: readonly LanguageShare[];
   readonly legend: readonly LanguageShare[];
@@ -31,20 +28,16 @@ export type TerritoryStatsView = {
     readonly min: string;
     readonly median: string;
     readonly max: string;
-    /** The median's place between the shortest and the longest file, 0 to 1. */
     readonly position: number;
   };
   readonly tests: {
-    /** `45%`. */
     readonly share: string;
-    /** `60 of 134 files are tests, 57% of the lines`. */
     readonly caption: string;
     readonly files: number;
     readonly otherFiles: number;
   };
   readonly churn: Held & {
     readonly p90: string;
-    /** The most changed file, by its tail path and revisions, or null without any. */
     readonly mostChanged: {
       readonly name: string;
       readonly path: string;
@@ -90,12 +83,6 @@ const deepestOf = ({
         perLine: formatLevels(complexity.deepestFile.perLine),
       };
 
-/**
- * The panel of a territory: its stats against the `repository`'s, with
- * languages colored by `entityOf` so a language keeps its color across the
- * page. Nothing here judges: a figure above the repository's is only a mark
- * further along the bar.
- */
 export const territoryStats = (
   stats: CodeStats,
   repository: CodeStats,

@@ -9,11 +9,6 @@ const ada = { name: "Ada", email: "ada@example.com" };
 const grace = { name: "Grace", email: "grace@example.com" };
 const linus = { name: "Linus", email: "linus@example.com" };
 
-/**
- * A history that passes eight thresholds: an anniversary, a 7-day streak,
- * 5 commits on one day, 2 newcomers, a cleanup, a quiet territory, an orphaned territory
- * and a truck factor of 1 with several contributors.
- */
 const richCommits = (): ReadonlyArray<ClassifiedCommit> => [
   classifiedCommit({
     time: at("2021-07-04T10:00:00Z"),

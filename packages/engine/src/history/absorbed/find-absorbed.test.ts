@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { absorptionsOf } from "./find-absorbed.js";
 import type { ParentGraph } from "./find-absorbed.js";
 
-/** A graph from `commit: parents` lines, so a test reads as the history it draws. */
 const graphOf = (parents: Readonly<Record<string, string>>): ParentGraph =>
   new Map(
     Object.entries(parents).map(([commit, list]) => [

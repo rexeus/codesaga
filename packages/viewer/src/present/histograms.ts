@@ -2,7 +2,6 @@ import { formatLevels, formatWhole, pathTail } from "./code-stats.js";
 import type { CodeStats } from "./code-stats.js";
 import { formatCompact, formatCount, formatNoun } from "./format.js";
 
-/** The buckets of the engine's histograms, in its order; their ranges are documented on `stats` in the report. */
 const FILE_LENGTH_LABELS = [
   "1–50",
   "51–100",
@@ -21,39 +20,29 @@ const COMPLEXITY_LABELS = [
   "2+",
 ];
 
-/** One bucket of a histogram. */
 export type HistogramBin = {
   readonly label: string;
-  /** The count of what the histogram counts, see `HistogramView.noun`. */
   readonly files: number;
 };
 
-/** A figure with what it counts, under a histogram. */
 type Fact = { readonly value: string; readonly label: string };
 
-/** A histogram of files with the figures that sum it up. */
 export type HistogramView = {
   readonly title: string;
   readonly subtitle: string;
-  /** What a bucket's range measures, for its tooltip: `lines`, `revisions`. */
   readonly unit: string;
-  /** What the buckets count, plural: `files`, `functions`. */
   readonly noun: string;
   readonly bins: readonly HistogramBin[];
   readonly facts: readonly Fact[];
-  /** A file worth naming under the facts, with what makes it so; null when there is none. */
   readonly named: {
     readonly path: string;
     readonly name: string;
     readonly note: string;
   } | null;
-  /** The label of the first column of the table view. */
   readonly rangeHeading: string;
-  /** Whether every bar carries its count, for a histogram so skewed that the small bars would otherwise go unread. */
   readonly annotateAll: boolean;
 };
 
-/** The files per bucket in the report's own `stats`, which alone carries histograms; a missing one counts as empty. */
 const binsOf = (
   histogram: readonly number[] | undefined,
   labels: readonly string[],
@@ -129,17 +118,12 @@ const complexityView = ({ complexity }: CodeStats): HistogramView => ({
   annotateAll: false,
 });
 
-/** The three histograms of the Stats section: file length, revisions and complexity. */
 export const histogramViews = (stats: CodeStats): HistogramView[] => [
   fileLengthView(stats),
   churnView(stats),
   complexityView(stats),
 ];
 
-/**
- * The bucket that holds the middle file: the first whose running total reaches
- * half of the files in the histogram. Null for an empty histogram.
- */
 export const medianBucket = (counts: readonly number[]): number | null => {
   const total = counts.reduce((sum, count) => sum + count, 0);
   if (total === 0) {

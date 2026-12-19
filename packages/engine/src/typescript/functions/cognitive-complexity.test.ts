@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { factsOfText } from "../../testing/file-facts.js";
 
-/** The scores of the functions of a source, as `[score, functions]` pairs, ascending. */
 const scoresOf = (text: string, path = "a.ts") =>
   factsOfText(path, text).functions.scores;
 

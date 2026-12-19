@@ -1,16 +1,11 @@
-// Owns how many terminal columns a piece of text occupies.
-
 const GRAPHEME_SEGMENTER = new Intl.Segmenter(undefined, {
   granularity: "grapheme",
 });
 
-/** Marks, format characters (joiners, variation selectors) and conjoining Hangul vowels and finals. */
 const ZERO_WIDTH = /[\p{Mn}\p{Me}\p{Cf}\u1160-\u11FF]/u;
 
-/** Emoji drawn as one wide glyph: default emoji presentation, an explicit VS16, or a flag. */
 const EMOJI_GLYPH = /[\p{Emoji_Presentation}\p{Regional_Indicator}\uFE0F]/u;
 
-/** East Asian Wide and Fullwidth blocks that are not emoji. */
 const WIDE_RANGES: ReadonlyArray<readonly [number, number]> = [
   [0x1100, 0x115f],
   [0x2e80, 0x303e],
@@ -39,10 +34,6 @@ const codePointWidth = (character: string): number => {
     : 1;
 };
 
-/**
- * The terminal columns `cluster` (one grapheme cluster) occupies: an emoji
- * sequence is one wide glyph, a combining mark adds nothing.
- */
 export const columnWidth = (cluster: string): number =>
   EMOJI_GLYPH.test(cluster)
     ? 2
@@ -51,9 +42,5 @@ export const columnWidth = (cluster: string): number =>
         0,
       );
 
-/**
- * `text` split into grapheme clusters, so a cut between them never separates
- * a base character from its combining marks or splits a joined emoji.
- */
 export const graphemeClusters = (text: string): ReadonlyArray<string> =>
   Array.from(GRAPHEME_SEGMENTER.segment(text), ({ segment }) => segment);

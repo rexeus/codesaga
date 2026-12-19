@@ -1,5 +1,3 @@
-// Owns what one commit did to the TypeScript and JavaScript files it changed, as the craft badges read it: the difference of the digests of each file before and after.
-// Moves between files cancel out in a commit's sum. A file whose version before or after has no digest says nothing and is left out.
 import type { ClassifiedCommit } from "../automation/classify.js";
 import type { FileChange } from "../history/history.js";
 import type { FileDigest } from "../typescript/digest/file-digest.js";
@@ -12,24 +10,16 @@ import { CONTRIBUTOR_BADGE_THRESHOLDS } from "./contributor-badge-thresholds.js"
 const { craftMaxFilesPerCommit, simplifierMinDrop } =
   CONTRIBUTOR_BADGE_THRESHOLDS;
 
-/** A function that was simplified to `2` when it vanished from the list of functions of 3 or more counts as lowered to this. */
 const VANISHED_COMPLEXITY = 2;
 
-/** What a commit did to its files; every count is a difference, positive for what was removed unless the name says added. */
 export type CommitDelta = {
-  /** Explicit `any` net removed. */
   readonly removedAny: number;
-  /** Top-level classes, functions and arrow-function constants net removed. */
   readonly removedDeclarations: number;
-  /** Functions whose cognitive complexity the commit lowered by `simplifierMinDrop` or more. */
   readonly simplified: number;
-  /** Whether the commit added an exported function to a production file. */
   readonly addedExportedFunction: boolean;
-  /** Test cases net added in test files. */
   readonly addedTestCases: number;
 };
 
-/** The functions whose name is unique in the list, by name. */
 const uniqueByName = (
   functions: FileDigest["notable"],
 ): ReadonlyMap<string, number> => {
@@ -40,7 +30,6 @@ const uniqueByName = (
   return new Map(functions.filter(([name]) => counts.get(name) === 1));
 };
 
-/** How one function moved: lowered by `simplifierMinDrop` or more, a little easier, or harder; nothing for one whose later complexity is unknown. */
 const movementOf = (
   before: number,
   after: number | undefined,
@@ -53,17 +42,6 @@ const movementOf = (
     : { lowered: 0, simpler: 0, harder: Math.max(0, after - before) };
 };
 
-/**
- * The functions of one file that a commit made simpler, matched by their name
- * where that is unique in both versions. One that left the list of functions
- * of 3 or more counts as lowered to 2, but only when the list gained no
- * name, so that a renamed function is not taken for a simplified one, and the
- * file did not lose functions, so that a deleted one is not either. A commit
- * that adds functions to the file, a file whose list was cut at
- * `MAX_NOTABLE_PER_FILE` in either version (absent and truncated look
- * alike), and a file whose functions got harder by as much as the lowered
- * ones got simpler (a swap) count nothing.
- */
 const simplifiedIn = (before: FileDigest, after: FileDigest): number => {
   if (
     after.functions > before.functions ||
@@ -96,13 +74,11 @@ const simplifiedIn = (before: FileDigest, after: FileDigest): number => {
   return harder >= simpler ? 0 : lowered;
 };
 
-/** What `count` reads of a version, or 0 where the commit has no such version of the file. */
 const of = (
   digest: FileDigest | null,
   count: (digest: FileDigest) => number,
 ): number => (digest === null ? 0 : count(digest));
 
-/** What one change did, or undefined when a version has no digest or the change is not a TypeScript or JavaScript file. */
 const deltaOfChange = (
   change: FileChange,
   lookup: FactsLookup,
@@ -128,12 +104,6 @@ const deltaOfChange = (
   };
 };
 
-/**
- * What the commit did to the files the digests cover, or undefined when it
- * changed more than `craftMaxFilesPerCommit` files in the whole repository,
- * whatever the analysis scope (a mass change or a codemod says nothing of a
- * person's craft), or none of them is covered.
- */
 export const commitDeltaOf = (
   { changes, changedFiles }: Pick<ClassifiedCommit, "changes" | "changedFiles">,
   lookup: FactsLookup,

@@ -61,10 +61,6 @@ const tools = ({ tools: detected }: Card): HTMLElement =>
 const DESCRIPTION =
   "Who wrote the commits. Detected in the history, not counted as contributors.";
 
-/**
- * The Bots & Agents section: who wrote the commits as one bar and the detected
- * tools. Null when the history shows no bot or agent.
- */
 export const renderBots = (report: Report): HTMLElement | null => {
   const card = botsCard(report);
   if (card === null) {

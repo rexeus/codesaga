@@ -8,7 +8,6 @@ describe("layoutWeeklyBars", () => {
   it("scales the bars to the busiest week and leaves empty weeks out", () => {
     const bars = layoutWeeklyBars([0, 5, 10, 0], SIZE, 2);
 
-    // 10 px per week; the busiest week is 25 px tall (28 less the 3 px floor), half of it 12.5
     expect(
       bars.map(({ x, y, width, height }) => [x, y, width, height]),
     ).toEqual([

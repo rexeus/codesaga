@@ -4,7 +4,6 @@ import { factsOfText } from "../../testing/file-facts.js";
 
 const testsOf = (text: string) => factsOfText("a.test.ts", text).tests;
 
-/** A test case for each call, which is the only thing in it. */
 const oneCallPerCase = (calls: ReadonlyArray<string>): string =>
   calls.map((call, index) => `it("c${index}", () => { ${call}; });`).join("\n");
 

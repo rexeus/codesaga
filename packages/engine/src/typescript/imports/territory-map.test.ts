@@ -34,7 +34,6 @@ const graph = graphOf([
   ["core/k3.ts", "util/u2.ts"],
   ["util/u1.ts", "app/p1.ts", "type"],
   ["app/p1.ts", "util/u2.ts"],
-  // a test importing production code is no edge of the map
   ["core/k.test.ts", "app/p1.ts"],
 ]);
 

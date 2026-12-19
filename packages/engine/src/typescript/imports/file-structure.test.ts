@@ -4,22 +4,17 @@ import { graphOf } from "../../testing/import-graph.js";
 import { cyclesOf } from "./file-cycles.js";
 import { fileStructureOf } from "./file-structure.js";
 
-/** The territories are the directories. */
 const directoriesSpanned = (paths: ReadonlyArray<string>): number =>
   new Set(paths.map((path) => path.slice(0, path.lastIndexOf("/")))).size;
 
 const graph = {
   ...graphOf([
-    // a cycle of three files over two directories
     ["x/a.ts", "x/b.ts"],
     ["x/b.ts", "y/c.ts"],
     ["y/c.ts", "x/a.ts"],
-    // a cycle only through `import type`
     ["y/t1.ts", "y/t2.ts", "type"],
     ["y/t2.ts", "y/t1.ts", "type"],
-    // a file that imports itself
     ["z/self.ts", "z/self.ts"],
-    // a test that imports a member of the cycle
     ["x/a.test.ts", "x/a.ts"],
   ]),
   requests: {

@@ -122,7 +122,6 @@ describe("territoryTree other-files territories", () => {
   };
 
   it("flags no island and no orphaned knowledge for fewer than 3 files", () => {
-    // two files, sole expert Grace, no active expert: a directory would be both
     expect(otherFilesOf(["scripts/a.ts", "tools/b.ts"])).toMatchObject({
       files: 2,
       island: false,

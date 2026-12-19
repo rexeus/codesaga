@@ -20,11 +20,6 @@ const files = (prefix: string, count: number, content: string) =>
     ]),
   );
 
-/**
- * January 2025: 25 files with a non-null assertion each, 10 CommonJS files
- * and a config with strict off. March 2025: 20 of the assertions go, the
- * CommonJS files are deleted and strict is turned on.
- */
 const commitTighteningHistory = Effect.gen(function* () {
   yield* setNow;
   const repo = yield* makeTempRepository;
@@ -101,7 +96,6 @@ layer(analyzeServices)("analyze the stories the history tells", (it) => {
 const config = (strict: boolean, indexed: boolean) =>
   `{ "compilerOptions": { "strict": ${strict}, "noUncheckedIndexedAccess": ${indexed} } }\n`;
 
-/** Strict is turned on first; then 22 commits flip noUncheckedIndexedAccess, so the newest 20 events do not reach back to it. */
 const commitManyFlips = Effect.gen(function* () {
   yield* setNow;
   const repo = yield* makeTempRepository;

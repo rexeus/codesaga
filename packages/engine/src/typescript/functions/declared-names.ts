@@ -1,6 +1,3 @@
-// Owns finding the names a function declares in its own scope: its parameters, its variables, the functions and classes declared in it and its catch parameters.
-// Used to tell a call of the function's own name from a call of a local that shadows it. Block scopes are not told apart: a name declared anywhere in the function shadows throughout.
-
 import type { Node } from "@oxc-project/types";
 
 const isNode = (value: unknown): value is Node =>
@@ -9,7 +6,6 @@ const isNode = (value: unknown): value is Node =>
   "type" in value &&
   typeof value.type === "string";
 
-/** The patterns nested in a binding pattern: the elements of `[a, b]`, the values of `{ a, b: c }`, the target of `...rest` and of `a = 1`. */
 const partsOf = (pattern: Node): ReadonlyArray<Node | null> => {
   if (pattern.type === "ObjectPattern") {
     return pattern.properties.map((property) =>
@@ -28,7 +24,6 @@ const partsOf = (pattern: Node): ReadonlyArray<Node | null> => {
   return pattern.type === "TSParameterProperty" ? [pattern.parameter] : [];
 };
 
-/** Adds the names a binding pattern declares: `a`, `{ a, b: [c] }`, `...rest`, `a = 1`. */
 const addPattern = (
   pattern: Node | null | undefined,
   names: Set<string>,
@@ -45,7 +40,6 @@ const addPattern = (
   }
 };
 
-/** Adds what the node itself declares, and says whether the walk goes on below it: not into a function. */
 const declare = (node: Node, names: Set<string>): boolean => {
   if (
     node.type === "FunctionExpression" ||
@@ -65,7 +59,6 @@ const declare = (node: Node, names: Set<string>): boolean => {
   return true;
 };
 
-/** Collects the names declared in a scope below `value`, leaving nested functions out. */
 const scan = (value: unknown, names: Set<string>): void => {
   if (Array.isArray(value)) {
     for (const item of value) {
@@ -80,7 +73,6 @@ const scan = (value: unknown, names: Set<string>): void => {
   }
 };
 
-/** The names declared in the scope of a function with these parameters and this body. */
 export const declaredNames = (
   params: ReadonlyArray<Node>,
   body: Node | null,

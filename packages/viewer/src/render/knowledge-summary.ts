@@ -51,10 +51,6 @@ const riskLine = ({
     `${lowTruckFactor} with truck factor 2 or less · ${islands} ${islands === 1 ? "island" : "islands"} · ${orphaned} orphaned`,
   );
 
-/**
- * The key to the cards: who the bar's colors stand for (with a team), what the
- * three badge categories are called and which badges keep a warning color.
- */
 const cardLegend = (report: Report, solo: boolean): HTMLElement =>
   legend(
     ...(solo
@@ -77,18 +73,11 @@ const cardLegend = (report: Report, solo: boolean): HTMLElement =>
       : [legendItem("cat-risk", "Risk: orphaned, island, fading, in a cycle")]),
   );
 
-/** What the buttons above the cards do to the open state of the whole tree. */
 export type TreeActions = {
   readonly expandAll: () => void;
   readonly collapseAll: () => void;
 };
 
-/**
- * The line above the cards: how many territories the detail shows and how many
- * are risky, the legend, and the buttons that open or close every card.
- * Without cards (`actions` is null) there is nothing to read the legend off or
- * to open, so both are left out.
- */
 export const summaryLine = (
   facts: DetailSummary,
   report: Report,

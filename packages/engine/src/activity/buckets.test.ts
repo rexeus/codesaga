@@ -13,7 +13,6 @@ import {
 
 describe("weekStartOf", () => {
   it("starts a week on Monday, so a Sunday belongs to the week before", () => {
-    // 2026-03-01 is a Sunday, 2026-03-02 a Monday
     expect(weekStartOf(at("2026-03-01T12:00:00Z"))).toBe("2026-02-23");
     expect(weekStartOf(at("2026-03-02T00:00:00Z"))).toBe("2026-03-02");
   });
@@ -23,13 +22,11 @@ describe("weekStartOf", () => {
   });
 
   it("crosses a year boundary without skipping or repeating a week", () => {
-    // 2025-12-29 is a Monday; 2026-01-01 a Thursday of that week
     expect(weekStartOf(at("2026-01-01T12:00:00Z"))).toBe("2025-12-29");
     expect(weekStartOf(at("2026-01-05T00:00:00Z"))).toBe("2026-01-05");
   });
 
   it("handles times before the epoch", () => {
-    // 1969-12-31 is a Wednesday
     expect(weekStartOf(at("1969-12-31T12:00:00Z"))).toBe("1969-12-29");
   });
 });
@@ -43,7 +40,6 @@ describe("monthOf", () => {
 
 describe("local time", () => {
   it("reads the local day and hour of an author behind UTC", () => {
-    // 2026-03-02T01:30Z at -05:00 is Sunday 2026-03-01, 20:30
     const time = at("2026-03-02T01:30:00Z");
 
     expect(weekdayOfDay(localDayOf(time, -300))).toBe(6);
@@ -51,7 +47,6 @@ describe("local time", () => {
   });
 
   it("reads the local day and hour of an author ahead of UTC", () => {
-    // 2026-03-01T22:30Z at +02:00 is Monday 2026-03-02, 00:30
     const time = at("2026-03-01T22:30:00Z");
 
     expect(weekdayOfDay(localDayOf(time, 120))).toBe(0);

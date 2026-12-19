@@ -5,7 +5,6 @@ import { TYPESCRIPT_STORY_LOOKS } from "./typescript-story-looks.js";
 
 type Story = Report["stories"][number];
 
-/** A story about the TypeScript code as a line of the section's opening. */
 export type StoryLine = {
   readonly icon: IconName;
   readonly title: string;
@@ -17,7 +16,6 @@ const isTypeScriptKind = (
 ): kind is keyof typeof TYPESCRIPT_STORY_LOOKS =>
   kind in TYPESCRIPT_STORY_LOOKS;
 
-/** The stories of the report that are about the TypeScript code, in the report's order and with the icon of their card. */
 export const typeScriptStoryLines = (stories: readonly Story[]): StoryLine[] =>
   stories.flatMap(({ kind, title, detail }) =>
     isTypeScriptKind(kind)
@@ -25,6 +23,5 @@ export const typeScriptStoryLines = (stories: readonly Story[]): StoryLine[] =>
       : [],
   );
 
-/** The story that says how the module system changed, for the card that shows its history. */
 export const moduleEraStory = (stories: readonly Story[]): Story | null =>
   stories.find(({ kind }) => kind === "module-era") ?? null;

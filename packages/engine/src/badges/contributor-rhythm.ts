@@ -1,7 +1,3 @@
-// Owns the rhythm badges: night owl, early bird and weekend regular, read off the author's local clock.
-// Apart from `contributor-badges.ts` because they need only commit times and offsets, and need a guard for clocks they cannot trust.
-// Cost: one pass over the contributor's commits per rule.
-
 import type { DateTime } from "effect";
 
 import {
@@ -16,7 +12,6 @@ import { countOf, hourLabelOf, percentOf } from "../report/sentences.js";
 import { STORY_THRESHOLDS } from "../stories/thresholds.js";
 import type { EarnedContributorBadge } from "./contributor-badge-category.js";
 
-/** The rules behind night owl, early bird and weekend regular, for the report's `thresholds.badges`. */
 export const RHYTHM_BADGE_THRESHOLDS = {
   rhythmWindowDays: 365,
   rhythmMinCommits: 40,
@@ -44,9 +39,7 @@ const SATURDAY = 5;
 type Habit = {
   readonly kind: EarnedContributorBadge["kind"];
   readonly label: string;
-  /** The start of the evidence sentence, before the numbers. */
   readonly lead: string;
-  /** The phrase after the share that says when the commits fall. */
   readonly when: string;
   readonly holds: (commit: ClassifiedCommit) => boolean;
 };
@@ -86,11 +79,6 @@ const HABITS: ReadonlyArray<Habit> = [
 const localMonthOf = ({ time, offsetMinutes }: ClassifiedCommit): string =>
   isoDateOfDay(localDayOf(time, offsetMinutes)).slice(0, 7);
 
-/**
- * Whether the commits look stamped by machines set to UTC: nearly all carry
- * +00:00 although others in the history do not. Then the clock says nothing
- * about the person's day.
- */
 const isUntrustedClock = (
   commits: ReadonlyArray<ClassifiedCommit>,
   historyHasOtherOffsets: boolean,
@@ -100,16 +88,6 @@ const isUntrustedClock = (
     commits.length >=
     rhythmUtcShare;
 
-/**
- * Night owl (22:00 to 05:00), early bird (05:00 to 08:00) and weekend regular
- * (Saturday or Sunday), in the author's local time, each earned with at least
- * `rhythmShare` of the person's human commits of the last `rhythmWindowDays`
- * days. Needs at least `rhythmMinCommits` of them in `rhythmMinMonths` calendar
- * months, and is withheld when the clock is untrustworthy: at least
- * `rhythmUtcShare` of them carry +00:00 while `historyHasOtherOffsets`.
- * Agent-assisted commits are stamped by the agent's clock and do not count.
- * The evidence gives the share and the counts and compares with nobody.
- */
 export const rhythmBadges = (
   commits: ReadonlyArray<ClassifiedCommit>,
   now: DateTime.Utc,

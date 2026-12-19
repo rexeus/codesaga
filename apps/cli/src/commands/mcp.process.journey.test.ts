@@ -28,7 +28,6 @@ const requests = [
   },
 ];
 
-/** Runs `codesaga mcp` as a real process; stdin closes once the last request is answered. */
 const runServer = (cwd: string) =>
   Effect.promise(
     () =>
@@ -60,7 +59,6 @@ const runServer = (cwd: string) =>
       ),
   );
 
-// Real clock and process: the commits are dated relative to now.
 describe("codesaga mcp as a process", () => {
   it.live(
     "answers over stdout with JSON-RPC lines only and exits 0 when stdin closes",

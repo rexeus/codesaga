@@ -1,6 +1,3 @@
-// Owns the `tightened` achievement: the production escape hatches per 1,000 lines fell by half from an earlier peak.
-// A milestone read from the history alone, kept at the earliest month that shows it, so appending months never moves it or takes it back.
-
 import { ACHIEVEMENT_THRESHOLDS } from "../../achievements/thresholds.js";
 import type { TypeScriptAchievement } from "../../report/typescript-achievements.js";
 import { escapePointsOf } from "../trend-input.js";
@@ -13,11 +10,9 @@ const TITLE = "Tightened";
 const figure = (value: number): string =>
   (Math.round(value * 10) / 10).toString();
 
-/** A point can be a peak to fall from when it held enough escape hatches. */
 const isPeakable = ({ escapes }: EscapePoint): boolean =>
   escapes >= tightenedMinPeakEscapes;
 
-/** The earliest month whose rate is at most `1 - tightenedFall` times the highest peakable rate before it, with that peak. */
 const firstFall = (
   points: ReadonlyArray<EscapePoint>,
 ):
@@ -82,15 +77,6 @@ const lockedFor = (
   );
 };
 
-/**
- * The achievement as a list of at most one entry, so it appends to the state
- * achievements. Empty without trends. A peak is a month that held at least
- * `tightenedMinPeakEscapes` escape hatches; the achievement is reached at the
- * first month whose rate is at most `1 - tightenedFall` times the highest
- * peak before it, however high a later peak grows. `reachedAt` is the day of
- * the last commit of the first-parent chain dated in that month or before it,
- * which is what the month's point is the state after.
- */
 export const tightened = (
   trends: TrendInput | undefined,
 ): ReadonlyArray<TypeScriptAchievement> => {
