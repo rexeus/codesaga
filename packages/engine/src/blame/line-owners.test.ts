@@ -33,7 +33,6 @@ const ownership: Ownership = {
 
 describe("lineOwnersOf", () => {
   it("adds up the files of the set, with each author's share of all its lines", () => {
-    // ada 6 + 1, grace 2 + 3, bot 2: 14 lines.
     expect(lineOwnersOf(["src/a.ts", "src/b.ts"], ownership)).toStrictEqual({
       skippedFiles: 0,
       lines: 14,

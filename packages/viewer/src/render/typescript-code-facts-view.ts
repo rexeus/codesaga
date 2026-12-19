@@ -19,7 +19,6 @@ import { legend, legendItem } from "./section.js";
 type Modules = NonNullable<TypeScriptDeepDive["modules"]>;
 type Ecosystem = NonNullable<TypeScriptDeepDive["ecosystem"]>;
 
-/** Which module systems the files use, whether Node could run them unbuilt, and how the packages are typed. */
 export const modulesCard = (
   modules: Modules,
   era: { readonly chart: HTMLElement | null; readonly story: string | null },
@@ -103,7 +102,6 @@ const toolGroup = ({ label, tools }: ToolGroup): HTMLElement =>
     ),
   );
 
-/** The tools the code uses (from a curated table, so an unknown tool is absent and not unused), and the packages and built-ins it imports most. */
 export const ecosystemCard = (ecosystem: Ecosystem): HTMLElement => {
   const groups = toolGroups(ecosystem);
   return foldCard(

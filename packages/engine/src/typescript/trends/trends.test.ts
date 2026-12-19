@@ -9,7 +9,6 @@ const now = DateTime.makeUnsafe("2026-03-20T00:00:00Z");
 const day = (offset: number) =>
   Date.parse("2026-01-01T12:00:00Z") / 1000 + offset * 86_400;
 
-/** `count` commits that each flip `strict` in tsconfig.json. */
 const flips = (count: number): HistoryFacts => {
   const firstParent: Array<FirstParentCommit> = Array.from(
     { length: count },
@@ -71,7 +70,6 @@ describe("trendsOf events", () => {
 
 describe("trendsOf lastCommitDays", () => {
   it("dates each month by the last commit of the chain in it or before it", () => {
-    // 40 commits from 2026-01-01 to 2026-02-09, and no commit in March.
     const result = trendsOf({
       historyFacts: flips(40),
       window: [],

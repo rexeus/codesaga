@@ -37,7 +37,6 @@ const weekdayLabels = (layout: PunchcardLayout): SVGElement[] =>
     return text;
   });
 
-/** The hours start at the left edge of their cell, so the label reads along the row like the cell does. */
 const hourLabels = (layout: PunchcardLayout): SVGElement[] =>
   layout.hourTicks.map(({ position, label }) => {
     const text = s("text", {
@@ -61,7 +60,6 @@ const cellMarks = (layout: PunchcardLayout): SVGElement[] =>
     }),
   );
 
-/** The heatmap with one hover area per cell, visited row by row, starting at the busiest cell. */
 const heatmap = (layout: PunchcardLayout): Required<Plot> => {
   const contents = layout.cells.map((cell): TooltipContent => ({
     title: `${cell.weekday} ${hourSpan(cell.hour)}`,
@@ -134,7 +132,6 @@ const rhythmStats = ({ punchcard, thresholds }: Report): HTMLElement[] => {
   ];
 };
 
-/** The weekday-and-hour card: the heatmap in the author's local time and the weekend, night and busiest-hour figures. */
 export const punchcardCard = (report: Report): HTMLElement => {
   const { figure, host } = chartFigure(
     "When the work happens",
@@ -154,7 +151,6 @@ export const punchcardCard = (report: Report): HTMLElement => {
   return figure;
 };
 
-/** The punchcard as a table: a row per weekday, a column per hour. */
 export const punchcardTable = (punchcard: Report["punchcard"]): HTMLElement =>
   dataTable(
     "Commits per weekday and hour",

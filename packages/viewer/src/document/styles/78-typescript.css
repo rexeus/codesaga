@@ -1,4 +1,3 @@
-/* The Deep dive: TypeScript section: a summary strip, then groups of cards, then folded cards. */
 .ts-stack {
   display: flex;
   flex-direction: column;
@@ -30,7 +29,6 @@
   font-size: 13px;
 }
 
-/* The summary strip. */
 .ts-stack .ts-figs {
   display: grid;
   grid-template-columns: repeat(var(--figs, 5), minmax(0, 1fr));
@@ -102,7 +100,6 @@
   margin-top: 4px;
 }
 
-/* Rows of figures under a card's head, with a count of what they tell. */
 .ts-stack .ts-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -151,7 +148,6 @@
   margin: 2px 0;
 }
 
-/* Escape hatches. */
 .ts-stack .es-set {
   display: flex;
   flex-direction: column;
@@ -176,7 +172,6 @@
   letter-spacing: -0.025em;
 }
 
-/* A table of rows that wrap into a grid: a name column and numeric columns. */
 .ts-stack .ktable {
   display: flex;
   flex-direction: column;
@@ -250,7 +245,6 @@
   font-size: 20px;
 }
 
-/* Strictness. */
 .ts-stack .strict-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -425,7 +419,6 @@
   }
 }
 
-/* The stories at the top of the section. */
 .ts-stack .ts-stories {
   display: flex;
   flex-direction: column;
@@ -458,7 +451,6 @@
   font-weight: 650;
 }
 
-/* The trend chart and its picker. */
 .c-trend {
   --mark: var(--accent);
 }
@@ -502,7 +494,6 @@
   margin-top: 0;
 }
 
-/* The timeline of compiler flag changes. */
 .ts-stack .flagev-list {
   display: flex;
   flex-direction: column;

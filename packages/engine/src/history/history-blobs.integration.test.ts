@@ -7,8 +7,6 @@ import { makeTempRepository } from "../testing/temp-repository.js";
 import type { TempRepository } from "../testing/temp-repository.js";
 import { readHistory } from "./history.js";
 
-// Ten distinct lines keep a file similar enough for git to detect a rename
-// after one appended line.
 const tenLines = Array.from(
   { length: 10 },
   (_, index) => `line ${index}\n`,

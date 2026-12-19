@@ -7,17 +7,12 @@ type Story = Report["stories"][number];
 const escapePattern = (text: string): string =>
   text.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
 
-/** The engine's name for the repository root, and nothing at all: neither is a phrase to find in a sentence. */
 const isFindable = (path: string | undefined): path is string =>
   path !== undefined && path !== "" && path !== ".";
 
 const ISO_DATE = String.raw`\d{4}-\d{2}-\d{2}`;
 const QUOTED = '"[^"]+"';
 
-/**
- * The detail with its path, dates and quoted phrases set strong. The engine
- * words the sentence; this only picks out the facts in it.
- */
 export const emphasize = ({
   detail,
   path,

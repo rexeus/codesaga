@@ -1,6 +1,3 @@
-// Owns finding and reading `tsconfig` files with their `extends` chains, through the FileSystem and Path services.
-// A bare `extends` resolves through the repository's own workspace packages first and `node_modules` second, and never leaves the repository. One that cannot be found, such as an npm preset that is not installed, stays unresolved: the report says so and never guesses what it would have set.
-
 import { Effect, FileSystem, Path } from "effect";
 
 import { parseTsconfig } from "./config-file.js";
@@ -9,17 +6,13 @@ import { parseJsonc } from "./jsonc.js";
 import { entryCandidates, splitPackageSpecifier } from "./package-entry.js";
 import { directoryOf } from "./posix-path.js";
 
-/** A longer `extends` chain is cut: nothing real is that deep, and a cycle ends sooner. */
 const MAX_EXTENDS_DEPTH = 10;
 
-/** The workspace packages of the repository: the package name and the repository-relative directory of its manifest. */
 export type WorkspacePackages = ReadonlyMap<string, string>;
 
-/** What reading needs, and the configs read so far; an entry that is undefined is a config that was not found or is being read. */
 type Reader = {
   readonly fs: FileSystem.FileSystem;
   readonly path: Path.Path;
-  /** The repository root with symlinks resolved, so real paths can be compared with it. */
   readonly root: string;
   readonly workspaces: WorkspacePackages;
   readonly cache: Map<string, LoadedTsconfig | undefined>;
@@ -28,7 +21,6 @@ type Reader = {
 const isRelativeSpecifier = (specifier: string): boolean =>
   specifier.startsWith(".") || specifier.startsWith("/");
 
-/** The directories from `directory` up to the root, nearest first. */
 const ancestorsWithin = (
   { path, root }: Reader,
   directory: string,
@@ -44,13 +36,11 @@ const ancestorsWithin = (
   return directories;
 };
 
-/** Whether the absolute path lies in the repository. */
 const isInside = ({ path, root }: Reader, absolute: string): boolean => {
   const relative = path.relative(root, absolute);
   return !relative.startsWith("..") && !path.isAbsolute(relative);
 };
 
-/** The directories a package may be found in: the repository's own workspace package, then each `node_modules` up to the root. */
 const packageDirectories = (
   reader: Reader,
   directory: string,
@@ -77,7 +67,6 @@ const readManifest = (
       Effect.orElseSucceed(() => undefined),
     );
 
-/** The files an `extends` specifier may name, best first: a relative path as written or with `.json`, a package's entry by its manifest. */
 const candidatesOf = (
   reader: Reader,
   directory: string,
@@ -120,7 +109,6 @@ const resolveExtends = (
     return { specifier, config: undefined };
   });
 
-/** The config at `candidate`, followed through symlinks; one that is missing, unreadable or outside the repository is undefined. */
 const loadConfig = (
   reader: Reader,
   candidate: string,
@@ -137,7 +125,6 @@ const loadConfig = (
     if (cache.has(absolute)) {
       return cache.get(absolute);
     }
-    // A config that extends itself, directly or not, finds this marker and stops.
     cache.set(absolute, undefined);
     const text = yield* fs
       .readFileString(absolute)
@@ -162,14 +149,6 @@ const loadConfig = (
     return loaded;
   });
 
-/**
- * Reads the config at each of `tsconfigPaths` (repository-relative) below
- * `root`, in the order given, following `extends` through relative paths,
- * the repository's `workspaces` and `node_modules` packages, in that order
- * for a package. A config or an `extends` target outside the repository, as
- * a symlink or a `..` path can reach, counts as not found. A file that cannot
- * be read or parsed is left out.
- */
 export const readTsconfigs = (
   root: string,
   tsconfigPaths: ReadonlyArray<string>,

@@ -10,7 +10,6 @@ import { analyze } from "./analyze.js";
 
 const setNow = TestClock.setTime(Date.parse("2026-03-10T00:00:00Z"));
 
-/** a.ts has two versions and b.ts one: three blobs in the history, two files at HEAD. */
 const commitVersions = Effect.gen(function* () {
   yield* setNow;
   const repo = yield* makeTempRepository;
@@ -43,7 +42,6 @@ layer(NodeServices.layer)("analyze with typescriptHistory", (it) => {
 
       const parsed = yield* analyzeCounting(repo, {});
 
-      // Two files at HEAD, then the three blobs of the history.
       assert.strictEqual(parsed, 5);
       assert.isTrue(
         yield* fs.exists(`${repo.directory}/.git/codesaga/syntax-v1.json`),

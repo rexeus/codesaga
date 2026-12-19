@@ -1,21 +1,15 @@
-// Owns the pull requests section: counts, median times and who authors and reviews, over the pull requests GitHub returned.
-// A pure function over plain records, so no test needs the network.
-
 import { toEpochSeconds } from "../analyze/analysis-window.js";
 import type { TimeRange } from "../analyze/analysis-window.js";
 import { isBotAccount } from "../automation/classify.js";
 import { roundReported } from "../report/precision.js";
 import type { PullRequests } from "../report/pull-requests.js";
 
-/** A review as GitHub recorded it; a pending one has no `submittedAt` and is not a record. */
 type ReviewRecord = {
   readonly author: string;
-  /** GitHub's review state, such as `APPROVED` or `COMMENTED`. */
   readonly state: string;
   readonly submittedAt: string;
 };
 
-/** A pull request with the facts the section needs. Bot logins end in `[bot]`, `-bot` or `_bot`; a deleted account is `ghost`. */
 export type PullRequestRecord = {
   readonly number: number;
   readonly author: string;
@@ -29,13 +23,9 @@ export type PullRequestsInput = {
   readonly host: string;
   readonly repository: string;
   readonly pulls: ReadonlyArray<PullRequestRecord>;
-  /** More pull requests matched than `pulls` holds. */
   readonly truncated: boolean;
-  /** Some pull request has more reviews than `pulls` holds. */
   readonly reviewsTruncated: boolean;
-  /** The activity window; pull requests and reviews outside it do not count. */
   readonly window: TimeRange;
-  /** The window's calendar months as `YYYY-MM`, oldest first. */
   readonly months: ReadonlyArray<string>;
 };
 
@@ -44,18 +34,15 @@ const MONTH_LENGTH = "YYYY-MM".length;
 
 const GHOST = "ghost";
 
-/** Bots and deleted accounts are counted but never named: `ghost` stands for every deleted account at once. */
 const isNamed = (login: string): boolean =>
   !isBotAccount(login) && login !== GHOST;
 
-/** A review by the pull request's author; `ghost` never reviews itself, as it may be two people. */
 const isSelfReview = (pull: PullRequestRecord, author: string): boolean =>
   author === pull.author && author !== GHOST;
 
 const compareText = (left: string, right: string): number =>
   left < right ? -1 : Number(left > right);
 
-/** The middle value, or the mean of the two middle values; null without values. */
 const median = (values: ReadonlyArray<number>): number | null => {
   const sorted = values.toSorted((left, right) => left - right);
   const middle = Math.floor(sorted.length / 2);
@@ -78,7 +65,6 @@ const increment = <K>(counts: Map<K, number>, key: K): void => {
 
 type Tally = Pick<PullRequests, "authors" | "reviewers">;
 
-/** Per person, the pull requests they opened and merged and the reviews they gave others. */
 const tally = (
   opened: ReadonlyArray<PullRequestRecord>,
   merged: ReadonlyArray<PullRequestRecord>,
@@ -129,7 +115,6 @@ const tally = (
   };
 };
 
-/** Hours from opening to the first review by a person other than the author; null when none came. */
 const hoursToFirstReview = (pull: PullRequestRecord): number | null => {
   const first = pull.reviews
     .filter(
@@ -151,13 +136,6 @@ const countInMonth = (
 ): number =>
   times.filter((time) => time?.slice(0, MONTH_LENGTH) === month).length;
 
-/**
- * Builds the section from the pull requests fetched for the window. A pull
- * request counts as opened when it was created in the window and as merged
- * or closed when that happened in it; a review counts when it was submitted in
- * it, by someone other than the pull request's author. Bots and deleted
- * accounts (`ghost`) are counted in the totals but named in neither list.
- */
 export const pullRequestsSection = ({
   host,
   repository,

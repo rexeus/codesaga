@@ -2,15 +2,12 @@ import type {
   CodeFacts,
   TerritoryBadgeInput,
 } from "../badges/territory-badge-facts.js";
-// Tests only: a territory that earns no badge, to vary one fact at a time.
 import { at } from "./classified-commit.js";
 
 const nowSeconds = at("2026-07-01T00:00:00Z");
 
-/** The time `days` before 2026-07-01T00:00:00Z, in seconds. */
 export const daysAgo = (days: number): number => nowSeconds - days * 86_400;
 
-/** An expert who first committed 2000 days ago and last yesterday, active. */
 export const expert = (
   overrides: Partial<TerritoryBadgeInput["experts"][number]> = {},
 ) => ({
@@ -21,7 +18,6 @@ export const expert = (
   ...overrides,
 });
 
-/** A repository of 100 files with 10,000 code lines, a median file of 100 lines revised twice, and 0.5 levels per line. */
 export const repositoryCode: CodeFacts = {
   files: 100,
   codeLines: 10_000,
@@ -31,7 +27,6 @@ export const repositoryCode: CodeFacts = {
   complexityPerLine: 0.5,
 };
 
-/** A territory that earns no badge: ten source files, two active experts, old, changed yesterday, an unremarkable tenth of the code, one of ten siblings with the same medians. */
 export const quietTerritory = (
   overrides: Partial<TerritoryBadgeInput> = {},
 ): TerritoryBadgeInput => ({

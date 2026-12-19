@@ -1,5 +1,3 @@
-// Owns the churn stats: how often the files of a set changed.
-
 import type { CodeStats } from "../report/code-stats.js";
 import { roundReported } from "../report/precision.js";
 import type { InventoryFile } from "../universe/inventory.js";
@@ -7,10 +5,8 @@ import { percentiles, tallyOf } from "./distribution.js";
 import { histogram } from "./histogram.js";
 import { sum } from "./measures.js";
 
-/** Where the buckets "1", "2", "3–4", "5–9", "10–19" and "20+" revisions start after the first. */
 const BUCKET_EDGES = [2, 3, 5, 10, 20];
 
-/** The most changed files a territory lists. */
 const TERRITORY_TOP_FILES = 3;
 
 type CountedFile = {
@@ -19,7 +15,6 @@ type CountedFile = {
   readonly revisions: number;
 };
 
-/** The files with their revisions; a file `revisions` lacks has been committed once at least. */
 const countedOf = (
   files: ReadonlyArray<InventoryFile>,
   revisions: ReadonlyMap<string, number>,
@@ -30,7 +25,6 @@ const countedOf = (
     revisions: revisions.get(file.path) ?? 1,
   }));
 
-/** The files with the most revisions, most first; ties keep the order of `files`. */
 const topFiles = (
   files: ReadonlyArray<CountedFile>,
   limit: number,
@@ -48,7 +42,6 @@ const topFiles = (
   return top;
 };
 
-/** The `limit` files with the most revisions, most first; `files` must be sorted by path, which breaks ties. */
 export const mostChangedFiles = (
   files: ReadonlyArray<InventoryFile>,
   revisions: ReadonlyMap<string, number>,
@@ -56,7 +49,6 @@ export const mostChangedFiles = (
 ): CodeStats["churn"]["mostChanged"] =>
   topFiles(countedOf(files, revisions), limit);
 
-/** The files of `files` counted into the revision buckets. */
 export const churnHistogram = (
   files: ReadonlyArray<InventoryFile>,
   revisions: ReadonlyMap<string, number>,
@@ -66,11 +58,6 @@ export const churnHistogram = (
     BUCKET_EDGES,
   );
 
-/**
- * The churn stats of `files`, sorted by path, without the histogram and with a
- * territory's few most changed files. `revisions` holds the revisions of each
- * path; a tracked file it lacks has been committed once at least.
- */
 export const churnStats = (
   files: ReadonlyArray<InventoryFile>,
   revisions: ReadonlyMap<string, number>,

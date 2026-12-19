@@ -47,27 +47,22 @@ const mergedAfter = (hours: number): Partial<PullRequestRecord> => ({
 describe("pullRequestsSection counts", () => {
   it("counts opened, merged and closed-unmerged pull requests of the window", () => {
     const section = sectionOf([
-      // opened and merged in the window
       pull(1, {
         mergedAt: "2026-02-11T00:00:00Z",
         closedAt: "2026-02-11T00:00:00Z",
       }),
-      // opened before the window, merged in it: merged only
       pull(2, {
         createdAt: "2026-01-20T00:00:00Z",
         mergedAt: "2026-02-03T00:00:00Z",
       }),
-      // opened in the window, closed without a merge
       pull(3, {
         createdAt: "2026-03-01T00:00:00Z",
         closedAt: "2026-03-02T00:00:00Z",
       }),
-      // opened before the window, closed without a merge inside it: closed only
       pull(4, {
         createdAt: "2026-01-05T00:00:00Z",
         closedAt: "2026-02-20T00:00:00Z",
       }),
-      // still open
       pull(5, { createdAt: "2026-04-01T00:00:00Z" }),
     ]);
 
@@ -106,7 +101,6 @@ describe("pullRequestsSection counts", () => {
 
 describe("pullRequestsSection medians", () => {
   it("takes the median hours to merge, the mean of the middle two for an even count", () => {
-    // 2 h, 6 h, 24 h, 100 h
     const pulls = [2, 6, 24, 100].map((hours, index) =>
       pull(index + 1, mergedAfter(hours)),
     );
@@ -134,7 +128,6 @@ describe("pullRequestsSection medians", () => {
       pull(3, { createdAt: "2026-03-03T00:00:00Z" }),
     ]);
 
-    // pull request 1 waited 4 h, pull request 2 waited 8 h
     expect(section.medianHoursToFirstReview).toBe(6);
   });
 });
@@ -171,9 +164,7 @@ describe("pullRequestsSection people", () => {
         reviews: [
           review("grace", "APPROVED", "2026-02-11T00:00:00Z"),
           review("grace", "COMMENTED", "2026-02-12T00:00:00Z"),
-          // before the window
           review("grace", "APPROVED", "2026-01-30T00:00:00Z"),
-          // on the author's own pull request
           review("ada", "COMMENTED", "2026-02-12T00:00:00Z"),
           review("ci-review[bot]", "APPROVED", "2026-02-12T00:00:00Z"),
         ],
@@ -221,7 +212,6 @@ describe("pullRequestsSection deleted accounts", () => {
         createdAt: "2026-03-01T00:00:00Z",
         reviews: [review("ghost", "APPROVED", "2026-03-01T05:00:00Z")],
       }),
-      // a named author's own review is still no review
       pull(2, {
         author: "ada",
         createdAt: "2026-03-01T00:00:00Z",
@@ -229,7 +219,6 @@ describe("pullRequestsSection deleted accounts", () => {
       }),
     ]);
 
-    // pull request 1 waited 5 h for a review by someone; pull request 2 got none
     expect(section.medianHoursToFirstReview).toBe(5);
   });
 });

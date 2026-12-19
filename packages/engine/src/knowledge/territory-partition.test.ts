@@ -6,7 +6,6 @@ import {
   summarize,
 } from "../testing/territory-partition.js";
 
-// 27 files: three packages, a scripts directory and root files. No package is big or has experts.
 const monorepo = [
   "apps/ui/index.ts",
   "apps/ui/src/test.ts",

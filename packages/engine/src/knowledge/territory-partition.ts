@@ -1,7 +1,3 @@
-// Owns cutting the universe's paths into the territory tree: the first cut, the splits and the detail at which each opens.
-// Pure over paths and experts, so the cut is testable without history; `territories.ts` describes the knowledge of each territory.
-// Cost: the first cut is one pass over the files; each split plans once per territory it considers, so about one pass per tree level.
-
 import { Order } from "effect";
 
 import { groupBy } from "../collections/group-by.js";
@@ -9,42 +5,29 @@ import { ancestorsOf } from "../universe/ancestors.js";
 import { TERRITORY_MIN_FILES, planSplit } from "./territory-tree.js";
 import type { SplitContext, SplitPlan } from "./territory-tree.js";
 
-/** The finest detail reported. */
 export const MAX_DETAIL = 6;
 
 type TerritoryKind = "package" | "folder" | "other";
 
-/** A territory, the universe files it holds and the territories it splits into. */
 export type PartitionTerritory = {
   readonly path: string;
   readonly kind: TerritoryKind;
-  /** Repository-relative universe files, including those of the children. */
   readonly paths: ReadonlyArray<string>;
-  /** The territories it splits into, each file in exactly one; empty for a territory that does not split. */
   readonly territories: ReadonlyArray<PartitionTerritory>;
-  /** Why it splits; present exactly when `territories` is not empty. */
   readonly splitReason?: string;
-  /** The detail from which the children are shown instead of the territory: 1 for a dominant territory, else at least 2; present exactly when `territories` is not empty. */
   readonly splitDetail?: number;
 };
 
 export type PartitionInput = {
-  /** The universe files of the scope. */
   readonly paths: ReadonlyArray<string>;
-  /** From `packageRootsOf` over the scope's tracked files; "." is the repository root. */
   readonly packageRoots: ReadonlyArray<string>;
-  /** Repository-relative scope; "." for the whole repository. */
   readonly scope: string;
-  /** The emails of the experts of a universe file; empty for none. */
   readonly expertsOf: SplitContext["expertsOf"];
 };
 
 export type Partition = {
-  /** The first cut, ordered by path, then kind; the small territories are one `other` territory last. */
   readonly territories: ReadonlyArray<PartitionTerritory>;
-  /** The finest detail, from 1: the splits are spread over the details 2 to this one. */
   readonly maxDetail: number;
-  /** The last detail that opens a split between folders with different experts; 1 when none does. */
   readonly expertiseDetail: number;
 };
 
@@ -63,11 +46,6 @@ const draftOf = (
   paths: ReadonlyArray<string>,
 ): Draft => ({ path, kind, paths, territories: [] });
 
-/**
- * The package roots that count. A root with no universe file holds nothing. The
- * scope's own manifest makes the scope a package only when no package lies
- * below it, so that a monorepo's root manifest does not swallow its packages.
- */
 const effectiveRoots = ({
   paths,
   packageRoots,
@@ -83,7 +61,6 @@ const effectiveRoots = ({
   return new Set(nested.length === 0 && scopeIsPackage ? [scope] : nested);
 };
 
-/** The territory a file belongs to in the first cut: its package, else its top-level folder below the scope, else none. */
 const firstCutKey = (
   path: string,
   roots: ReadonlySet<string>,
@@ -102,7 +79,6 @@ const firstCutKey = (
     : undefined;
 };
 
-/** Packages, or the top-level folders where a file lies in none; groups under `TERRITORY_MIN_FILES` files become the scope's other files. */
 const firstCut = (input: PartitionInput): ReadonlyArray<Draft> => {
   const roots = effectiveRoots(input);
   const groups = groupBy(input.paths, (path) => {
@@ -135,7 +111,6 @@ const firstCut = (input: PartitionInput): ReadonlyArray<Draft> => {
 
 type Candidate = { readonly node: Draft; readonly plan: SplitPlan };
 
-/** The split to apply first: a dominant territory's, then more expertise gain, then more files, then the path. */
 const byValue = Order.combineAll([
   Order.flip(
     Order.mapInput(Order.Boolean, ({ plan }: Candidate) => plan.dominant),
@@ -149,11 +124,6 @@ const byValue = Order.combineAll([
   Order.mapInput(Order.String, ({ node }: Candidate) => node.path),
 ]);
 
-/**
- * Splits every territory that should split, the most valuable split first; a
- * split's children are considered once it is applied. Returns the splits in
- * the order they were applied.
- */
 const applySplits = (
   roots: ReadonlyArray<Draft>,
   context: SplitContext,
@@ -190,19 +160,6 @@ const applySplits = (
   }
 };
 
-/**
- * The territory tree of the universe. The first cut is the package roots, or the
- * top-level directories below the scope for files outside every package; a file
- * directly in a package root belongs to that root's own territory. A territory
- * splits into its child folders by `planSplit`, and territories with fewer than
- * `TERRITORY_MIN_FILES` files are grouped as other files. A split of a dominant
- * territory (see `SplitPlan`) opens at detail 1. The other splits are applied in
- * order of value (more expertise gain, then more files) and spread evenly over
- * the details 2 to `maxDetail`, at most `MAX_DETAIL`: a split opens at its
- * detail and everything it yields is shown from there. Each file belongs to
- * exactly one territory at every detail. A scope that is itself a file has one
- * `folder` territory, that file.
- */
 export const partitionTerritories = (input: PartitionInput): Partition => {
   const [onlyPath] = input.paths;
   if (input.paths.length === 1 && onlyPath === input.scope) {

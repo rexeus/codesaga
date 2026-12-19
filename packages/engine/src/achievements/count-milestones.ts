@@ -1,6 +1,3 @@
-// Owns the milestones that count the history: the commits, the days it spans and the people behind it.
-// The first and the third are tiered. A tier's day is the day its Nth commit or contributor first appeared.
-
 import type { Achievement } from "../report/achievements.js";
 import { countOf, nounOf } from "../report/sentences.js";
 import type { HistoryFacts } from "./history-facts.js";
@@ -14,7 +11,6 @@ const SECONDS_PER_DAY = 86_400;
 
 type Counted = Pick<HistoryFacts, "commitTimes" | "contributorStarts">;
 
-/** The tier fields of a count that passes `tiers`, and the threshold of the highest tier it reached. */
 const tiering = (tiers: ReadonlyArray<number>, value: number, unit: string) => {
   const tier = tiers.filter((threshold) => value >= threshold).length;
   const next = tiers[tier];
@@ -27,14 +23,12 @@ const tiering = (tiers: ReadonlyArray<number>, value: number, unit: string) => {
   return { fields, threshold: tiers[tier - 1] };
 };
 
-/** The time at which the `threshold`th entry of a sorted list of times appeared. */
 const timeOfNth = (
   times: ReadonlyArray<number>,
   threshold: number | undefined,
 ): number | undefined =>
   threshold === undefined ? undefined : times[threshold - 1];
 
-/** `first-commits`: the commit count, in tiers; its title names the highest tier reached, or the first. */
 export const firstCommits = (
   { commitTimes }: Counted,
   shallow: boolean,
@@ -60,7 +54,6 @@ export const firstCommits = (
   };
 };
 
-/** `marathon`: the days between the first and the last commit. */
 export const marathon = (
   { commitTimes }: Counted,
   shallow: boolean,
@@ -95,7 +88,6 @@ export const marathon = (
   };
 };
 
-/** `community`: the people with a commit over the full history, in tiers; no one is named. */
 export const community = (
   { contributorStarts }: Counted,
   shallow: boolean,

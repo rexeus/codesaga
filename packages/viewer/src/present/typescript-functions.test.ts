@@ -99,7 +99,6 @@ describe("topFunctionRows", () => {
       lines: "212 lines",
       fraction: 1,
     });
-    // 33 of 41
     expect(rows[1]?.fraction).toBeCloseTo(33 / 41, 6);
   });
 
@@ -157,7 +156,6 @@ describe("changeView", () => {
   it("frames the hotspots with the share of revisions in complex files", () => {
     const view = changeView(change);
 
-    // 19 of 255 files hold a function scoring 15 or more
     expect(view.summary).toBe(
       "19 of 255 files hold a function scoring 15 or more; 13% of the revisions landed in them.",
     );

@@ -11,7 +11,6 @@ const ada = { name: "Ada", email: "ada@example.com" };
 const filesIn = (directory: string, count = 3): ReadonlyArray<string> =>
   Array.from({ length: count }, (_, index) => `${directory}/f${index}.ts`);
 
-/** `times` commits that each change every file of `directory`. */
 const revising = (directory: string, count: number, times: number) =>
   Array.from({ length: times }, (_, index) =>
     classifiedCommit({
@@ -70,7 +69,6 @@ describe("knowledge churning among siblings", () => {
   });
 
   it("does not award it to packages that are revised as often as their siblings, though more than the repository", () => {
-    // three packages revised 8 times each, a fourth with many rarely changed files lowers the repository's median to 1
     expect(
       badgesOf({
         "packages/a": { files: 3, revisions: 8 },

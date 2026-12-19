@@ -15,7 +15,6 @@ const anys = (count: number) =>
     (_, index) => `export const v${index}: any = 1;\n`,
   ).join("");
 
-/** A file of 40 `any` that eight commits tighten by 3 each, and a person who did nothing else. */
 const commitTightening = Effect.gen(function* () {
   yield* setNow;
   const repo = yield* makeTempRepository;

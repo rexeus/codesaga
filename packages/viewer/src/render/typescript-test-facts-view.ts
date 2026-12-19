@@ -10,11 +10,6 @@ import { legend, legendItem } from "./section.js";
 type Tests = NonNullable<TypeScriptDeepDive["tests"]>;
 type Markers = NonNullable<TypeScriptDeepDive["markers"]>;
 
-/**
- * The test cases and how they are marked. The assertion bar counts cases
- * that assert directly in their own callback; a case that asserts in a helper
- * shows as none, and no study ties assertions per test to quality.
- */
 export const testsCard = (tests: Tests): HTMLElement => {
   const view = testsView(tests);
   const asserting = view.assertionSegments.filter(({ count }) => count > 0);
@@ -62,7 +57,6 @@ export const testsCard = (tests: Tests): HTMLElement => {
   );
 };
 
-/** Debt markers in comments and how many exports carry a JSDoc block. Counts with no age and no verdict. */
 export const markersCard = (markers: Markers): HTMLElement => {
   const view = markersView(markers);
   return foldCard(

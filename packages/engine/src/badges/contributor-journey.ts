@@ -1,6 +1,3 @@
-// Owns the journey badges that read a person's whole history: founder, long-hauler and explorer.
-// Apart from `contributor-tenure.ts`, which owns steady, new here and back again, because these need the files founded or the territories.
-// Cost: one pass over the contributor's commits, and one lookup per changed path for the explorer.
 import { DateTime } from "effect";
 
 import { isoDateOfDay, localDayOf } from "../activity/buckets.js";
@@ -35,12 +32,6 @@ export const founder = ({ founded }: BadgeContext) =>
 const firstTimeOf = (times: ReadonlyArray<number>): number =>
   times.reduce((earliest, time) => Math.min(earliest, time));
 
-/**
- * A first commit at least `longHaulerYears` years ago and a commit in each of
- * the last `longHaulerQuarters` quarters, counted back from now in blocks of
- * three calendar months. Withheld without `repositoryStart`: in a shallow
- * clone the first visible commit is not the first.
- */
 export const longHauler = ({ commits, now, repositoryStart }: BadgeContext) => {
   const nowSeconds = DateTime.toEpochMillis(now) / 1000;
   const times = commits.map(({ time }) => time);
@@ -64,14 +55,6 @@ export const longHauler = ({ commits, now, repositoryStart }: BadgeContext) => {
     : undefined;
 };
 
-/**
- * First commits in at least `explorerMinTerritories` territories of the
- * recommended detail within the last `explorerDays` days, for someone who is
- * not new here, since that badge says it already. A territory counts as
- * visited by any earlier commit under its path, deleted files included.
- * Leftover territories do not count, and a shallow clone withholds it: a first commit seen there may not
- * be the first.
- */
 export const explorer = ({
   commits,
   now,

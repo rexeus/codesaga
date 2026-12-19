@@ -1,5 +1,3 @@
-// Owns the knowledge block of the `analyze` view: the truck factor with its people, then the riskiest territories at the chosen detail as a small tree.
-// Every name and path that came from git passes through terminal-safe escaping.
 import type { Report } from "@codesaga/engine";
 
 import { share } from "./format.js";
@@ -30,7 +28,6 @@ const LINE_OWNER_COLUMN: Column = {
 };
 const DORMANT = " (dormant)";
 
-/** A person's name, escaped and cut to the name column. */
 export const nameOf = (person: { name: string }): string =>
   fitEscaped(person.name, MAX_NAME_WIDTH);
 
@@ -50,7 +47,6 @@ const truckFactorLine = ({ truckFactor }: Knowledge): string => {
   return `${truckFactor.value} · ${people}`;
 };
 
-/** `orphaned, island`: the flags of a file set, riskiest first; empty for neither. */
 export const badgesOf = ({
   island,
   orphaned,
@@ -67,7 +63,6 @@ const leadingExpert = (territory: Territory): string => {
     : `${nameOf(top)} ${share(top.files, territory.files)}${dormantMark(top)}`;
 };
 
-/** An owner's name, marked when the account is an agent or a bot. */
 export const ownerLabel = (owner: LineOwners["owners"][number]): string =>
   owner.kind === "human" ? nameOf(owner) : `${nameOf(owner)} (${owner.kind})`;
 
@@ -83,13 +78,11 @@ const leadingLineOwner = (lineOwners: LineOwners | undefined): string => {
 
 const OTHER_FILES = " (other)";
 
-/** The territory's path, escaped and cut to the column; the small territories of a directory are marked as its other files. */
 const territoryLabel = ({ path, kind }: Territory): string =>
   kind === "other"
     ? `${fitEscaped(path, MAX_PATH_WIDTH - OTHER_FILES.length)}${OTHER_FILES}`
     : fitEscaped(path, MAX_PATH_WIDTH);
 
-/** A child's path below its parent, escaped and cut to the column; its other files are named as such. */
 const childLabel = (child: Territory, parent: Territory): string =>
   child.kind === "other"
     ? "other files"
@@ -102,11 +95,9 @@ const childLabel = (child: Territory, parent: Territory): string =>
 
 type Row = { readonly label: string; readonly territory: Territory };
 
-/** Whether the territory is shown through its children at `detail`. */
 const isOpen = ({ splitDetail }: Territory, detail: number): boolean =>
   splitDetail !== undefined && splitDetail <= detail;
 
-/** The row of a first-cut territory and, when it is open at `detail`, the rows of its riskiest children. */
 const rowsOf = (root: Territory, detail: number): ReadonlyArray<Row> => {
   const children = isOpen(root, detail)
     ? root.territories.slice(0, TOP_CHILDREN).map((child) => ({
@@ -117,10 +108,6 @@ const rowsOf = (root: Territory, detail: number): ReadonlyArray<Row> => {
   return [{ label: territoryLabel(root), territory: root }, ...children];
 };
 
-/**
- * The riskiest first-cut territories and, below each one that is open at the
- * detail, its riskiest children: two levels, however deep the tree goes.
- */
 const territoryRows = ({
   territories,
   detail,
@@ -176,10 +163,6 @@ const territoryLines = (
   ];
 };
 
-/**
- * The one line that replaces the whole block in a repository with a single
- * contributor, where every directory is an island by construction; `null` otherwise.
- */
 const soleContributorLine = (report: Report): string | null => {
   const { truckFactor } = report.knowledge;
   const [only] = truckFactor.people;
@@ -190,10 +173,6 @@ const soleContributorLine = (report: Report): string | null => {
     : null;
 };
 
-/**
- * The knowledge block: the truck factor, and the five riskiest territories of the chosen detail when there are any.
- * A single-contributor repository gets one line instead.
- */
 export const knowledgeLines = (
   report: Report,
   style: Style,

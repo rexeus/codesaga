@@ -1,4 +1,3 @@
-// Owns locating the repository an analysis belongs to and the part of it in scope.
 import { Effect, FileSystem, Path } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
 
@@ -6,11 +5,8 @@ import { GitCommandFailed, NotAGitRepository } from "./git-errors.js";
 import type { GitError } from "./git-errors.js";
 import { Git } from "./git.js";
 
-/** Git's exit code for "not a git repository" and other fatal errors. */
 const FATAL_EXIT_CODE = 128;
-/** The part of git's message that says the directory is outside any repository. */
 const NOT_A_REPOSITORY = /not a git repository/iu;
-/** Exit code of `rev-parse --verify --quiet` and `symbolic-ref --quiet` for a ref that is not there. */
 const UNRESOLVED_EXIT_CODE = 1;
 
 const notARepository = (
@@ -43,12 +39,6 @@ const rootOf = (
     return output.trim();
   });
 
-/**
- * The absolute root of the work tree containing `directory`, for callers that
- * need the repository before analyzing it, such as one reading a file from its root.
- *
- * Fails with `NotAGitRepository`, `GitNotFound`, or `GitCommandFailed`.
- */
 export const locateRepository = (
   directory: string,
 ): Effect.Effect<
@@ -57,12 +47,6 @@ export const locateRepository = (
   ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem
 > => rootOf(directory).pipe(Effect.provide(Git.layer(directory)));
 
-/**
- * The repository-relative POSIX path of `scope`, which is absolute or
- * relative to `cwd`; "." for the repository root itself.
- *
- * Fails with `NotAGitRepository` when `scope` lies outside the work tree at `root`.
- */
 export const repositoryScope = (
   root: string,
   cwd: string,
@@ -76,7 +60,6 @@ export const repositoryScope = (
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const absolute = path.resolve(cwd, scope);
-    // git reports the real path of the root, so compare real paths.
     const resolved = yield* fs
       .realPath(absolute)
       .pipe(Effect.orElseSucceed(() => absolute));
@@ -88,7 +71,6 @@ export const repositoryScope = (
     return relative === "" ? "." : segments.join("/");
   });
 
-/** The commit `HEAD` points to, or null for a repository without commits. */
 export const readHead: Effect.Effect<string | null, GitError, Git> = Effect.gen(
   function* () {
     const git = yield* Git;
@@ -107,7 +89,6 @@ export const readHead: Effect.Effect<string | null, GitError, Git> = Effect.gen(
   },
 );
 
-/** The checked-out branch, or null when `HEAD` is detached. Works before the first commit too. */
 export const readBranch: Effect.Effect<string | null, GitError, Git> =
   Effect.gen(function* () {
     const git = yield* Git;
@@ -127,13 +108,6 @@ export const readBranch: Effect.Effect<string | null, GitError, Git> =
 
 const SHALLOW_FILE_ARGS = ["rev-parse", "--git-path", "shallow"];
 
-/**
- * The commits a shallow clone was cut at, or undefined for a complete
- * repository. Git records such a commit as if it had added the whole tree, so
- * its changes say nothing about the files.
- *
- * Runs git inside `root`, so the `Git` service must be built for it.
- */
 export const readShallowBoundary = (
   root: string,
 ): Effect.Effect<

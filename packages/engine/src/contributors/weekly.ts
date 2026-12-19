@@ -1,21 +1,11 @@
-// Owns a contributor's commits per week over the last 52 weeks, the sparkline of their card.
-// The weeks are those of the activity section (Monday, UTC), counted back from now.
-// Cost: one pass over the contributor's commit times.
-
 import { DateTime } from "effect";
 
 import { weekStartOf } from "../activity/buckets.js";
 
-/** The number of weeks in a contributor's sparkline; the report schema fixes it at 52. */
 const WEEKLY_WEEKS = 52;
 
 const SECONDS_PER_WEEK = 7 * 86_400;
 
-/**
- * Commits per week over the `WEEKLY_WEEKS` weeks that end with the week of
- * `now`, oldest first. `times` are commit times in seconds since the epoch;
- * those outside the 52 weeks count nowhere.
- */
 export const weeklyCommits = (
   times: ReadonlyArray<number>,
   now: DateTime.Utc,

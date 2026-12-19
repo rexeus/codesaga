@@ -7,12 +7,9 @@ type Tests = NonNullable<TypeScriptDeepDive["tests"]>;
 const ASSERTION_LABELS = ["none", "1", "2–3", "4 or more"];
 const ASSERTION_ENTITIES = ["slot-other", "slot-1", "slot-3", "slot-7"];
 
-/** A count of something about the tests. */
 type TestFact = { readonly label: string; readonly count: string };
 
-/** The test cases and how they are marked and checked. */
 export type TestsView = {
-  /** `4,210 cases in 592 files`. */
   readonly headline: string;
   readonly frameworks: string;
   readonly assertionSegments: readonly {
@@ -22,13 +19,10 @@ export type TestsView = {
     readonly entity: string;
   }[];
   readonly marks: readonly TestFact[];
-  /** The first files that hold a focused marker, which makes a runner skip every other test. */
   readonly focusedFiles: readonly string[];
-  /** `and 3 more files` when more files hold one than the report lists, or null. */
   readonly focusedMore: string | null;
 };
 
-/** The cases, how many direct assertions they make, and how they are marked; no judgement of a count. */
 export const testsView = ({
   files,
   frameworks,
@@ -72,7 +66,6 @@ export const testsView = ({
   };
 };
 
-/** The folded card's line: files, cases and how many cases are marked. */
 export const testsTeaser = ({
   files,
   cases,

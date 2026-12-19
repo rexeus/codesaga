@@ -1,4 +1,3 @@
-/* The Stats section: histograms on the left, the numbers that go with them on the right. */
 .col {
   display: flex;
   flex-direction: column;

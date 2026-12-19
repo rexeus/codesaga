@@ -85,7 +85,6 @@ describe("contributorBadges all-rounder and specialist", () => {
 
 describe("contributorBadges tidier", () => {
   it("awards tidier at net 500 deleted code lines and withholds it at 499", () => {
-    // each commit adds 1 line, so 501 deleted is a net of 500
     expect(kindsOf([commit(daysAgo(400), ["src/a.ts"], 501)])).toContain(
       "tidier",
     );
@@ -201,7 +200,6 @@ describe("contributorBadges in a solo repository", () => {
   });
 });
 
-/** 10 commits, each changing one file: `matching` of them in `path`, the rest in src. */
 const tenCommits = (matching: number, path: string) =>
   old(10).map((c, i) =>
     commit(c.time, [

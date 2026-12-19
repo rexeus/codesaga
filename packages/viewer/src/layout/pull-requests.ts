@@ -11,7 +11,6 @@ const Y_TICKS = 4;
 
 type Months = NonNullable<Report["pullRequests"]>["months"];
 
-/** A month's two bars side by side: opened on the left, merged on the right. */
 type MonthPair = {
   readonly month: string;
   readonly opened: number;
@@ -23,7 +22,6 @@ type MonthPair = {
 export type PullRequestsLayout = {
   readonly plot: Size;
   readonly pairs: readonly MonthPair[];
-  /** `zones[i]` is the hover span of `pairs[i]`. */
   readonly zones: readonly Zone[];
   readonly ticks: readonly Tick[];
   readonly timeTicks: readonly Tick[];
@@ -34,10 +32,6 @@ const halves = ({ x, width }: Zone): readonly [Zone, Zone] => [
   { x: x + width / 2, width: width / 2 },
 ];
 
-/**
- * Lays out pull requests opened and merged per month on a shared time axis,
- * one bar of each per month. Returns null without months.
- */
 export const layoutPullRequests = (
   months: Months,
   size: Size,

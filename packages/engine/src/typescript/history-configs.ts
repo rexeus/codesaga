@@ -1,5 +1,3 @@
-// Owns reading the `tsconfig*.json` files of the first-parent chain: every version a commit on it changed.
-// They are read as text, not parsed, so the trends can follow what a config effectively sets over time.
 import { Effect, Stream } from "effect";
 
 import { readBlobs, skipBeforeReading } from "../git/blob-reader.js";
@@ -17,12 +15,6 @@ const refOf = (
     ? undefined
     : { oid, ...(mode === undefined ? {} : { mode }) };
 
-/**
- * The text of every version of the project's `tsconfig*.json` files that the
- * commits change, before and after, by blob id; a version that is not text
- * (a symlink, a blob git does not have) is absent. Git must run in the
- * repository root.
- */
 export const readConfigTexts = (
   chain: ReadonlyArray<FirstParentCommit>,
 ): Effect.Effect<ReadonlyMap<string, string>, GitError, Git> =>

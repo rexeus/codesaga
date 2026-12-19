@@ -152,11 +152,6 @@ const key = (): HTMLElement =>
     " repository",
   );
 
-/**
- * The stats of a territory as a panel: languages, size, file length, test
- * share, churn, complexity and style and, where it has some, TypeScript, with the churn and complexity bars
- * marked with the repository's figure. Only facts; nothing is graded.
- */
 export const statsPanel = (
   view: TerritoryStatsView,
   typescript: HTMLElement | null,

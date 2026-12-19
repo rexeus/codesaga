@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { commentSyntaxOf } from "./comments.js";
 import { measureText } from "./measure-text.js";
 
-// Indentation cases are ported from codeheat's complexity tests.
 const measure = (text: string) => measureText(text, commentSyntaxOf(undefined));
 
 describe("measureText indentation levels", () => {
@@ -52,7 +51,6 @@ describe("measureText indentation levels", () => {
 
 describe("measureText indentation width", () => {
   it("detects the most common indentation increase as the unit", () => {
-    // increases of 4, 4 and 2 spaces: the unit is 4, so 10 spaces are 2 levels
     const text = ["a", "    b", "        c", "          d"].join("\n");
 
     expect(measure(text)).toMatchObject({ levels: 5, indentWidth: 4 });

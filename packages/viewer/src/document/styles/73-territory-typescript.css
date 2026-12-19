@@ -1,4 +1,3 @@
-/* The TypeScript lines of a territory's stats panel. */
 .spanel .ts-item {
   grid-column: 1 / -1;
 }

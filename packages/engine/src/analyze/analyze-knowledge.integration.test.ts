@@ -92,7 +92,6 @@ const withoutFocusBadge = (territory: TerritoryNode): TerritoryNode => ({
   territories: territory.territories.map((child) => withoutFocusBadge(child)),
 });
 
-/** `in-focus` reads the window by definition; everything else in knowledge does not. */
 const withoutFocus = (section: Report["knowledge"]) => ({
   ...section,
   territories: {

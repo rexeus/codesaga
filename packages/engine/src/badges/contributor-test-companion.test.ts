@@ -10,7 +10,6 @@ import {
 } from "../testing/craft-commits.js";
 import { contributorBadges } from "./contributor-badges.js";
 
-/** A commit that adds an exported function to `src/m<day>.ts`, and `cases` test cases to its test. */
 const adding = (day: number, cases: number) =>
   commitOf(day, [
     change(
@@ -29,7 +28,6 @@ const adding = (day: number, cases: number) =>
         ]),
   ]);
 
-/** `tested` commits that also add test cases, and `untested` that do not. */
 const mix = (tested: number, untested: number) => [
   ...Array.from({ length: tested }, (_, i) => adding(1 + i, 2)),
   ...Array.from({ length: untested }, (_, i) => adding(30 + i, 0)),

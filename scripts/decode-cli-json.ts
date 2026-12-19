@@ -1,10 +1,3 @@
-/**
- * Decodes a command's `--json` document from stdin with the engine schema that
- * defines its contract: `tsx scripts/decode-cli-json.ts <analyze|inspect> < document.json`.
- * Exits 1 and prints the schema's explanation when the document does not decode.
- * The engine is private and bundled, so the package check and CI feed it the
- * output of the packed bundle and decode it against the workspace source.
- */
 import { readFileSync } from "node:fs";
 
 import { Schema } from "effect";

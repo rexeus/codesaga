@@ -1,5 +1,3 @@
-// Owns what besides the commits decides what `git log` prints for them, so a
-// cache written under other settings is recognized as stale.
 import { Effect, FileSystem, Path } from "effect";
 
 import { Git } from "../git/git.js";
@@ -16,7 +14,6 @@ const sha256 = (text: string): Effect.Effect<string> =>
     ),
   );
 
-/** git's stdout, or "" when it exits non-zero, as `config --get` does for an unset key. */
 const textOrEmpty = (
   git: Git["Service"],
   args: ReadonlyArray<string>,
@@ -26,14 +23,6 @@ const textOrEmpty = (
     Effect.orElseSucceed(() => ""),
   );
 
-/**
- * A digest of the log arguments, the parser version, the mailmap (`.mailmap`
- * in the work tree, `mailmap.file`, and the blob `mailmap.blob` names), the
- * replace refs, the grafts file, and the shallow boundary: what git prints for
- * the same head, or how it is read, differs when any of them changes.
- *
- * Runs git inside `root`, so the `Git` service must be built for it.
- */
 export const logFingerprint = (
   root: string,
   skipCommits: ReadonlySet<string>,

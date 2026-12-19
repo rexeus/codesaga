@@ -18,7 +18,6 @@ const file = (path: string, counts: Counts): ParsedFile => ({
   facts: factsWith(counts),
 });
 
-/** `count` production TypeScript files `src/f<i>.ts`, the first `marked` with `counts`. */
 const files = (
   count: number,
   marked = 0,

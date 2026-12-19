@@ -28,7 +28,6 @@ const logo = (): SVGElement =>
 const prefersDark = (): boolean =>
   matchMedia("(prefers-color-scheme: dark)").matches;
 
-/** The theme button: the page follows the system until it is pressed, then the pressed choice wins. */
 const themeToggle = (): HTMLElement => {
   const button = h("button", "iconbtn", icon("sun-moon", 17));
   button.type = "button";
@@ -43,7 +42,6 @@ const themeToggle = (): HTMLElement => {
   return button;
 };
 
-/** The weekly commits as a soft ridge behind the header; nothing for a history of under two weeks. */
 const ridge = ({ activity }: Report): HTMLElement | null => {
   const layout = layoutRidge(
     activity.weeks.map(({ commits }) => commits),
@@ -101,7 +99,6 @@ const nav = (report: Report): HTMLElement => {
   return element;
 };
 
-/** The page header: brand and theme button, the repository's name and story, its facts and the section links. */
 export const renderHeader = (report: Report): HTMLElement => {
   const { name, scope, shallow } = report.repository;
   const backdrop = ridge(report);

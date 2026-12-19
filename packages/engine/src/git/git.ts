@@ -1,6 +1,3 @@
-// Owns running git: one service per repository directory over ChildProcessSpawner.
-// Output is streamed, as decoded text or as raw bytes, so large logs never sit in memory as one string.
-// A non-zero exit becomes a GitCommandFailed; a missing binary becomes GitNotFound.
 import { Context, Effect, Fiber, Layer, Stream } from "effect";
 import type { PlatformError } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
@@ -21,7 +18,6 @@ const spawnFailure = (
     ? new GitNotFound()
     : new GitCommandFailed({ args, exitCode: -1, stderr: error.message });
 
-/** Fails with git's exit code and stderr unless the process exited with 0. */
 const failUnlessSuccessful = (
   args: ReadonlyArray<string>,
   handle: Handle,
@@ -52,7 +48,6 @@ const runBytes = (
     Effect.gen(function* () {
       const command = ChildProcess.make("git", args, {
         cwd: directory,
-        // Untranslated messages, so callers can tell failures apart by stderr.
         env: { LC_ALL: "C" },
         extendEnv: true,
         stdin:
@@ -62,8 +57,6 @@ const runBytes = (
       });
       const handle = yield* spawner.spawn(command).pipe(
         Effect.mapError((error) => spawnFailure(args, error)),
-        // Node throws some spawn errors (ENOTDIR for a working directory that
-        // is a file) instead of emitting them, and the spawner reports a throw as a defect.
         Effect.catchDefect((defect) =>
           Effect.fail(
             new GitCommandFailed({
@@ -74,7 +67,6 @@ const runBytes = (
           ),
         ),
       );
-      // Drained concurrently so a chatty stderr cannot stall stdout.
       const stderr = yield* Stream.mkString(
         Stream.decodeText(handle.stderr),
       ).pipe(
@@ -100,37 +92,23 @@ const runStreaming = (
 ): Stream.Stream<string, GitError> =>
   Stream.decodeText(runBytes(spawner, directory, args, stdin));
 
-/** Runs git in one directory. */
 export class Git extends Context.Service<
   Git,
   {
-    /**
-     * Decoded stdout of `git <args>`, emitted as it arrives. `stdin`, when
-     * given, is written to the process. Fails after the last chunk if git
-     * exits non-zero.
-     */
     stream(
       args: ReadonlyArray<string>,
       stdin?: string,
     ): Stream.Stream<string, GitError>;
-    /**
-     * The raw stdout of `git <args>`, emitted as it arrives in chunks of any
-     * size, for output that counts bytes (`cat-file --batch`). `stdin`, when
-     * given, is written to the process as UTF-8. Fails after the last chunk if
-     * git exits non-zero.
-     */
     bytes(
       args: ReadonlyArray<string>,
       stdin?: string,
     ): Stream.Stream<Uint8Array, GitError>;
-    /** The whole stdout of `git <args>`; fails if git exits non-zero. */
     text(
       args: ReadonlyArray<string>,
       stdin?: string,
     ): Effect.Effect<string, GitError>;
   }
 >()("@codesaga/engine/git/Git") {
-  /** The service for git commands run inside `directory`. */
   static readonly make = (directory: string) =>
     Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;

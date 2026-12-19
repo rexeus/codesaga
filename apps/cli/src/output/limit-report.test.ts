@@ -83,7 +83,6 @@ describe("limitReport territories", () => {
   });
 });
 
-/** The sample report with three focused test files, which the sample itself has none of. */
 const withFocusedFiles = () => {
   const report = sampleReport();
   const typescript = report.deepDives?.typescript;
@@ -102,7 +101,6 @@ const withFocusedFiles = () => {
   };
 };
 
-/** The sample with three entries in each list of its import map that `--limit` cuts. */
 const crowdedReport = (): Report => {
   const report = sampleReport();
   const typescript = report.deepDives?.typescript;

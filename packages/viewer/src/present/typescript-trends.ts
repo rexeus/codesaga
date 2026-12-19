@@ -9,21 +9,15 @@ import type { TypeScriptDeepDive } from "./typescript-summary.js";
 
 type Trends = NonNullable<TypeScriptDeepDive["trends"]>;
 
-/** The lines of the trend chart. */
 export type TrendId = "escapes" | "any" | "complex" | "esm" | "cases";
 
-/** What one line of the chart shows. */
 type TrendSpec = {
   readonly id: TrendId;
-  /** The button of the picker. */
   readonly label: string;
   readonly title: string;
   readonly subtitle: string;
-  /** What the value is in a tooltip, after the figure. */
   readonly unit: string;
-  /** The value of month `index`, or null where nothing is counted yet. */
   readonly value: (series: Series, index: number) => number | null;
-  /** The counts behind the value, for a tooltip. */
   readonly detail: (series: Series, index: number) => string;
   readonly format: (value: number) => string;
   readonly axis: TrendAxis;
@@ -134,18 +128,13 @@ const SPECS: readonly TrendSpec[] = [
   },
 ];
 
-/** One month of a line. */
 type TrendMonth = {
-  /** `Dec 2023`. */
   readonly label: string;
   readonly value: number | null;
-  /** The value as the tooltip words it, or `–` before anything is counted. */
   readonly figure: string;
-  /** The counts behind it. */
   readonly detail: string;
 };
 
-/** A line of the chart with everything to draw and title it. */
 export type TrendLine = {
   readonly id: TrendId;
   readonly title: string;
@@ -162,7 +151,6 @@ const seriesOf =
   (name, index) =>
     series[name]?.[index] ?? 0;
 
-/** The lines of the picker: its choices in a fixed order, a line only when the report carries the series it needs, and the two about types only for a repository that has types. */
 export const trendChoices = (
   { series }: Trends,
   typed: boolean,
@@ -175,7 +163,6 @@ export const trendChoices = (
     return series["production.lines"] !== undefined && (typed || !aboutTypes);
   }).map(({ id, label }) => ({ id, label }));
 
-/** One line of the chart: the value of every month, and what the tooltip says of it. */
 export const trendLine = (trends: Trends, id: TrendId): TrendLine => {
   const spec = SPECS.find((entry) => entry.id === id) ?? SPECS[0];
   if (spec === undefined) {
@@ -203,13 +190,6 @@ export const trendLine = (trends: Trends, id: TrendId): TrendLine => {
   };
 };
 
-/**
- * Words for where the series starts, when that is later than the repository:
- * the replay follows the first-parent chain of HEAD and the histories that
- * merges absorbed, which can all begin after the first commit (a shallow
- * clone, a history merged into a branch). Null when the series starts with the repository, and when
- * there is no month.
- */
 export const startNote = (
   { months }: Trends,
   firstCommitAt: string | null,

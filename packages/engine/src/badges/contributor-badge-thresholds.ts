@@ -1,10 +1,7 @@
-// Owns the constants behind the contributor badges, reported as `thresholds.badges`.
-// One place, so the rule families and the report read the same numbers.
 import { NEW_CONTRIBUTOR_DAYS } from "../contributors/status.js";
 import { RHYTHM_BADGE_THRESHOLDS } from "./contributor-rhythm.js";
 import { TENURE_BADGE_THRESHOLDS } from "./contributor-tenure.js";
 
-/** The rules behind the contributor badges, for the report's `thresholds.badges`. */
 export const CONTRIBUTOR_BADGE_THRESHOLDS = {
   allRounderTerritoryShare: 0.5,
   allRounderMinTerritories: 4,
@@ -32,6 +29,5 @@ export const CONTRIBUTOR_BADGE_THRESHOLDS = {
   simplifierMinDrop: 3,
   testCompanionCommits: 10,
   testCompanionShare: 0.5,
-  /** Reserved: `reviewer` needs GitHub logins mapped to identities and is not awarded yet. */
   reviewerReviews: 10,
 };

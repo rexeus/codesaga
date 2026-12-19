@@ -1,5 +1,3 @@
-// Tests only: the real oxc parser as the TypeScript parser service, in the test's own process.
-// Journeys use it so that they do not start a child process per run; the pool has its own tests.
 import {
   digestOfSource,
   factsOfSource,

@@ -1,5 +1,3 @@
-// Owns the craft badges that read code facts: type-tightener, sweeper, simplifier and test-companion.
-// They compare each TypeScript or JavaScript file before and after a person's own human commits of the 365 days before now, whatever `--since` says; the evidence only ever counts what was removed or improved, never the inverse.
 import { isActiveWithin } from "../contributors/activeness.js";
 import { countOf, percentOf } from "../report/sentences.js";
 import type { EarnedContributorBadge } from "./contributor-badge-category.js";
@@ -81,12 +79,6 @@ const testCompanion = (deltas: ReadonlyArray<CommitDelta>) => {
     : [];
 };
 
-/**
- * The code-craft badges of the person, from their human commits of the last
- * `recentWindowDays` days: agent-assisted commits are the agent's work, and
- * mass changes are left out (see `commitDeltaOf`). Withheld without
- * `factsLookup`, when the history's TypeScript was not parsed.
- */
 export const codeCraftBadges = ({
   commits,
   now,

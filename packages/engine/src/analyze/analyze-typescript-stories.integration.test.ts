@@ -9,7 +9,6 @@ import { analyze } from "./analyze.js";
 
 const setNow = TestClock.setTime(Date.parse("2026-03-10T00:00:00Z"));
 
-/** Fifty strict, any-free production files in `src`, and one test file that commits a focused test. */
 const commitTypedProject = Effect.gen(function* () {
   yield* setNow;
   const repo = yield* makeTempRepository;

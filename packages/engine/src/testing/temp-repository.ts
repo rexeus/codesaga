@@ -1,5 +1,3 @@
-// Tests only: a real git repository in a temporary directory, isolated from
-// the machine's git configuration, with commits at fixed dates.
 import { Effect, FileSystem, Path } from "effect";
 import type { PlatformError, Scope } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
@@ -7,28 +5,17 @@ import type { ChildProcessSpawner } from "effect/process";
 import { Git } from "../git/git.js";
 import { setScopedEnv } from "./scoped-env.js";
 
-/** What a test chooses about a commit besides its files and date. */
 type Person = { readonly name: string; readonly email: string };
 
 type CommitOptions = {
-  /** Defaults to the repository's configured user. */
   readonly author?: Person;
-  /** Defaults to the repository's configured user, not to the author. */
   readonly committer?: Person;
-  /** The whole message, trailers included; defaults to "test". */
   readonly message?: string;
 };
 
 export type TempRepository = {
   readonly directory: string;
-  /** Runs `git <args>` in the repository and returns its stdout; a failure is a defect. */
   readonly git: (...args: ReadonlyArray<string>) => Effect.Effect<string>;
-  /**
-   * Writes `files` (relative path to content, creating directories), stages
-   * every change in the work tree, and commits at `date` (ISO 8601).
-   * `date` keeps its UTC offset as the author date, such as `+05:30`.
-   * Commits even when nothing changed.
-   */
   readonly commit: (
     date: string,
     files?: Readonly<Record<string, string | Uint8Array>>,
@@ -47,12 +34,6 @@ const personEnv = (
         [`GIT_${role}_EMAIL`]: person.email,
       };
 
-/**
- * Creates a repository that is deleted when the scope closes.
- *
- * Git configuration of the machine is ignored for the scope's lifetime, also
- * for git processes the code under test starts.
- */
 export const makeTempRepository: Effect.Effect<
   TempRepository,
   PlatformError.PlatformError,

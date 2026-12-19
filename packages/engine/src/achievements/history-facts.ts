@@ -1,7 +1,3 @@
-// Owns the facts of the history that the milestones read: when counts passed, who started when, streaks and cleanups.
-// Pure over the scoped commits, so a milestone's date is the same however the history was read.
-// Cost: one pass per fact over the commits, the changed paths included.
-
 import { localDayOf } from "../activity/buckets.js";
 import { dayRuns } from "../activity/day-runs.js";
 import { isContributorCommit } from "../automation/classify.js";
@@ -12,28 +8,18 @@ import { ACHIEVEMENT_THRESHOLDS } from "./thresholds.js";
 
 const { unbrokenDays, springCleaningNetLines } = ACHIEVEMENT_THRESHOLDS;
 
-/** The commit that removed the most code lines net, and the first commit that removed enough. */
 type Cleanup = {
-  /** The most net deleted code lines of any commit, 0 when none deleted more than it added. */
   readonly removed: number;
-  /** Subject of that commit; empty when it has none. */
   readonly subject: string;
-  /** Time of the oldest commit that removed at least `springCleaningNetLines`, in seconds since the epoch. */
   readonly firstPassTime: number | undefined;
 };
 
-/** What the history says, in times as seconds since the epoch and days as `localDayOf` counts them. */
 export type HistoryFacts = {
-  /** Every commit's time, oldest first. */
   readonly commitTimes: ReadonlyArray<number>;
-  /** The time of each contributor's first commit, oldest first. */
   readonly contributorStarts: ReadonlyArray<number>;
-  /** The most consecutive days with a human or agent-assisted commit in the author's local time. */
   readonly longestStreak: number;
-  /** The day on which the first run of `unbrokenDays` consecutive days was complete. */
   readonly streakCompletedDay: number | undefined;
   readonly cleanup: Cleanup;
-  /** See `firstPolyglotTime`. */
   readonly polyglotTime: number | undefined;
 };
 
@@ -75,7 +61,6 @@ const cleanupOf = (
   return { ...biggest, firstPassTime };
 };
 
-/** The facts the milestones read, over the scope's commits of every class, newest first. */
 export const historyFacts = (
   commits: ReadonlyArray<ClassifiedCommit>,
   isCodePath: (path: string) => boolean,

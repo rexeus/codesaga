@@ -12,7 +12,6 @@ import {
 } from "./github-errors.js";
 import { resolveGithubSource } from "./source.js";
 
-/** A repository whose `origin` is `remote`, with a fake `gh` that is `gh` state. */
 const setup = (remote: string | null, gh: "logged-in" | "logged-out") =>
   Effect.gen(function* () {
     const repo = yield* makeTempRepository;

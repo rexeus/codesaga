@@ -14,7 +14,6 @@ const linus = { name: "Linus", email: "linus@example.com" };
 const filesIn = (directory: string, count: number): ReadonlyArray<string> =>
   Array.from({ length: count }, (_, index) => `${directory}/f${index}.ts`);
 
-// 16 files in 4 packages: detail 1 has 4 viable territories; at detail 2 packages/lib splits into a and b, which have different experts, so there are 5.
 const paths = [
   "apps/web/index.ts",
   ...filesIn("apps/web/src", 3),
@@ -30,7 +29,6 @@ const packageRoots = [
   "packages/lib",
 ];
 
-/** Ada writes apps/web and packages/lib/a, Grace packages/lib/b and packages/cli, Linus packages/api. */
 const WRITTEN_BY: ReadonlyMap<string, ReadonlyArray<string>> = new Map([
   [ada.email, ["apps/web", "packages/lib/a"]],
   [grace.email, ["packages/lib/b", "packages/cli"]],
@@ -81,7 +79,6 @@ const threeActive = [
 
 describe("knowledge territories", () => {
   it("recommends the deepest detail with at most two territories per contributor active in 90 days", () => {
-    // 3 active contributors allow 6; detail 1 has 4 viable territories, detail 2 has 5
     const territories = territoriesOf(threeActive);
 
     expect(territories).toMatchObject({
@@ -94,7 +91,6 @@ describe("knowledge territories", () => {
   });
 
   it("does not count contributors whose last commit is older than 90 days", () => {
-    // 1 active contributor allows 4 territories, which detail 2 (5) exceeds
     const territories = territoriesOf([
       commit("2026-02-20T00:00:00Z", ada),
       commit("2025-06-01T00:00:00Z", grace),
@@ -159,7 +155,6 @@ const kindsIn = (
 
 describe("knowledge territory tree badges", () => {
   it("awards in focus to the busiest territory among its siblings, at every level of the tree", () => {
-    // packages/lib touches 3 commits, packages/cli 2, apps/web and packages/api 1; inside lib, b has 2 commits and a has 1
     const { territories } = territoriesOf([
       commit("2026-02-20T00:00:00Z", ada),
       commit("2026-02-19T00:00:00Z", grace),

@@ -18,7 +18,6 @@ import {
 const decode = (stdout: string) =>
   Schema.decodeUnknownEffect(Report)(JSON.parse(stdout));
 
-// Real clock: the analysis window is resolved against now, and the commits are dated relative to it.
 describe("codesaga analyze --json", () => {
   it.live(
     "prints one JSON document to stdout that decodes with the Report schema",
@@ -141,7 +140,6 @@ describe("codesaga analyze --compare", () => {
 
         expect(result.exitCode).toBe(0);
         const { window, comparison } = yield* decode(result.stdout);
-        // 20, 10 and 5 days ago against 60 days ago
         expect(window.commits).toBe(3);
         expect(comparison?.previous.commits).toBe(1);
         expect(comparison?.current.activeContributors).toBe(2);
@@ -296,8 +294,6 @@ describe("codesaga analyze --no-cache", () => {
   );
 });
 
-// The team project's src has two files; a third brings the directory into the report.
-// Ada wrote a.ts (3 lines), Grace b.ts and c.ts (3 + 2 lines).
 describe("codesaga analyze --blame", () => {
   const grace = { name: "Grace", email: "grace@example.com" };
 

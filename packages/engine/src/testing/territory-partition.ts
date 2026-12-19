@@ -1,18 +1,15 @@
-// Paths and a partition for the territory tests: files `<directory>/f0.ts`, ... and experts by folder.
 import { partitionTerritories } from "../knowledge/territory-partition.js";
 import type {
   PartitionInput,
   PartitionTerritory,
 } from "../knowledge/territory-partition.js";
 
-/** `count` files `<directory>/f0.ts`, `<directory>/f1.ts`, ... */
 export const filesIn = (
   directory: string,
   count: number,
 ): ReadonlyArray<string> =>
   Array.from({ length: count }, (_, index) => `${directory}/f${index}.ts`);
 
-/** Nobody is expert on anything unless a folder prefix says whose it is. */
 const expertsBy =
   (
     experts: Readonly<Record<string, string>> = {},
@@ -40,7 +37,6 @@ export const partition = (
     expertsOf: expertsBy(options.experts),
   });
 
-/** `kind path files` of each territory, in the order given. */
 export const summarize = (
   territories: ReadonlyArray<PartitionTerritory>,
 ): ReadonlyArray<string> =>

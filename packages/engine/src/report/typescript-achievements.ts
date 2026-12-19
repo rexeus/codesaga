@@ -1,6 +1,3 @@
-// Owns the shape of `deepDives.typescript.achievements`: the milestones of the code's type safety and module system.
-// Same shape as the repository's `Achievement`, in a list of their own so the pinned list of nine stays as it is.
-// A new kind is an additive change; renaming or removing one bumps the schema version.
 import { Schema } from "effect";
 
 import { Achievement } from "./achievements.js";

@@ -5,18 +5,12 @@ type Resolution = "weeks" | "months";
 const unitOf = (resolution: Resolution): string =>
   resolution === "weeks" ? "week" : "month";
 
-/** "Commits per week" or "per month", whichever bar the chart draws. */
 export const commitsTitle = (resolution: Resolution): string =>
   `Commits per ${unitOf(resolution)}`;
 
-/** "Lines changed per week", or per month. */
 export const churnTitle = (resolution: Resolution): string =>
   `Lines changed per ${unitOf(resolution)}`;
 
-/**
- * Says what the commit bars show: how many of them there are, whether the
- * recent part is emphasised, and what the dashed line averages.
- */
 export const commitsSubtitle = (
   resolution: Resolution,
   buckets: number,

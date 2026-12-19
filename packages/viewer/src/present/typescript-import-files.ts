@@ -5,12 +5,10 @@ import type { TypeScriptDeepDive } from "./typescript-summary.js";
 type Imports = NonNullable<TypeScriptDeepDive["imports"]>;
 type Files = Imports["files"];
 
-/** A file with how many files import it, or how many it imports. */
 export type FileCountRow = {
   readonly name: string;
   readonly path: string;
   readonly count: string;
-  /** The count over the largest of the list, 0 to 1. */
   readonly fraction: number;
 };
 
@@ -26,34 +24,25 @@ const countRows = (
   }));
 };
 
-/** A cycle of files that import each other. */
 export type CycleRow = {
-  /** `4 files in 1 territory`. */
   readonly title: string;
   readonly files: readonly { readonly name: string; readonly path: string }[];
-  /** `and 12 more`, or null when the list is whole. */
   readonly more: string | null;
 };
 
-/** The shape of the file graph: what imports what at the level of files. */
 export type ImportFilesView = {
   readonly facts: readonly {
     readonly value: string;
     readonly label: string;
   }[];
-  /** The files imported by the most others. */
   readonly fanIn: readonly FileCountRow[];
-  /** The files importing the most others. */
   readonly fanOut: readonly FileCountRow[];
   readonly cycles: readonly CycleRow[];
-  /** One sentence on the cycles, which names the type-only ones apart. */
   readonly cycleSummary: string;
-  /** The specifiers that point into the repository where no file was found, most named first. */
   readonly unresolved: readonly {
     readonly specifier: string;
     readonly files: string;
   }[];
-  /** `12 specifiers point into the repository and found no file: 0.1% of them`. */
   readonly unresolvedSummary: string | null;
 };
 
@@ -80,7 +69,6 @@ const cycleRows = ({ cycles }: Files): CycleRow[] =>
         : null,
   }));
 
-/** The file graph of the production code: its size, its most imported files, its cycles and the specifiers that found no file. */
 export const importFilesView = ({ files }: Imports): ImportFilesView => ({
   facts: [
     {

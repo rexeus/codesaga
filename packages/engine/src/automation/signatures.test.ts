@@ -13,7 +13,6 @@ import {
 import type { Signals } from "../testing/commit-signals.js";
 import { classifyCommit } from "./classify.js";
 
-// One real-format sample per row of the signature table.
 const SAMPLES: ReadonlyArray<readonly [string, Signals, unknown]> = [
   [
     "Claude Code trailer",

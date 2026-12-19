@@ -164,11 +164,6 @@ const monthTable = ({ months }: PullRequests): HTMLElement =>
     months,
   );
 
-/**
- * Pull requests opened and merged per month, the median times to merge and to
- * first review, who opened them and the reviews given, from GitHub. Nothing for a report made
- * without `--github`.
- */
 export const renderPullRequests = (report: Report): HTMLElement | null => {
   const { pullRequests } = report;
   if (pullRequests === undefined) {

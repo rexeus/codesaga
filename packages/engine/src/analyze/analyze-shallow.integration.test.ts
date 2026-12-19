@@ -17,10 +17,6 @@ const ada = { name: "Ada", email: "ada@example.com" };
 const grace = { name: "Grace", email: "grace@example.com" };
 const linus = { name: "Linus", email: "linus@example.com" };
 
-/**
- * Five commits; a clone of depth 4 shows the last three, with Grace's one
- * exactly a year before 2026-03-12 and the territory `web` first changed by Linus.
- */
 const commitHistory = (repo: TempRepository) =>
   Effect.gen(function* () {
     const files = Object.fromEntries(

@@ -22,10 +22,6 @@ const segment = (share: LanguageShare): HTMLElement => {
   return element;
 };
 
-/**
- * The languages as one stacked bar and a legend of the first `legendCount`;
- * nothing for no languages. Every segment has a tooltip with its lines and files.
- */
 export const languageBar = (
   shares: readonly LanguageShare[],
   legendCount: number,

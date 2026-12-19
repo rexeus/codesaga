@@ -91,7 +91,6 @@ export const checkCommand = Command.make(
       blame: Option.none(),
     });
     const limits = resolveGateLimits(settings.gates, flags);
-    // Without a gate there is nothing to decide: fail before the slow analysis.
     if (!hasGates(limits)) {
       return yield* new NoGatesConfigured();
     }
@@ -99,11 +98,9 @@ export const checkCommand = Command.make(
       ...target,
       ...engineOptions(settings),
       cache: flags.cache,
-      // The gates read no TypeScript facts, so the history is not parsed for them.
       typescriptHistory: false,
     };
     const report = yield* analyze(options).pipe(blameConfigSince(settings));
-    // Missing history makes the truck factor and expertise numbers wrong in either direction.
     if (report.repository.shallow) {
       return yield* new ShallowClone();
     }

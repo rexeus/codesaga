@@ -7,18 +7,14 @@ import { breakAfterSlashes, h } from "./dom.js";
 import { icon } from "./icons.js";
 import { bindTooltip } from "./tooltip.js";
 
-/** What the territory cards need from the knowledge section that owns their state. */
 export type TreeControls = {
   readonly report: Report;
   readonly solo: boolean;
-  /** The detail the slider is on, a number from 1. */
   readonly detail: number;
   readonly isStatsOpen: (key: string) => boolean;
   readonly toggleOpen: (key: string) => void;
   readonly toggleStats: (key: string) => void;
-  /** Moves the slider to `detail` and hands the keyboard focus to the control `focus` names. */
   readonly showDetail: (detail: number, focus: string) => void;
-  /** The entity class of a language by name, see `languageEntities`. */
   readonly languageEntity: (language: string) => string;
 };
 
@@ -37,10 +33,6 @@ const KIND_LABELS: Record<TerritoryView["node"]["kind"], string> = {
   other: "Other files",
 };
 
-/**
- * Marks `element` as a control the knowledge section may hand the focus back
- * to after it redraws, which replaces the elements. The id is `<action>:<key>`.
- */
 export const focusable = <Element extends HTMLElement>(
   element: Element,
   id: string,
@@ -49,7 +41,6 @@ export const focusable = <Element extends HTMLElement>(
   return element;
 };
 
-/** The glyph of the territory's kind in a small tile; its name is the tile's label. */
 export const kindChip = ({ node, file }: TerritoryView): HTMLElement => {
   const label = file ? "File" : KIND_LABELS[node.kind];
   const chip = h(
@@ -63,7 +54,6 @@ export const kindChip = ({ node, file }: TerritoryView): HTMLElement => {
   return chip;
 };
 
-/** The path with its parent dimmed and its own name strong; other files say which territory holds them. */
 export const pathTitle = ({
   parent,
   leaf,
@@ -88,7 +78,6 @@ export const pathTitle = ({
   );
 };
 
-/** `25 files · 19% of files · changed 5 weeks ago`. */
 export const metaLine = ({
   files,
   share,
@@ -101,7 +90,6 @@ export const metaLine = ({
     ` · ${share} of the files · changed ${changed}`,
   );
 
-/** The truck factor as a pill that grades itself, with the rule behind it as a tooltip. */
 export const truckPill = ({
   truckFactor,
   risk,
@@ -117,17 +105,14 @@ export const truckPill = ({
   return pill;
 };
 
-/** What a card's small toggle button shows and does. */
 type Toggle = {
   readonly label: string;
   readonly expanded: boolean;
   readonly onClick: () => void;
-  /** The control the section hands the keyboard focus back to, see `focusable`. */
   readonly focus: string;
   readonly glyph?: IconName;
 };
 
-/** A small button that shows or hides a part of a card; `expanded` is read out by assistive technology. */
 export const toggleButton = ({
   label,
   expanded,
@@ -148,7 +133,6 @@ export const toggleButton = ({
   return focusable(button, focus);
 };
 
-/** `6 territories inside` and the names of the first three. */
 export const insideLine = ({ inside }: TerritoryView): HTMLElement | null =>
   inside === null
     ? null

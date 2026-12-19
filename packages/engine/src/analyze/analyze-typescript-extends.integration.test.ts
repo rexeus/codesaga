@@ -17,7 +17,6 @@ const sources = (directory: string): Record<string, string> =>
     ]),
   );
 
-/** A workspace package `@repo/tsconfig` with presets, and an app that extends `specifier` of it. */
 const workspace = (specifier: string) =>
   Effect.gen(function* () {
     yield* setNow;

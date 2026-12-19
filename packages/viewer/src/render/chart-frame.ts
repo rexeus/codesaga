@@ -4,7 +4,6 @@ import { h, s } from "./dom.js";
 import { makeReachable, resumeAt, visitedCell } from "./keyboard.js";
 import type { Stops } from "./keyboard.js";
 
-/** The horizontal gridlines and left-hand labels of a value axis. */
 export const valueAxis = (
   ticks: readonly Tick[],
   width: number,
@@ -30,7 +29,6 @@ export const valueAxis = (
     ];
   });
 
-/** The labels of a time axis under a plot of `height`. */
 export const timeAxis = (
   ticks: readonly Tick[],
   height: number,
@@ -49,16 +47,11 @@ export const timeAxis = (
 const KEYBOARD_HINT =
   "Focus the chart and use the arrow keys, Home and End to read its values.";
 
-/** What a chart draws in plot coordinates and, optionally, what the keyboard can visit in it. */
 export type Plot = {
   readonly marks: readonly SVGElement[];
   readonly stops?: Stops;
 };
 
-/**
- * An `<svg>` of `size` showing `plot`. With stops the chart is one tab stop
- * that the arrow keys walk through.
- */
 export const chartSvg = (
   size: Size,
   description: string,
@@ -73,8 +66,6 @@ export const chartSvg = (
       width: size.width,
       height: size.height,
       viewBox: `0 0 ${size.width} ${size.height}`,
-      // A keyboard-reachable chart is an application, so screen readers hand
-      // the arrow keys to it instead of using them to read the page.
       role: reachable ? "application" : "img",
       ...(reachable ? { "aria-roledescription": "chart" } : {}),
       "aria-label": reachable
@@ -90,12 +81,6 @@ export const chartSvg = (
   return svg;
 };
 
-/**
- * Draws a chart into `host` and redraws it whenever the host's width changes,
- * so the layout always matches the pixels it has. A chart that had the
- * keyboard focus gets it back, on the point it had visited. The returned
- * function draws again at the current width, for a chart whose data changed.
- */
 export const responsiveChart = (
   host: HTMLElement,
   draw: (width: number) => SVGElement,
@@ -126,7 +111,6 @@ export const responsiveChart = (
   };
 };
 
-/** A chart card with its title and subtitle; the caller fills `.chart-host`. */
 export const chartFigure = (
   title: string,
   subtitle: string,

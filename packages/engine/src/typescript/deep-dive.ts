@@ -1,6 +1,3 @@
-// Owns the `deepDives.typescript` section and the territories' figures: the coverage of the analysis, counted from the verdicts, and the blocks aggregated over the parsed files.
-// Both come from the same parsed files, so a territory's figures and the repository's are measured alike.
-
 import type {
   SkipReason,
   TypeScriptDeepDive,
@@ -50,26 +47,14 @@ const coverageOf = ({
   ...(status.kind === "unavailable" ? { unavailable: status.reason } : {}),
 });
 
-/** The deep dive and what each territory carries of it. */
 export type TypeScriptAnalysis = {
   readonly section: TypeScriptDeepDive;
-  /** The import graph, whose figures name territories and so are drawn up with them; undefined when no file was parsed. */
   readonly imports: ImportAnalysis | undefined;
-  /** The figures of the parsed files at `paths`, a territory's; undefined when there are none. */
   readonly forPaths: (
     paths: ReadonlyArray<string>,
   ) => ReturnType<typeof territoryTypeScriptOf>;
 };
 
-/**
- * The section for the universe's TypeScript and JavaScript files, with
- * `files` equal to parsed, declaration and skipped files together, and the
- * blocks over the parsed files, which are absent when there are none.
- * `revisions` are the commits per path in its current life, which
- * `complexityAndChange` joins to the functions; `shallow` says the history
- * is a shallow clone. `history` is absent where the trends were not read; with it
- * the section also judges the achievements that need them.
- */
 export const typescriptAnalysis = (
   facts: TypeScriptFacts,
   revisions: ReadonlyMap<string, number>,

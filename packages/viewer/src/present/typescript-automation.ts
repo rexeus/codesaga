@@ -12,7 +12,6 @@ const LABELS = [
   ["bot", "Bot"],
 ] as const;
 
-/** What the commits of one class did to the escape hatches. */
 type ClassRow = {
   readonly label: string;
   readonly commits: string;
@@ -20,18 +19,12 @@ type ClassRow = {
   readonly removed: string;
 };
 
-/** The table of commit classes with the sentence that bounds it. */
 export type AutomationView = {
   readonly rows: readonly ClassRow[];
   readonly teaser: string;
   readonly caveat: string;
 };
 
-/**
- * The escape sites that commits added and removed, by class of commit and
- * never by person. A class without a commit is left out; null when no class
- * changed any TypeScript, which leaves nothing to tell.
- */
 export const automationView = (classes: Classes): AutomationView | null => {
   const rows = LABELS.flatMap(([key, label]) => {
     const { commits, added, removed } = classes[key];

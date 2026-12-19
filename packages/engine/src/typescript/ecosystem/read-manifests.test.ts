@@ -4,7 +4,6 @@ import { Effect, FileSystem, Path } from "effect";
 
 import { readManifests } from "./read-manifests.js";
 
-/** A temporary directory holding `files`, deleted with the scope. */
 const directoryWith = (files: Readonly<Record<string, string>>) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;

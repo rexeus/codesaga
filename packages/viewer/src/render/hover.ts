@@ -4,12 +4,6 @@ import { s } from "./dom.js";
 import { hideTooltip, showTooltip } from "./tooltip.js";
 import type { TooltipContent } from "./tooltip.js";
 
-/**
- * A crosshair and one transparent, full-height hit area per zone: the pointer
- * only has to be over the right date, never on a mark. The crosshair snaps to
- * the zone's centre and the tooltip lists every series of that zone. `stops`
- * lets the keyboard visit the same zones, starting at the latest.
- */
 export const hoverZones = (
   zones: readonly Zone[],
   height: number,

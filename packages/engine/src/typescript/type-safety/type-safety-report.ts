@@ -1,6 +1,3 @@
-// Owns turning the type-safety facts of many files into the report's block.
-// Rates divide by the non-blank lines of the same set, so a set's figures never rest on files it does not hold.
-
 import type { TypeSafety } from "../../report/typescript-type-safety.js";
 import { ratioOf, sum } from "../../stats/measures.js";
 import { isTestPath } from "../../universe/path-kinds.js";
@@ -25,7 +22,6 @@ const NO_FACTS: TypeSafetyFacts = {
   typePredicates: 0,
 };
 
-/** Applies `combine` to the two facts count by count; the one place that spells out every count. */
 const zip = (
   left: TypeSafetyFacts,
   right: TypeSafetyFacts,
@@ -95,7 +91,6 @@ const partOf = (files: ReadonlyArray<ParsedFile>): Part => {
 
 const MAX_NOCHECK_FILES = 5;
 
-/** Production code and tests apart, and the files that turn the checker off. */
 export const typeSafetyOf = (files: ReadonlyArray<ParsedFile>): TypeSafety => {
   const tests = files.filter(({ path }) => isTestPath(path));
   return {
@@ -109,10 +104,6 @@ export const typeSafetyOf = (files: ReadonlyArray<ParsedFile>): TypeSafety => {
   };
 };
 
-/**
- * The escape hatches per 1,000 production lines of `files`, or undefined
- * when none of them is production code.
- */
 export const productionEscapesPer1000 = (
   files: ReadonlyArray<ParsedFile>,
 ): number | undefined => {

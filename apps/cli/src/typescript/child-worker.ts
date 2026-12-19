@@ -1,5 +1,3 @@
-// Owns running a parse worker as a child process that re-enters this program.
-// The child is `fork`ed from the entry file with the parse-child switch set; it imports the native parser, so a crash of that parser ends the child and nothing else.
 import { fork } from "node:child_process";
 
 import type { FactsResult, SourceText } from "@codesaga/engine";
@@ -12,25 +10,15 @@ import {
 } from "./parse-protocol.js";
 import type { ParseKind } from "./parse-protocol.js";
 
-/** How to start the program again as a parse child. */
 export type ChildCommand = {
-  /** The program's entry file, which runs `parse-child` when the switch is set. */
   readonly entry: string;
-  /** Runtime flags the entry needs, such as the TypeScript loader of a development run. */
   readonly execArgv: ReadonlyArray<string>;
 };
 
 type Verdicts = ReadonlyArray<FactsResult<unknown>> | undefined;
 
-/**
- * Starts one child and resolves when it says whether the parser loaded.
- * Never rejects: a child that cannot start or dies before it is ready is
- * `unavailable`, and one that dies later makes its pending `run` answer
- * undefined.
- */
 export const forkWorker = (command: ChildCommand): Promise<WorkerStart> =>
   new Promise((resolve) => {
-    // Standard output stays closed, so nothing a child prints can reach a `--json` document.
     const child = fork(command.entry, [], {
       env: { ...process.env, [PARSE_CHILD_ENV]: "1" },
       execArgv: [...command.execArgv],

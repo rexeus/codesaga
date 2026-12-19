@@ -1,6 +1,3 @@
-// Owns the one entry point that adds GitHub's pull requests to a Report.
-// `analyze` stays offline: nothing here runs unless a caller asks for it, and the type shows it by requiring an HttpClient.
-
 import type { FileSystem, Path } from "effect";
 import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
@@ -16,18 +13,6 @@ import type { TypeScriptParser } from "../typescript/typescript-parser.js";
 import { analyze } from "./analyze.js";
 import type { AnalyzeError, AnalyzeOptions } from "./gather.js";
 
-/**
- * Like `analyze`, and the report gains a `pullRequests` section read from
- * GitHub for the activity window. The repository comes from the `origin`
- * remote and the token from `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`
- * (see `resolveGithubSource`); the only request content is the repository
- * name and the token.
- *
- * The remote and the token are checked before git's history is read. Fails
- * with everything `analyze` does and with `NotAGithubRemote`,
- * `GithubHostUnconfirmed`, `GithubTokenMissing`, `GithubRateLimited` and
- * `GithubRequestFailed`.
- */
 export const analyzeWithGithub = (
   options: AnalyzeOptions,
 ): Effect.Effect<

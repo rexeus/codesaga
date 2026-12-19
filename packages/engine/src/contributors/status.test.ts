@@ -8,7 +8,6 @@ const now = DateTime.makeUnsafe("2026-07-01T00:00:00Z");
 
 describe("contributorStatus", () => {
   it("is new when the first commit lies exactly 90 days back", () => {
-    // 90 days before 2026-07-01 is 2026-04-02
     expect(
       contributorStatus(
         at("2026-04-02T00:00:00Z"),
@@ -31,7 +30,6 @@ describe("contributorStatus", () => {
   });
 
   it("is active with the last commit exactly 90 days back, and dormant one second earlier", () => {
-    // 90 days before 2026-07-01 is 2026-04-02
     expect(
       contributorStatus(
         at("2024-01-01T00:00:00Z"),

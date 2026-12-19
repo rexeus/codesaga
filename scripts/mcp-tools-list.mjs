@@ -1,12 +1,9 @@
-// The MCP handshake the package check performs against the packed CLI.
 import { spawn } from "node:child_process";
 
 /**
- * Starts the packed `codesaga mcp`, performs the handshake, lists its tools and
- * closes stdin, as an MCP host would.
  * @param {string} bin
  * @param {string} repositoryRoot
- * @returns {Promise<string>} the server's stdout
+ * @returns {Promise<string>}
  */
 export const mcpToolsList = (bin, repositoryRoot) =>
   new Promise((resolvePromise, reject) => {

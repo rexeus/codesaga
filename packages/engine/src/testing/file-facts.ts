@@ -1,4 +1,3 @@
-// Tests only: facts of one file from a source text, with the real parser, and facts with chosen counts.
 import type { EcosystemFacts } from "../typescript/ecosystem/hook-facts.js";
 import { fileFactsOf } from "../typescript/file-facts.js";
 import type { FileFacts } from "../typescript/file-facts.js";
@@ -11,11 +10,9 @@ import type { TestFacts } from "../typescript/tests/test-facts.js";
 import type { TypeSafetyFacts } from "../typescript/type-safety/type-safety-facts.js";
 import { oxcParse } from "./oxc-parser.js";
 
-/** The facts of `text` read as the file at `path`. */
 export const factsOfText = (path: string, text: string): FileFacts =>
   fileFactsOf(oxcParse(path, text, parseOptionsOf(path)), text);
 
-/** Facts that count nothing, except what `counts` says. */
 export const factsWith = (counts: {
   readonly typeSafety?: Partial<TypeSafetyFacts>;
   readonly modules?: Partial<ModuleFacts>;

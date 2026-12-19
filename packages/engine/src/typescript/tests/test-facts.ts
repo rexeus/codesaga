@@ -1,6 +1,3 @@
-// Owns the test facts of one file: the test cases it declares, how they are marked, and how many assertions each makes directly.
-// Counted wherever the calls appear; the report reads them from test files only. A case's assertions are the calls inside its own callback, nested callbacks included, never those of a helper it calls.
-
 import type { CallExpression } from "@oxc-project/types";
 
 import { histogram } from "../../stats/histogram.js";
@@ -9,30 +6,19 @@ import { onNodes } from "../walk.js";
 import { signalOf, testCallOf } from "./test-calls.js";
 import type { TestCall } from "./test-calls.js";
 
-/** The first value of each assertion band after `0`: bands `0`, `1`, `2–3` and `4+`. */
 export const ASSERTION_EDGES: ReadonlyArray<number> = [1, 2, 4];
 
-/** Counts of one file; additive across files. */
 export type TestFacts = {
-  /** Test cases declared: `it`, `test` and their `skip`, `only`, `todo` and `each` forms, an `each` once. */
   readonly cases: number;
-  /** The cases declared with `each`. */
   readonly parameterized: number;
-  /** Cases and suites marked `skip`, `xit`, `xtest` or `xdescribe`; a skipped suite counts once, as the marker it is. */
   readonly skipped: number;
-  /** Cases and suites marked `only`, `fit` or `fdescribe`. */
   readonly focused: number;
-  /** Cases marked `todo`. */
   readonly todo: number;
-  /** The cases that have a body, which is every case but a `todo`, with 0, 1, 2 to 3, and 4 or more direct assertions. */
   readonly assertions: ReadonlyArray<number>;
-  /** Snapshot matcher calls: `toMatchSnapshot`, `toMatchInlineSnapshot`, `toHaveScreenshot` and kin. */
   readonly snapshots: number;
-  /** Type-test calls: `expectTypeOf(...)`, `assertType(...)` and `expectType(...)`. */
   readonly typeTests: number;
 };
 
-/** Counts test facts over one walk. */
 export const testCollector = (): FactsCollector<TestFacts> => {
   const counts = {
     cases: 0,

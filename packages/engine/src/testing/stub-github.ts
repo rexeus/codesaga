@@ -1,4 +1,3 @@
-// Tests only: an HttpClient that answers GitHub GraphQL requests from a script and records what was sent.
 import { Effect, Layer, Schema } from "effect";
 import { HttpClient, HttpClientError, HttpClientResponse } from "effect/http";
 
@@ -11,14 +10,12 @@ const RequestBody = Schema.fromJsonString(
   }),
 );
 
-/** What the code under test sent to the stub. */
 export type RecordedRequest = {
   readonly url: string;
   readonly authorization: string | undefined;
   readonly variables: { readonly q: string; readonly cursor: string | null };
 };
 
-/** One scripted answer; `"unreachable"` fails like a refused connection. */
 export type StubReply =
   | "unreachable"
   | {
@@ -27,10 +24,6 @@ export type StubReply =
       readonly body?: unknown;
     };
 
-/**
- * The shape of a GraphQL search result page that `nodes` and `next` describe;
- * `issueCount` is how many pull requests the whole search matched.
- */
 export const searchPage = (
   nodes: ReadonlyArray<unknown>,
   next: string | null = null,
@@ -47,10 +40,6 @@ export const searchPage = (
   },
 });
 
-/**
- * A client that answers request number `index` (from 0) with `reply(request, index)`.
- * Nothing is sent over a network.
- */
 export const stubGithub = (
   reply: (request: RecordedRequest, index: number) => StubReply,
 ): {

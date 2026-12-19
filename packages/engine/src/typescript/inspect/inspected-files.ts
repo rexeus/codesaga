@@ -1,6 +1,3 @@
-// Owns the TypeScript figures of one `inspect` argument: complexity and escape hatches of the matched files, and who imports and tests them.
-// Pure over the parsed files and the import graph the gathering built, so the figures are the deep dive's own.
-
 import { compareCodeUnits } from "../../collections/compare-code-units.js";
 import type { InspectTypeScript } from "../../report/inspect-typescript.js";
 import type { TerritoryStrict } from "../../report/typescript-strictness.js";
@@ -15,11 +12,8 @@ import { escapesOf } from "../type-safety/type-safety-report.js";
 const MAX_HARDEST = 3;
 const MAX_LISTED = 5;
 
-/** What the gathering knows of the files around the matched ones. */
 export type InspectedTypeScript = {
-  /** The parsed files by path: the matched ones and the files that may import them. */
   readonly parsed: ReadonlyMap<string, ParsedFile>;
-  /** The graph over every TypeScript and JavaScript file, with the edges of the parsed ones. */
   readonly graph: ImportGraph;
   readonly strictOf: (
     paths: ReadonlyArray<string>,
@@ -33,7 +27,6 @@ const sortedList = (
   top: [...paths].toSorted().slice(0, MAX_LISTED),
 });
 
-/** The files that import a matched production file: others than the matched ones for `importedBy`, test files for `testedBy`. */
 const importersOf = (
   { graph }: InspectedTypeScript,
   matched: ReadonlySet<string>,
@@ -79,12 +72,6 @@ const hardestOf = (files: ReadonlyArray<ParsedFile>) =>
         a.line - b.line,
     );
 
-/**
- * What the deep dive says of the TypeScript and JavaScript files among
- * `matched`; undefined when there is none. Complexity and escape hatches are
- * those of the parsed production files, as the deep dive counts them; files
- * without facts are counted as declaration files or skipped ones.
- */
 export const inspectTypeScriptOf = (
   inspected: InspectedTypeScript,
   matched: ReadonlyArray<string>,

@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { inventoryFile } from "../testing/inventory-file.js";
 import { codeStats } from "./code-stats.js";
 
-/** Tab-indented lines at the given levels: complexity is their sum over their count. */
 const withLevels = (...levels: ReadonlyArray<number>): string =>
   levels.map((level) => `${"\t".repeat(level)}x\n`).join("");
 
@@ -61,8 +60,6 @@ describe("codeStats of a small set", () => {
   });
 
   it("counts revisions, giving a file without a known commit one", () => {
-    // sorted by path: c.py 12, empty.ts 1, a.ts 3, b.test.ts 1;
-    // median (1 + 3) / 2, p90 between rank 2 (3) and rank 3 (12): 3 + 9 * 0.7
     expect(smallSet.churn).toStrictEqual({
       median: 2,
       p90: 9.3,
@@ -79,7 +76,6 @@ describe("codeStats of a small set", () => {
 
 describe("codeStats complexity and style of a small set", () => {
   it("measures indentation levels per line", () => {
-    // levels 4 + 1 + 1 over 12 lines; per file 0.8, 0.25 and 0.3333
     expect(smallSet.complexity).toStrictEqual({
       perLine: 0.5,
       medianFile: 0.3333,
@@ -89,8 +85,6 @@ describe("codeStats complexity and style of a small set", () => {
   });
 
   it("measures indentation, line length and comments", () => {
-    // 3 + 1 space-indented and 1 tab-indented lines; widths vote 2 (3 lines) against 4 (1 line);
-    // line lengths 1 3 3 3 8 8 10 11 11 12 14 15: median (8 + 10) / 2, p90 12 + (14 - 12) * 0.9
     expect(smallSet.style).toStrictEqual({
       indent: { spacesShare: 0.8, tabsShare: 0.2, width: 2 },
       lineLength: { median: 9, p90: 13.8 },

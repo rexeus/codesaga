@@ -66,12 +66,6 @@ const kindTable = (rows: readonly KindRow[], hasTests: boolean): HTMLElement =>
     ...rows.map((row) => kindRow(row)),
   );
 
-/**
- * The escape hatches of the type system as one card: the rate per 1,000 lines
- * and a stacked bar for production code and for tests, then every kind of
- * site with its count and rate. Tests are set apart because they use
- * assertions and `any` on purpose.
- */
 export const escapesCard = (typeSafety: TypeSafety): HTMLElement => {
   const sets = escapeSets(typeSafety);
   return card(
@@ -90,7 +84,6 @@ const counterpartRow = ({ label, note, cell }: CounterpartRow): HTMLElement =>
     ...numeric(cell.count, cell.rate),
   );
 
-/** What keeps types honest and the counts that overlap with the escapes, for production code. */
 export const counterpartsCard = (typeSafety: TypeSafety): HTMLElement =>
   card(
     "Counterparts and context",

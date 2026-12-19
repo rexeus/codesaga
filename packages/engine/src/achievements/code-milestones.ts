@@ -1,6 +1,3 @@
-// Owns the milestones about the code and how it changed: languages, an unbroken streak and a spring cleaning.
-// Each is reached once and stays reached, with the day it was first passed.
-
 import { isoDateOfDay } from "../activity/buckets.js";
 import type { Achievement } from "../report/achievements.js";
 import { countOf, nounOf, quotedSubject } from "../report/sentences.js";
@@ -21,11 +18,6 @@ const languagesSentence = (names: ReadonlyArray<string>): string => {
   return more > 0 ? `${named} and ${countOf(more)} more` : named;
 };
 
-/**
- * `polyglot`: languages with a share of the code lines. It is reached when the
- * files at HEAD show it or the history once did; the day falls back to
- * the last commit when only HEAD shows it. `languages` are today's, most lines first.
- */
 export const polyglot = (
   {
     polyglotTime,
@@ -57,7 +49,6 @@ export const polyglot = (
   };
 };
 
-/** `unbroken`: a human or agent-assisted commit on each of `unbrokenDays` consecutive days; the day is the author's local one. */
 export const unbroken = (
   {
     longestStreak,
@@ -83,7 +74,6 @@ export const unbroken = (
       : { value: longestStreak, target: unbrokenDays, unit: "days in a row" },
 });
 
-/** `spring-cleaning`: one commit that removed `springCleaningNetLines` more code lines than it added. */
 export const springCleaning = (
   { cleanup }: Pick<HistoryFacts, "cleanup">,
   shallow: boolean,

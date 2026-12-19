@@ -1,31 +1,24 @@
-// Owns the default answer to "is this a source file?" and its language name: an allow-list.
-// `--include` replaces the allow-list, so prose and data formats stay out unless asked for.
-
 import { Order } from "effect";
 
 import { groupBy } from "../collections/group-by.js";
 
 const LANGUAGE_EXTENSIONS: Readonly<Record<string, ReadonlyArray<string>>> = {
-  // JavaScript family
   TypeScript: ["ts", "tsx", "mts", "cts"],
   JavaScript: ["js", "jsx", "mjs", "cjs"],
   Vue: ["vue"],
   Svelte: ["svelte"],
   Astro: ["astro"],
-  // systems
   C: ["c", "h"],
   "C++": ["cc", "cpp", "cxx", "hpp", "hh"],
   Rust: ["rs"],
   Go: ["go"],
   Zig: ["zig"],
-  // JVM and .NET
   Java: ["java"],
   Kotlin: ["kt", "kts"],
   Scala: ["scala"],
   Groovy: ["groovy"],
   "C#": ["cs"],
   "F#": ["fs"],
-  // scripting
   Python: ["py"],
   Ruby: ["rb"],
   PHP: ["php"],
@@ -35,7 +28,6 @@ const LANGUAGE_EXTENSIONS: Readonly<Record<string, ReadonlyArray<string>>> = {
   Julia: ["jl"],
   Shell: ["sh", "bash", "zsh"],
   PowerShell: ["ps1"],
-  // functional and others
   Elixir: ["ex", "exs"],
   Erlang: ["erl"],
   Haskell: ["hs"],
@@ -46,7 +38,6 @@ const LANGUAGE_EXTENSIONS: Readonly<Record<string, ReadonlyArray<string>>> = {
   "Objective-C": ["m", "mm"],
   Dart: ["dart"],
   Solidity: ["sol"],
-  // data and markup that hold logic
   SQL: ["sql"],
   GraphQL: ["graphql", "gql"],
   "Protocol Buffers": ["proto"],
@@ -63,10 +54,6 @@ const LANGUAGE_BY_EXTENSION: ReadonlyMap<string, string> = new Map(
   ),
 );
 
-/**
- * The language name for the path's extension (case-insensitive), or
- * undefined when the extension is not on the allow-list.
- */
 export const languageOf = (path: string): string | undefined => {
   const extensionStart = path.lastIndexOf(".");
   return extensionStart > path.lastIndexOf("/") + 1
@@ -74,18 +61,14 @@ export const languageOf = (path: string): string | undefined => {
     : undefined;
 };
 
-/** Whether the path's extension belongs to a source language. */
 export const isSourceLanguage = (path: string): boolean =>
   languageOf(path) !== undefined;
 
-/** The language of files whose extension is not on the allow-list; only `--include` admits them. */
 export const OTHER_LANGUAGE = "Other";
 
-/** The language name of a path, "Other" for an extension that is not on the allow-list. */
 export const languageNameOf = (path: string): string =>
   languageOf(path) ?? OTHER_LANGUAGE;
 
-/** A language with its files and non-blank lines. */
 export type LanguageShare = {
   readonly name: string;
   readonly files: number;
@@ -99,10 +82,6 @@ const byLinesThenName = Order.combine(
   Order.mapInput(Order.String, (language: LanguageShare) => language.name),
 );
 
-/**
- * The files grouped by language, most lines first, then by name. A file whose
- * extension is not on the allow-list belongs to "Other".
- */
 export const languageBreakdown = (
   files: ReadonlyArray<{ readonly path: string; readonly loc: number }>,
 ): ReadonlyArray<LanguageShare> =>

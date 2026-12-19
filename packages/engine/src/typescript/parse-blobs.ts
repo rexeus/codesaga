@@ -1,4 +1,3 @@
-// Owns reading blobs from git and parsing them into verdicts: the batches, the guards' size limit and what each verdict says about its blob.
 import { Effect, Stream } from "effect";
 
 import { groupBy } from "../collections/group-by.js";
@@ -13,19 +12,11 @@ import { INPUT_GUARD_LIMITS } from "./input-guards.js";
 import { ParseProgress } from "./parse-progress.js";
 import type { TypeScriptParser } from "./typescript-parser.js";
 
-/**
- * Blobs read and parsed per step. A step is spread over the parser's
- * processes in batches of its own, so it must hold several of those to keep
- * every process busy.
- */
 const BATCH_BLOBS = 2_000;
-/** Characters of text held per step. */
 const BATCH_CHARACTERS = 16_000_000;
 
-/** A verdict, and whether it holds for the blob's content whenever it is asked. */
 export type Verdict = { readonly result: DigestResult; readonly keep: boolean };
 
-/** What the content alone decides, under limits the fingerprint holds; a crash or an unreadable blob may not stay true. */
 const isDeterministic = (result: DigestResult): boolean =>
   result.kind === "parsed" ||
   ["syntax-error", "too-deep", "too-large", "minified"].includes(result.reason);
@@ -39,7 +30,6 @@ export const UNREADABLE = skippedVerdict("unreadable", false);
 
 type Batch = { readonly reads: ReadonlyArray<BlobRead>; readonly size: number };
 
-/** Groups reads into batches of at most `BATCH_BLOBS` blobs and `BATCH_CHARACTERS` characters of text. */
 const inBatches = <E, R>(
   reads: Stream.Stream<BlobRead, E, R>,
 ): Stream.Stream<ReadonlyArray<BlobRead>, E, R> =>
@@ -57,7 +47,6 @@ const inBatches = <E, R>(
     ),
   );
 
-/** What a read that gave no text says of every blob of its id. */
 const verdictOfSkip = (reason: SkipReason): Verdict => {
   if (reason === "binary") {
     return skippedVerdict("unreadable", true);
@@ -126,7 +115,6 @@ export const parseMissing = (
       },
     ).pipe(
       inBatches,
-      // The next step is read while this one is parsed, so the parser never waits for git.
       Stream.buffer({ capacity: 1 }),
       Stream.runForEach((batch) =>
         Effect.gen(function* () {

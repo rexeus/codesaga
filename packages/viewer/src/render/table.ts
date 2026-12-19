@@ -2,7 +2,6 @@ import { showAllLabel, visibleRows } from "../present/row-limit.js";
 import type { RowLimit } from "../present/row-limit.js";
 import { h } from "./dom.js";
 
-/** A table column: a header and how to show a row's cell. */
 export type Column<Row> = {
   readonly label: string;
   readonly numeric?: boolean;
@@ -25,10 +24,6 @@ const bodyRows = <Row>(
     ),
   );
 
-/**
- * A table of `rows`. Only the first 100 rows are built until the reader asks
- * for all of them, so a report with thousands of rows stays fast.
- */
 export const dataTable = <Row>(
   caption: string,
   columns: readonly Column<Row>[],

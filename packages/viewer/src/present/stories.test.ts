@@ -82,7 +82,6 @@ describe("the figures of a card", () => {
       date: "2025-10-10",
     });
 
-    // 10 Oct 2023 to 30 Sep 2026 is 1,086 days; the anniversaries lie at 365 and 730
     expect(card).toMatchObject({
       big: "2 years",
       unit: "+ 11 months",

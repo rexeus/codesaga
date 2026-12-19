@@ -6,16 +6,13 @@ import { Effect } from "effect";
 import { sourceProgram } from "../testing/child-program.js";
 import { makeOxcParserLayer } from "./oxc-parser.js";
 
-/** What the layer decided about each source; the facts themselves are the engine's to test. */
 const verdicts = (results: ReadonlyArray<FactsResult>) =>
   results.map((result) =>
     result.kind === "parsed" ? "parsed" : result.reason,
   );
 
-// No brackets for a text scan to see, and enough levels to kill the native parser.
 const CRASH_PAYLOAD = `x = ${"a ?\nb :\n".repeat(20_000)}c;\n`;
 
-/** A real child process each, started from the sources, as `pnpm dev` starts them. */
 const withParser = <A, E>(
   use: (parser: TypeScriptParser["Service"]) => Effect.Effect<A, E>,
 ) =>
@@ -53,8 +50,6 @@ describe("makeOxcParserLayer", () => {
   );
 
   it.live(
-    // Whether this payload crashes the native parser or overflows the walker
-    // depends on the machine's stack size; either way only that file is lost.
     "skips the file too deep to parse and still parses the rest",
     () =>
       withParser((parser) =>

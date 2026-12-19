@@ -1,8 +1,5 @@
-// Owns the constants that decide when an achievement is reached, reported as `thresholds.achievements`.
-// One place, so a rule changes without touching the code that reads the facts.
 import { NEW_CONTRIBUTOR_DAYS } from "../contributors/status.js";
 
-/** The rules behind the achievements, for the report's `thresholds.achievements`. */
 export const ACHIEVEMENT_THRESHOLDS = {
   firstCommitsTiers: [1000, 10_000],
   marathonDays: 1000,

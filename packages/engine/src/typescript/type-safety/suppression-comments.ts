@@ -1,15 +1,10 @@
-// Owns recognizing the comments that switch the checker or the linter off.
-// Reads the parser's comments, never the source text, so a directive inside a string or a template is not one.
-
 import type { ParsedSource } from "../parsed-source.js";
 
-/** The TypeScript directive comments, which count only at the start of a comment; `///` and a JSDoc star may precede them. */
 const TS_DIRECTIVE = /^[\s*/]*@ts-(ignore|expect-error|nocheck)(?![\w-])/u;
 /** `eslint-disable`, its `-line` and `-next-line` forms, `oxlint-disable*` and `biome-ignore`; `eslint-enable` re-enables and is not one. */
 const LINT_DISABLE =
   /^[\s*]*(?:eslint-disable|oxlint-disable|biome-ignore)(?![\w])/u;
 
-/** How many of each directive a file's comments hold. */
 export type SuppressionCounts = {
   readonly tsIgnore: number;
   readonly tsExpectError: number;
@@ -17,7 +12,6 @@ export type SuppressionCounts = {
   readonly lintDisables: number;
 };
 
-/** Counts the suppression directives among the comments of a parse. */
 export const suppressionsOf = (
   comments: ParsedSource["comments"],
 ): SuppressionCounts => {

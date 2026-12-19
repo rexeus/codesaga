@@ -1,6 +1,3 @@
-// Owns reading a package manifest's `exports` or `imports` field for one key, with the conditions the import graph follows.
-// Only `types`, `import` and `default` are followed, in the order the manifest lists them; every other condition is skipped and never guessed at.
-
 const FOLLOWED_CONDITIONS: ReadonlySet<string> = new Set([
   "types",
   "import",
@@ -15,7 +12,6 @@ const field = (value: unknown, key: string): unknown =>
 const isRecord = (value: unknown): value is object =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** The files a target names: a string, the entries of an array, or the followed conditions of an object, in order. */
 const targetsOf = (target: unknown): ReadonlyArray<string> => {
   if (typeof target === "string") {
     return [target];
@@ -30,7 +26,6 @@ const targetsOf = (target: unknown): ReadonlyArray<string> => {
     : [];
 };
 
-/** The `*` pattern among `keys` that matches `key` with the longest prefix, with its target's star filled in. */
 const patternTargets = (
   exports: object,
   key: string,
@@ -64,12 +59,6 @@ const patternTargets = (
 const isKey = (candidate: string): boolean =>
   candidate.startsWith(".") || candidate.startsWith("#");
 
-/**
- * The targets, relative to the package directory as written (`./dist/a.js`),
- * that the field maps `key` (`.`, `./sub` or an `imports` key such as `#a`)
- * to; a target of `imports` may also be a package name. Empty when it maps
- * the key to nothing. A conditions-only `exports` is the target of `.`.
- */
 export const manifestTargets = (
   exports: unknown,
   key: string,

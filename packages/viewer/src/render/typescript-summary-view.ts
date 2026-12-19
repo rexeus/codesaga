@@ -32,11 +32,6 @@ const figure = ({ label, value, note }: SummaryFigure): HTMLElement =>
     h("div", "ts-fig-note", note),
   );
 
-/**
- * The top of the section: the stories about the TypeScript code as lines, a
- * strip of the figures that sum up the code, and what the analysis could read. When the parser did not load or no file could
- * be read there are no figures, and the card says so calmly.
- */
 export const summaryCard = (
   state: TypeScriptState,
   stories: readonly StoryLine[],

@@ -1,5 +1,3 @@
-// Owns one GraphQL request to GitHub: authentication, retry of a gateway failure, and mapping every way it can fail.
-// A response counts as success only with HTTP 200, no GraphQL errors and the expected shape.
 import { DateTime, Effect, Option, Schedule, Schema } from "effect";
 import type { Redacted } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
@@ -25,7 +23,6 @@ const Failure = Schema.Struct({ errors: GraphqlErrors });
 const GATEWAY_FAILURES: ReadonlySet<number> = new Set([502, 503]);
 const RETRY_DELAY = "1 second";
 
-/** Where and as whom a request goes. */
 type Endpoint = {
   readonly host: string;
   readonly url: string;
@@ -37,11 +34,6 @@ const header = (
   name: string,
 ): string | undefined => response.headers[name];
 
-/**
- * When the limit lifts: `retry-after` seconds from now, which GitHub sends for
- * a secondary limit whose reset header names the primary one; else the reset
- * header (epoch seconds); null if neither says.
- */
 const resetAt = (
   response: HttpClientResponse.HttpClientResponse,
   now: DateTime.Utc,
@@ -56,7 +48,6 @@ const resetAt = (
     : null;
 };
 
-/** GitHub signals a primary limit with 403 and an empty quota, a secondary one with 403 or 429 and `retry-after`. */
 const isRateLimited = (
   response: HttpClientResponse.HttpClientResponse,
 ): boolean =>
@@ -83,7 +74,6 @@ type GithubFailure =
   | GithubRequestFailed
   | GithubTokenRejected;
 
-/** The decoded `data` of a successful response. */
 const readData = <A>(
   response: HttpClientResponse.HttpClientResponse,
   Data: Schema.Decoder<A>,
@@ -141,15 +131,6 @@ const gatewayFailure = (error: GithubFailure) =>
   error.status !== null &&
   GATEWAY_FAILURES.has(error.status);
 
-/**
- * Posts `query` with `variables` to `endpoint` and decodes the response's
- * `data` with `Data`. A 502 or 503 is tried once more after a second.
- *
- * Fails with `GithubRateLimited` when GitHub refuses until a reset time, with
- * `GithubTokenRejected` when it answers 401, and with `GithubRequestFailed`
- * for an unreachable host, missing permissions, GraphQL errors, or a response
- * of another shape.
- */
 export const graphql = <A>(
   endpoint: Endpoint,
   query: string,

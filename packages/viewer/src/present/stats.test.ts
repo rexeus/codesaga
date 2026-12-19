@@ -27,7 +27,6 @@ describe("testRows", () => {
   it("sets the test files and lines against the rest", () => {
     const [files, lines] = testRows(stats);
 
-    // 118 of 473 files, 14,820 of 60,942 lines
     expect(files).toMatchObject({
       label: "Files",
       tests: 118,
@@ -47,7 +46,6 @@ describe("changedFileRows", () => {
       revisions: "214",
       fraction: 1,
     });
-    // 97 of 214
     expect(rows[1]?.fraction).toBeCloseTo(0.4533, 4);
   });
 });

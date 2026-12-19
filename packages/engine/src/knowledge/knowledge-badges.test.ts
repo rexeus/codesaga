@@ -50,7 +50,6 @@ const kindsOf = (result: ReturnType<typeof run>, path: string) =>
     .find((territory) => territory.path === path)
     ?.badges.map(({ kind }) => kind);
 
-// api: Ada since 2025; web: Grace, created in February
 const history = [
   touching("2026-02-20T00:00:00Z", "packages/web", grace),
   touching("2026-02-10T00:00:00Z", "packages/api", ada),
@@ -69,7 +68,6 @@ describe("knowledge territory badges", () => {
   });
 
   it("awards in focus to the one territory with the most commits in the last 90 days", () => {
-    // each territory has one commit in the last 90 days: no territory is in focus
     expect(kindsOf(result, "packages/web")).not.toContain("in-focus");
 
     const focused = run([
@@ -96,7 +94,6 @@ describe("knowledge territory badges", () => {
       })),
     });
 
-    // api: five old commits, one bot commit and one recent commit; web: two recent commits
     const focused = run([
       touching("2026-02-21T00:00:00Z", "packages/web", grace),
       touching("2026-02-20T00:00:00Z", "packages/web", grace),

@@ -1,4 +1,3 @@
-// Builds throwaway git repositories for CLI journeys, isolated from the host's git config.
 import { execFileSync } from "node:child_process";
 import {
   appendFileSync,
@@ -26,17 +25,13 @@ const isolatedEnv = (date: string, author?: Person): NodeJS.ProcessEnv => ({
 });
 
 type CommitOptions = {
-  /** Defaults to the repository's configured user. */
   readonly author?: Person;
-  /** Defaults to "change <daysAgo>". */
   readonly message?: string;
 };
 
 export type GitRepository = {
   readonly root: string;
-  /** Adds the `origin` remote; nothing is fetched. */
   readonly addOrigin: (url: string) => void;
-  /** Writes `files` and commits them at `daysAgo` days before now. */
   readonly commit: (
     daysAgo: number,
     files: Record<string, string>,
@@ -44,7 +39,6 @@ export type GitRepository = {
   ) => void;
 };
 
-/** A temporary directory, removed when the scope closes. */
 export const makeTempDirectory = Effect.acquireRelease(
   Effect.sync(() => mkdtempSync(join(tmpdir(), "codesaga-cli-"))),
   (directory) =>
@@ -53,7 +47,6 @@ export const makeTempDirectory = Effect.acquireRelease(
     }),
 );
 
-/** An initialized repository in a temporary directory, removed when the scope closes. */
 export const makeGitRepository = Effect.map(
   makeTempDirectory,
   (root): GitRepository => {
@@ -88,7 +81,6 @@ export const makeGitRepository = Effect.map(
   },
 );
 
-/** A clone of `source` cut to its newest `depth` commits, in a temporary directory removed when the scope closes. */
 export const makeShallowClone = (source: GitRepository, depth: number) =>
   Effect.map(makeTempDirectory, (directory) => {
     const root = join(directory, "clone");
@@ -107,10 +99,6 @@ export const makeShallowClone = (source: GitRepository, depth: number) =>
     return root;
   });
 
-/**
- * Makes `git blame` fail for `file` while `git log` still reads it: a
- * textconv filter that exits non-zero, routed to the file by the attributes.
- */
 export const breakBlameOf = (repo: GitRepository, file: string): void => {
   appendFileSync(
     join(repo.root, ".git", "config"),

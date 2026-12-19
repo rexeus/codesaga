@@ -14,7 +14,6 @@ afterEach(() => {
   }
 });
 
-/** A program that stands in for the parse child, run by node itself. */
 const program = (source: string) => {
   const directory = mkdtempSync(join(tmpdir(), "codesaga-child-"));
   directories.push(directory);

@@ -1,5 +1,3 @@
-// Owns what reading a repository from GitHub needs: where its API is and the token that opens it.
-// The token is never printed: it stays `Redacted` until it becomes a request header.
 import { Config, Effect, Option, Redacted, Stream } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
@@ -10,25 +8,20 @@ import type { NotAGithubRemote } from "./github-errors.js";
 import { DOTCOM, readOrigin } from "./remote.js";
 import type { GithubRepository } from "./remote.js";
 
-/** A GitHub repository with the endpoint and token to query it. */
 export type GithubSource = {
   readonly host: string;
-  /** `owner/name`. */
   readonly repository: string;
-  /** The GraphQL endpoint of the host. */
   readonly endpoint: string;
   readonly token: Redacted.Redacted;
 };
 
 const DATA_RESIDENCY_SUFFIX = ".ghe.com";
 
-/** The variables `gh` itself reads for a host; a github.com token is never sent to another host. */
 const tokenVariables = (host: string): ReadonlyArray<string> =>
   host === DOTCOM
     ? ["GH_TOKEN", "GITHUB_TOKEN"]
     : ["GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN"];
 
-/** The GraphQL endpoint: always https, on the remote's port when it had an http(s) one. */
 const endpointOf = ({ host, port }: GithubRepository): string => {
   if (host === DOTCOM) {
     return "https://api.github.com/graphql";
@@ -48,7 +41,6 @@ const fromEnvironment = (
     Effect.map(Option.filter((token) => Redacted.value(token).trim() !== "")),
   );
 
-/** The token `gh auth token` prints for the host; none when `gh` is absent, not logged in, or fails. */
 const fromGhCli = (
   host: string,
 ): Effect.Effect<
@@ -77,15 +69,9 @@ const fromGhCli = (
   }).pipe(
     Effect.scoped,
     Effect.orElseSucceed(() => Option.none<Redacted.Redacted>()),
-    // Node throws some spawn errors instead of emitting them, and the spawner reports a throw as a defect.
     Effect.catchDefect(() => Effect.succeed(Option.none<Redacted.Redacted>())),
   );
 
-/**
- * A host other than github.com gets the token only when the user names it in
- * `GH_HOST`, as `gh` does: a cloned repository chooses its `origin`, so the
- * remote alone must not decide where a credential goes.
- */
 const requireNamedHost = (
   host: string,
 ): Effect.Effect<void, GithubHostUnconfirmed> =>
@@ -120,18 +106,6 @@ const resolveToken = (
     );
   });
 
-/**
- * The GitHub repository `origin` of the repository at `root` names, with the
- * token for its host: `GH_TOKEN`, then `GITHUB_TOKEN`, then `gh auth token`
- * for github.com; `GH_ENTERPRISE_TOKEN`, `GITHUB_ENTERPRISE_TOKEN`, then
- * `gh auth token --hostname` for any other host, which must be named in
- * `GH_HOST`. Its API is then assumed at `https://<host>[:port]/api/graphql`
- * (the port is the remote's, when it is an http(s) one), or at
- * `https://api.<host>/graphql` for a `*.ghe.com` host.
- *
- * Fails with `NotAGithubRemote`, `GithubHostUnconfirmed` or
- * `GithubTokenMissing`, before any request is made.
- */
 export const resolveGithubSource = (
   root: string,
 ): Effect.Effect<

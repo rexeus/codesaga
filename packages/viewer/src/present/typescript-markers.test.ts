@@ -7,7 +7,6 @@ const markers = sampleBlock("markers");
 
 describe("markersView", () => {
   it("gives each marker its count and its rate per 1,000 lines", () => {
-    // 64 of 38,400 lines is 1.667 per 1,000
     expect(markersView(markers).rows).toEqual([
       { label: "TODO", count: "64", rate: "1.7" },
       { label: "FIXME", count: "11", rate: "0.3" },
@@ -40,7 +39,6 @@ describe("markersView", () => {
 
 describe("markersTeaser", () => {
   it("adds the debt markers and names the documented share", () => {
-    // 64 + 11 + 3 + 0
     expect(markersTeaser(markers)).toBe(
       "78 debt markers · 54% of exports documented",
     );

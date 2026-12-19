@@ -7,7 +7,6 @@ import type { GateLimits } from "./gate-limits.js";
 
 type Measured = {
   readonly truckFactor?: number;
-  /** One directory per entry: whether it is orphaned and whether it is an island. */
   readonly directories?: ReadonlyArray<"orphaned" | "island" | "healthy">;
   readonly automation?: Report["automation"]["totals"];
   readonly active90?: number;

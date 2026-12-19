@@ -16,7 +16,6 @@ const isNode = (value: unknown): value is Node =>
   "type" in value &&
   typeof value.type === "string";
 
-/** The nodes of a program in the order a walk enters them, found by enumerating every property: what the walk did before it knew the child keys. */
 const enumerated = (node: Node, into: Array<string>): Array<string> => {
   into.push(`${node.type}@${node.start}`);
   for (const [key, value] of Object.entries(node)) {

@@ -2,13 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { BlameParser } from "./parse-blame.js";
 
-/**
- * `git blame --line-porcelain -w HEAD -- a.ts` of a file whose first three
- * lines (one of them blank) come from the root commit, a boundary, by
- * `Ada Old <ADA@old.example>`, whom `.mailmap` maps to `Ada Lovelace
- * <ada@example.com>`; Grace added the last two, one of which ends in spaces
- * and one of which holds a carriage return followed by a tab.
- */
 const PORCELAIN = [
   "11f44188fce9f588892bf2336acd84913ee5d0bc 1 1 3",
   "author Ada Lovelace",

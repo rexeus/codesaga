@@ -22,7 +22,6 @@ const commitWith = (...values: ReadonlyArray<string>): Commit => ({
   changes: [],
 });
 
-/** A git whose `check-mailmap` answers with `text`, or fails when it is undefined; any other command is a defect. */
 const gitAnswering = (text: string | undefined) =>
   Layer.succeed(
     Git,

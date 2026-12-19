@@ -1,4 +1,3 @@
-// Owns publishing the dashboard: writing the HTML file and handing it to a browser.
 import type { Report } from "@codesaga/engine";
 import { renderReportHtml } from "@codesaga/viewer";
 import { Console, Effect, FileSystem, Option, Path } from "effect";
@@ -8,11 +7,6 @@ import { escapeForTerminal } from "../escape.js";
 import { HtmlWriteFailed } from "./html-write-failed.js";
 import { openCommand } from "./open-command.js";
 
-/**
- * Starts the platform's opener and lets it go: codesaga neither waits for it
- * (some launchers run the browser in the foreground) nor kills its process
- * group on exit, which an awaited, still-referenced child would get.
- */
 const openInBrowser = (file: string) =>
   Effect.gen(function* () {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
@@ -24,22 +18,9 @@ const openInBrowser = (file: string) =>
         stderr: "ignore",
       }),
     );
-    // The returned re-ref effect is dropped: the opener stays unreferenced.
     yield* Effect.asVoid(handle.unref);
-  }).pipe(
-    Effect.scoped,
-    // Headless machines have no browser; the printed path is the fallback.
-    Effect.ignore,
-  );
+  }).pipe(Effect.scoped, Effect.ignore);
 
-/**
- * Resolves `file` against `cwd` and checks that it can become the dashboard:
- * not empty, not a directory, an existing file writable, and its directory
- * present and writable. A bad `--out` thus fails before the analysis reads
- * any history. Returns the absolute target.
- *
- * Fails with `HtmlWriteFailed` naming the target and what is wrong with it.
- */
 export const prepareHtmlTarget = (cwd: string, file: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -83,12 +64,6 @@ export const prepareHtmlTarget = (cwd: string, file: string) =>
     return target;
   });
 
-/**
- * Writes the self-contained dashboard for `report` to `target` (an absolute
- * path from `prepareHtmlTarget`), prints the path to stderr so stdout stays
- * free for `--json`, and opens it unless `open` is false. Failing to open is
- * not an error.
- */
 export const writeHtmlReport = (options: {
   readonly report: Report;
   readonly target: string;

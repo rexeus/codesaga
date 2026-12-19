@@ -30,7 +30,6 @@ import {
 
 const DEFAULT_HTML_FILE = "codesaga-report.html";
 
-/** `--detail`, and `--depth`, its hidden alias from before the glossary named the concept. */
 const detailFlag = (name: "detail" | "depth") =>
   Flag.Int(name).pipe(
     Flag.filter(
@@ -110,7 +109,6 @@ export const analyzeCommand = Command.make(
   Effect.fn(function* (flags) {
     const { path, json, cache, compare } = flags;
     const cwd = yield* WorkingDirectory;
-    // Fail on an unwritable --out before the slow analysis, not after it.
     const htmlTarget =
       flags.html || Option.isSome(flags.out)
         ? yield* prepareHtmlTarget(
@@ -118,8 +116,6 @@ export const analyzeCommand = Command.make(
             Option.getOrElse(flags.out, () => DEFAULT_HTML_FILE),
           )
         : undefined;
-    // A path argument both locates the repository and narrows the scope,
-    // so `codesaga analyze ../other-repo` works from anywhere.
     const target = yield* resolveAnalysisTarget(cwd, path);
     const settings = yield* resolveSettings(target.cwd, {
       ...flags,
@@ -140,11 +136,9 @@ export const analyzeCommand = Command.make(
     );
     yield* warnIfShallow(report.repository.shallow);
     yield* warnIfBlameSkipped(report.knowledge.lineOwners);
-    // The dashboard embeds the whole report: --limit bounds only the JSON document.
     if (htmlTarget !== undefined) {
       yield* writeHtmlReport({ report, target: htmlTarget, open: flags.open });
     }
-    // --limit bounds the JSON document; the terminal view picks its own top entries.
     return yield* printResult(
       json ? limitReport(report, settings.limit ?? DEFAULT_LIMIT) : report,
       json,

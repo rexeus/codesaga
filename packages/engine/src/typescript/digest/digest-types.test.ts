@@ -5,7 +5,6 @@ import { oxcParse } from "../../testing/oxc-parser.js";
 import { walk } from "../walk.js";
 import { kindOf } from "./type-nodes.js";
 
-/** One of nearly every type construct, and none of the word the type-safety facts count. */
 const TYPE_FEATURES = [
   "import type { Dep } from './dep.js';",
   "type Keys<T> = keyof T;",
@@ -30,7 +29,6 @@ const TYPE_FEATURES = [
   "export function walkTree(depth: number): number { if (depth > 0) { return walkTree(depth - 1); } return 0; }",
 ].join("\n");
 
-/** The same constructs where the type-safety collector has to count them. */
 const ANY_FEATURES = [
   "type Loose = Record<string, any>;",
   "type Fnany = (...args: any[]) => any;",

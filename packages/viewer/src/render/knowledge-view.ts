@@ -40,7 +40,6 @@ const soloBanner = ({ contributors }: Report): HTMLElement => {
   );
 };
 
-/** Hands the keyboard focus to the control `id` names, or to the card it belonged to when that control is gone. */
 const refocus = (root: HTMLElement, id: string): void => {
   const controls = [...root.querySelectorAll<HTMLElement>("[data-focus]")];
   const target =
@@ -52,7 +51,6 @@ const refocus = (root: HTMLElement, id: string): void => {
   target?.focus();
 };
 
-/** What the reader has opened: the detail the slider is on, the cards and territories with their stats open, and whether every first-cut card is shown. */
 type State = {
   readonly detail: number;
   readonly open: ReadonlySet<string>;
@@ -65,7 +63,6 @@ const CARD_LIMIT = {
   noun: "first-cut territories",
 };
 
-/** The elements of the section that a redraw replaces. */
 type Parts = {
   readonly summary: HTMLElement;
   readonly grid: HTMLElement;
@@ -87,7 +84,6 @@ const cardOf = (
     : territoryCard(view, controls);
 };
 
-/** Redraws the summary, the cards and what sits under them for `state`. */
 const draw = (
   parts: Parts,
   state: State,
@@ -170,14 +166,6 @@ const sectionParts = (): Parts => {
   };
 };
 
-/**
- * The knowledge in non-overlapping territories: a slider over the details the
- * engine computed (starting at the report's detail), a summary of the detail
- * and a card per territory of the first cut, twelve first. A card with
- * territories inside it opens in place, and the slider decides how deep those
- * are open. Redrawing keeps the keyboard focus on the control that was used;
- * no metric is computed here.
- */
 export const renderKnowledge = (report: Report): HTMLElement => {
   const territories = territoryDetails(report.knowledge.territories);
   const parts = sectionParts();

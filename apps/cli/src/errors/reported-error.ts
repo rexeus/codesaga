@@ -1,4 +1,3 @@
-// Owns how a failure ends the process: one terminal-safe line and an exit code.
 import type { AnalyzeError, GithubError } from "@codesaga/engine";
 import { Runtime, Schema } from "effect";
 import { CliError } from "effect/cli";
@@ -22,17 +21,11 @@ import type { NothingMatched } from "./nothing-matched.js";
 import type { PathNotFound } from "./path-not-found.js";
 import type { ShallowClone } from "./shallow-clone.js";
 
-/**
- * A failure that is already worded for the user. Its message is escaped and
- * `[Runtime.errorReported]` is false: the runtime must not print a second
- * report, and `[Runtime.errorExitCode]` becomes the process exit code.
- */
 export class CliReportedError extends Schema.TaggedError<CliReportedError>()(
   "CliReportedError",
   {
     message: Schema.String,
     exitCode: Schema.Int,
-    /** The command printed a complete result to stdout before it failed; the run must keep it there. */
     resultPrinted: Schema.Boolean,
   },
 ) {
@@ -40,7 +33,6 @@ export class CliReportedError extends Schema.TaggedError<CliReportedError>()(
   override readonly [Runtime.errorReported] = false;
 }
 
-/** Every expected failure a command can end with, except a help request. */
 export type KnownFailure =
   | AnalyzeError
   | NothingMatched
@@ -180,17 +172,9 @@ const reported = ({
     resultPrinted,
   });
 
-/**
- * Words an expected failure and assigns its exit code: 2 for usage errors
- * (an invalid `--since` or `--compare`, a path that does not exist, an invalid
- * config file, `check` without gates or in a shallow clone, `--github` without
- * a token or one GitHub rejects, a GitHub `origin` or an `origin` host not named in `GH_HOST`), 3 for no git repository or no git, 4 when
- * `inspect` matched nothing, 5 when a `check` gate failed, 1 for the rest.
- */
 export const toReportedError = (error: KnownFailure): CliReportedError =>
   reported(describe(error));
 
-/** Words a defect, a bug rather than a condition the user can fix, as exit code 1. */
 export const toUnexpectedError = (defect: unknown): CliReportedError =>
   reported({
     message: `unexpected error: ${defect instanceof Error ? defect.message : String(defect)}`,

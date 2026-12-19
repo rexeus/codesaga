@@ -14,15 +14,9 @@ const grace = { name: "Grace", email: "grace@example.com" };
 const DAY = 86_400_000;
 const FIRST_MONDAY = Date.parse("2025-09-01T00:00:00Z");
 
-/** The ISO date of the `week`-th Monday after 2025-09-01, with the author's `time` and UTC `offset`. */
 const mondayAt = (week: number, time: string, offset: string): string =>
   `${new Date(FIRST_MONDAY + week * 7 * DAY).toISOString().slice(0, 10)}T${time}${offset}`;
 
-/**
- * Ada commits on 40 Mondays at 23:30 in Berlin's summer time, six of them with
- * Grace as co-author; three more commits are assisted by agents, one of them
- * with Grace too. Grace commits once at noon UTC.
- */
 const commitNightShifts = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit(

@@ -20,8 +20,6 @@ describe("timeAxisOf labels", () => {
   });
 
   it("opens a mid-month span with its month and drops months that would crowd a label", () => {
-    // 5 Jun to 5 Dec 2025 over 366 px is 2 px a day: a month is 60 to 62 px,
-    // under the 64 px a label needs, so every second month is cut
     const axis = timeAxisOf([utc("2025-06-05"), utc("2025-12-05")], 366);
 
     expect(axis.ticks.map(({ label }) => label)).toStrictEqual([

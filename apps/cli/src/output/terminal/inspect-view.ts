@@ -1,5 +1,3 @@
-// Owns the human view of `inspect`: each argument with its experts, truck factor, badges, TypeScript figures and reasons.
-// Every name and path that came from git or the user passes through terminal-safe escaping.
 import type { InspectResult } from "@codesaga/engine";
 
 import { escapeForTerminal } from "../escape.js";
@@ -107,12 +105,6 @@ const entryLines = (
   ...entry.reasons.map((reason) => `- ${escapeForTerminal(reason)}`),
 ];
 
-/**
- * Renders the terminal view of an `inspect` result: one block per matched
- * argument, in the order given. Unmatched arguments are not part of this
- * view; the caller reports them as diagnostics. The result has no trailing
- * newline.
- */
 export const renderInspect = (result: InspectResult, style: Style): string =>
   [
     style.dim(`${day(result.window.since)} to ${day(result.window.until)}`),

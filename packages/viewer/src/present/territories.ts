@@ -8,62 +8,42 @@ import type { Territory } from "./territory-details.js";
 import { insideOf, territoryKey } from "./territory-tree.js";
 import type { Inside } from "./territory-tree.js";
 
-/** How many first-cut cards are drawn before the reader asks for all. */
 export const TERRITORY_CARDS_SHOWN = 12;
 const EXPERTS_SHOWN = 3;
-/** A territory at or below this truck factor counts as risky. */
 export const LOW_TRUCK_FACTOR = 2;
 
-/** One expert of a territory as a bar segment and a row. */
 export type ExpertView = {
   readonly name: string;
   readonly entity: string;
   readonly active: boolean;
-  /** The share of the territory's files the person is an expert on: `45%`. */
   readonly share: string;
-  /** The segment's weight in the bar. */
   readonly weight: number;
 };
 
-/** A line owner of a territory, as `git blame` attributes the lines at HEAD. */
 type OwnerView = {
   readonly name: string;
   readonly share: string;
   readonly kind: "human" | "agent" | "bot";
 };
 
-/** One territory as a card: where it is, how big, how safe, who knows it, and its badges. */
 export type TerritoryView = {
-  /** The territory as the report has it: its code stats and the territories inside it. */
   readonly node: Territory;
-  /** Identifies the territory in the whole tree, see `territoryKey`. */
   readonly key: string;
-  /** The path above the territory with its trailing slash, dimmed: `packages/`. */
   readonly parent: string;
-  /** The territory's own name: `db/`, or `/ (root)` for the repository root. */
   readonly leaf: string;
-  /** The small territories below `path`, grouped as "other files". */
   readonly other: boolean;
-  /** The scoped file itself, when `analyze` was given a file: a territory of one file, named without a trailing slash. */
   readonly file: boolean;
-  /** The territories it splits into, or null when it does not split. */
   readonly inside: Inside | null;
   readonly files: number;
-  /** When anyone last changed a file of the territory: `5 weeks ago`. */
   readonly changed: string;
-  /** The territory's share of all universe files: `19%`. */
   readonly share: string;
-  /** The share as a fraction of the biggest of its sibling territories, for the solo card's size bar. */
   readonly sizeFraction: number;
   readonly truckFactor: number;
   readonly risk: "crit" | "warn" | "none";
-  /** The three experts on the most files; the bar shows all of the engine's. */
   readonly experts: readonly ExpertView[];
   readonly segments: readonly ExpertView[];
-  /** The bar's weight not held by an expert: files without one, and everything beyond the engine's five. */
   readonly unclaimed: number;
   readonly moreExperts: number;
-  /** The three authors with the most lines; null without `--blame`. Bots and agents own lines too. */
   readonly lineOwners: readonly OwnerView[] | null;
   readonly badges: BadgeRow;
 };
@@ -80,7 +60,6 @@ const parentOf = (
   return { parent: steps.length === 0 ? "" : `${steps.join("/")}/`, leaf };
 };
 
-/** A share of the files as a whole percent, `<1%` rather than `0%` for a few files. */
 const shareOfFiles = (files: number, total: number): string => {
   const share = files / Math.max(1, total);
   return files > 0 && share < 0.005 ? "<1%" : formatPercent(share);
@@ -93,16 +72,9 @@ const riskOf = (truckFactor: number): TerritoryView["risk"] => {
   return truckFactor === LOW_TRUCK_FACTOR ? "warn" : "none";
 };
 
-/**
- * A repository with one contributor in its whole history: every territory has the
- * same one expert, so expertise and its risks say nothing. The knowledge
- * covers the full history, so a window that shows one author does not make
- * a team solo.
- */
 export const isSolo = ({ overview }: Report): boolean =>
   overview.contributors.allTime === 1;
 
-/** The achievements that still mean something when one person did everything. */
 const SOLO_BADGES = new Set([
   "new-territory",
   "in-focus",
@@ -119,11 +91,6 @@ const isFile = (
   { repository }: Report,
 ): boolean => kind === "folder" && files === 1 && path === repository.scope;
 
-/**
- * The cards of `territories` in the engine's order (riskiest first, other
- * files last), sized against the report's files and dated against its day. A
- * solo repository keeps only the badges that do not rest on several people.
- */
 export const territoryViews = (
   territories: ReadonlyArray<Territory>,
   report: Report,

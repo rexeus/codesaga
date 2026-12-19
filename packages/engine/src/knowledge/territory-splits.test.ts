@@ -9,7 +9,6 @@ import { territoriesAtDetail } from "./territories.js";
 import type { PartitionTerritory } from "./territory-partition.js";
 
 describe("partitionTerritories splits of a dominant territory", () => {
-  // 40 files: the package holds all of them, more than 40%, and so does src with 32
   const single = [
     ...filesIn("src/core", 20),
     ...filesIn("src/util", 12),
@@ -61,7 +60,6 @@ describe("partitionTerritories splits of a dominant territory", () => {
 
 describe("partitionTerritories dominant and later splits together", () => {
   it("opens a dominant territory at detail 1 even where a split by experts opens later", () => {
-    // p holds 40 of 60 files; its folders have different experts, and so do q's, which holds 20
     const { territories, maxDetail } = partition(
       [
         ...filesIn("p/a", 20),
@@ -86,7 +84,6 @@ describe("partitionTerritories dominant and later splits together", () => {
 });
 
 describe("partitionTerritories splits that are not dominant", () => {
-  // 100 files: p holds 35, above the bound of 30 files but at most 40%; q and r have no folders
   const paths = [
     ...filesIn("p/src", 20),
     ...filesIn("p/test", 15),
@@ -126,7 +123,6 @@ describe("partitionTerritories splits that are not dominant", () => {
 });
 
 describe("partitionTerritories order of splits", () => {
-  // z holds 80 of 120 files without folders; p holds 40 and splits by size; q holds 24 and splits by experts
   const filler = filesIn("z", 56);
   const paths = [
     ...filesIn("p/a", 20),
@@ -223,7 +219,6 @@ describe("partitionTerritories value of splits", () => {
 
 describe("partitionTerritories details of splits", () => {
   it("spreads the splits evenly over the details in order and stops at detail 6", () => {
-    // seven packages of 10 files, each with two folders of different experts and equal value: opened by path
     const names = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"];
     const { territories, maxDetail } = partition(
       names.flatMap((name) => [

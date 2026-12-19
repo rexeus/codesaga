@@ -10,12 +10,6 @@ type Classes = NonNullable<
 const cells = (...values: readonly string[]): HTMLElement[] =>
   values.map((value) => h("span", "num", value));
 
-/**
- * What the commits of each class (human, human with an AI agent, AI agent,
- * bot) added to and removed from the escape hatches, as a small table. Never
- * per person, and the agent figures are lower bounds. Null when no class
- * changed any TypeScript.
- */
 export const automationCard = (classes: Classes): HTMLElement | null => {
   const view = automationView(classes);
   if (view === null) {

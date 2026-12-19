@@ -38,7 +38,6 @@ describe("trendLine", () => {
   it("divides the escape sites by the lines of each month, per 1,000", () => {
     const line = trendLine(trends, "escapes");
 
-    // 12 sites in 210 lines, and 7 in 420 at the end
     expect(line.values[0]).toBeCloseTo((12 * 1000) / 210, 6);
     expect(line.values.at(-1)).toBeCloseTo(7000 / 420, 6);
     expect(line.months).toEqual(trends.months);
@@ -58,7 +57,6 @@ describe("trendLine", () => {
   it("gives the share of complex functions as a percent", () => {
     const [first] = trendLine(trends, "complex").details;
 
-    // 1 of 14 functions
     expect(first?.figure).toBe("7.1%");
     expect(first?.detail).toBe("1 of 14 functions");
   });
@@ -110,7 +108,6 @@ describe("trendLine counts and gaps", () => {
       rate.label(0.2, 1),
       rate.label(0.05, 2),
     ]).toEqual(["20", "0.2", "0.05"]);
-    // a maximum below 1 must not print 0% / 1% / 1%
     expect([
       percent.label(0, 1),
       percent.label(0.5, 1),

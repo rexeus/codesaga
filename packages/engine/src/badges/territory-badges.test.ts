@@ -14,7 +14,6 @@ const now = DateTime.makeUnsafe("2026-07-01T00:00:00Z");
 const kindsOf = (overrides: Partial<TerritoryBadgeInput>) =>
   territoryBadges(quietTerritory(overrides), now).map(({ kind }) => kind);
 
-/** A first commit by a newcomer that touched `path`, `days` ago. */
 const firstCommit = (days: number, path = "packages/a/src/f0.ts") => ({
   time: daysAgo(days),
   paths: [path],
@@ -28,16 +27,13 @@ const withTests = (tests: number) =>
 const evidenceOf = (experts: TerritoryBadgeInput["experts"]) =>
   territoryBadges(quietTerritory({ experts }), now)[0]?.evidence;
 
-/** An active main expert who first committed to the territory `days` ago. */
 const recentMain = (days: number) => expert({ firstTime: daysAgo(days) });
 
-/** An expert who left more than 183 days ago, the previous main expert. */
 const dormantPredecessor = expert({
   firstTime: daysAgo(1500),
   lastTime: daysAgo(400),
 });
 
-/** Each badge is present at its threshold and absent just below it. */
 const cases: ReadonlyArray<
   readonly [string, Partial<TerritoryBadgeInput>, Partial<TerritoryBadgeInput>]
 > = [
@@ -114,7 +110,6 @@ describe("territoryBadges", () => {
     const longGone = { ...dormantPredecessor, lastTime: daysAgo(184) };
     const stillHere = { ...dormantPredecessor, lastTime: daysAgo(183) };
 
-    // the main expert has been around for years, or nobody left, or the main expert left
     expect(
       kindsOf({ experts: [recentMain(500), dormantPredecessor] }),
     ).not.toContain("handover");

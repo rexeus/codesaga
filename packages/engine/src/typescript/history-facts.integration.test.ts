@@ -12,7 +12,6 @@ import type { TempRepository } from "../testing/temp-repository.js";
 
 const SAME = "export const a = 1;\n";
 
-/** Three distinct parsable blobs: a.ts and b.ts share one, a.ts is edited, bad.ts has a syntax error. */
 const commitHistory = (repo: TempRepository) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -37,7 +36,6 @@ const commitHistory = (repo: TempRepository) =>
 const cacheFile = (repo: TempRepository) =>
   `${repo.directory}/.git/codesaga/syntax-v1.json`;
 
-/** One run: the parser it used and the blobs git was asked for. */
 const run = (
   repo: TempRepository,
   options?: Parameters<typeof gatherOf>[1],

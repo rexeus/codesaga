@@ -1,6 +1,3 @@
-// Owns the module facts of one file: which module system its syntax uses and what it imports and re-exports.
-// Read from the syntax tree, so `require` and `module.exports` count where the parser's module record has no entry for them.
-
 import type { Node } from "@oxc-project/types";
 
 import { identifierName, staticString } from "../node-guards.js";
@@ -10,34 +7,14 @@ import type { NodeHandlers, NodeOfType } from "../walk.js";
 import { shadowing } from "./shadowing.js";
 import type { Shadowing } from "./shadowing.js";
 
-/** How a file reaches another module. */
-type ModuleRequestKind =
-  /** `import ... from "x"` and `import "x"`. */
-  | "import"
-  /** `export ... from "x"`: a re-export. */
-  | "export"
-  /** `import("x")` with a string literal, and `import("x").T` in a type. */
-  | "dynamic"
-  /** `require("x")` with a string literal, and `import x = require("x")`. */
-  | "require";
+type ModuleRequestKind = "import" | "export" | "dynamic" | "require";
 
-/** A module a file names by a literal specifier. */
 type ModuleRequest = {
   readonly specifier: string;
   readonly kind: ModuleRequestKind;
-  /** The request only brings types: `import type`, or every binding marked `type`. */
   readonly isType: boolean;
 };
 
-/**
- * Module facts of one file. `esm` counts its `import` and `export`
- * declarations and `import.meta` uses, `commonjs` its `require` calls,
- * `module.exports` and `exports.x` assignments, `import x = require()` and
- * `export =`; both add up over files. `imports` counts the import
- * declarations that bind something, `typeImports` those that bind only types.
- * `requests` lists each distinct request once; `dynamicUnresolvable` counts
- * the `import()` and `require()` calls whose argument is not a constant text.
- */
 export type ModuleFacts = {
   readonly esm: number;
   readonly commonjs: number;
@@ -47,7 +24,6 @@ export type ModuleFacts = {
   readonly requests: ReadonlyArray<ModuleRequest>;
 };
 
-/** Whether the node is `exports`, `module.exports` or a member of either, with those names not bound by the file. */
 const isExportsRoot = (node: Node, isBound: Shadowing["isBound"]): boolean => {
   if (node.type === "Identifier") {
     return node.name === "exports" && !isBound("exports");
@@ -73,7 +49,6 @@ const isTypeOnlyImport = ({ importKind, specifiers }: Declaration): boolean =>
   (specifiers.length > 0 &&
     specifiers.every((specifier) => isTypeOnlySpecifier(specifier)));
 
-/** The counts and requests while a file is read. */
 type Tally = {
   esm: number;
   commonjs: number;
@@ -106,7 +81,6 @@ const record = (
   }
 };
 
-/** `import` and `export` declarations, `import.meta` and `import()`. */
 const esmHandlers = (tally: Tally): NodeHandlers => ({
   ImportDeclaration: (node) => {
     const isType = isTypeOnlyImport(node);
@@ -142,7 +116,6 @@ const esmHandlers = (tally: Tally): NodeHandlers => ({
   },
 });
 
-/** `require`, `module.exports`, `exports.x`, `import x = require()` and `export =`. */
 const commonjsHandlers = (
   tally: Tally,
   isBound: Shadowing["isBound"],
@@ -177,7 +150,6 @@ const commonjsHandlers = (
   },
 });
 
-/** Counts module facts over one walk. */
 export const moduleCollector = (): FactsCollector<ModuleFacts> => {
   const tally: Tally = {
     esm: 0,

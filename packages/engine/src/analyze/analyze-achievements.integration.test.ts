@@ -13,12 +13,6 @@ const setNow = TestClock.setTime(Date.parse("2026-03-10T00:00:00Z"));
 const lines = (prefix: string, count: number): string =>
   Array.from({ length: count }, (_, index) => `${prefix}${index}\n`).join("");
 
-/**
- * 31 commits from 2026-01-01 to 2026-01-31, one a day:
- *  1  five languages and a 1,100-line `src/big.ts`, three test files
- *  2  deletes `src/big.ts`, 1,100 lines
- *  3+ a note each day, so a commit on each of the 31 days
- */
 const commitHistory = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit("2026-01-01T09:00:00Z", {
@@ -122,7 +116,6 @@ layer(analyzeServices)("analyze achievements shallow", (it) => {
         );
 
         assert.isTrue(repository.shallow);
-        // the files at HEAD still show five languages and tests; no day can be told
         assert.deepStrictEqual(reachedOf(achievements), [
           ["polyglot", null],
           ["test-culture", null],

@@ -9,13 +9,11 @@ import { languageShares } from "./languages.js";
 import type { LanguageShare } from "./languages.js";
 import { initialsOf, personEntities } from "./people.js";
 
-/** A short history drawn as a sparkline; the last `recent` values are emphasised. */
 export type Trend = {
   readonly values: readonly number[];
   readonly recent: number;
 };
 
-/** What a key-figure card shows under its figure. */
 export type Foot =
   | {
       readonly kind: "delta";
@@ -39,7 +37,6 @@ export type Foot =
       readonly solo: boolean;
     };
 
-/** One headline card: a label, the figure with its unit, a history and a foot. */
 export type KeyFigure = {
   readonly label: string;
   readonly value: string;
@@ -68,7 +65,6 @@ const direction = (change: number): "up" | "down" | "flat" => {
 const sum = (values: readonly number[]): number =>
   values.reduce((total, value) => total + value, 0);
 
-/** A relative change, or the count itself when the previous period had nothing to relate to. */
 const comparisonDelta = ({ delta }: Comparison): Foot => ({
   kind: "delta",
   text:
@@ -98,7 +94,6 @@ const recentDelta = (weeks: Weeks): Foot | null => {
   };
 };
 
-/** Whole commits per week from ten on, one decimal below: "about 280", "about 4.5". */
 const perWeek = (commits: number, weeks: Weeks): Foot => {
   const pace = commits / Math.max(1, weeks.length);
   const rounded = pace >= TENS ? Math.round(pace) : Math.round(pace * 10) / 10;
@@ -123,7 +118,6 @@ const commitsFigure = ({
     perWeek(overview.commits, activity.weeks),
 });
 
-/** The only author of a solo repository, with how often they committed over the repository's life. */
 const soloFoot = ({ contributors, repository, generatedAt }: Report): Foot => {
   const [author] = contributors;
   if (author === undefined || repository.firstCommitAt === null) {
@@ -166,11 +160,6 @@ const contributorsFigure = (report: Report): KeyFigure => {
   };
 };
 
-/**
- * The running net lines of the window, week by week. A sparkline is scaled to
- * its own range, so the shape is the growth of the code however many lines it
- * started with. Null for fewer than two weeks.
- */
 const locTrend = ({ activity }: Report): Trend | null => {
   if (activity.weeks.length < 2) {
     return null;
@@ -211,11 +200,6 @@ const truckFigure = ({ knowledge, overview }: Report): KeyFigure => {
   };
 };
 
-/**
- * The four cards under the header: commits, active contributors, lines of
- * code and the truck factor. Every figure comes from one report field, so
- * each can be checked against the embedded JSON.
- */
 export const keyFigures = (report: Report): KeyFigure[] => [
   commitsFigure(report),
   contributorsFigure(report),

@@ -45,7 +45,6 @@ const commit: Commit = {
 const cache: HistoryCache = {
   head: commit.sha,
   fingerprint: "fingerprint",
-  // Git prints a date it cannot read as nothing, which the parser reads as NaN.
   commits: [
     commit,
     {

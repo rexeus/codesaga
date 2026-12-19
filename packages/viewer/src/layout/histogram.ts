@@ -9,36 +9,23 @@ import { countScale, countTicks } from "./time-axis.js";
 const BAR_MAX_WIDTH = 54;
 const Y_TICKS = 3;
 
-/** A bucket as a bar with the figures its marks and tooltip need. */
 type HistogramBar = {
   readonly bar: Bar;
   readonly label: string;
   readonly files: number;
-  /** The bucket that holds the middle file. */
   readonly median: boolean;
-  /** The buckets whose count is printed above the bar: the tallest and the median. */
   readonly annotated: boolean;
-  /** The bar's centre in plot pixels, where its count is printed. */
   readonly x: number;
 };
 
-/** A histogram's marks in plot pixels. */
 export type HistogramLayout = {
   readonly plot: Size;
   readonly bars: readonly HistogramBar[];
   readonly zones: readonly Zone[];
-  /** The count axis. */
   readonly ticks: readonly Tick[];
-  /** The bucket labels, centred under their bars. */
   readonly labelTicks: readonly Tick[];
 };
 
-/**
- * Lays the buckets out left to right in equal zones across a chart of `size`,
- * each a thin bar up from the baseline against one count scale. The median
- * bucket and the tallest are marked for annotation, or every non-empty one
- * with `annotateAll`.
- */
 export const layoutHistogram = (
   bins: readonly HistogramBin[],
   size: Size,

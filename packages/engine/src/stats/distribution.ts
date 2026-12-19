@@ -1,12 +1,7 @@
-// Owns summarizing numbers by counting how often each value occurs.
-// Line lengths and file sizes repeat a lot, so a tally merges across files and territories without keeping every value.
-
 import { sum } from "./measures.js";
 
-/** How many times each value occurs. */
 export type Tally = ReadonlyMap<number, number>;
 
-/** The tally of `values`. */
 export const tallyOf = (values: Iterable<number>): Tally => {
   const counts = new Map<number, number>();
   for (const value of values) {
@@ -15,11 +10,6 @@ export const tallyOf = (values: Iterable<number>): Tally => {
   return counts;
 };
 
-/**
- * The tally that adds up `tallies` of non-negative integers, such as line
- * lengths. Adding into a dense array first is much cheaper than merging maps,
- * and a territory merges every file it holds.
- */
 export const mergeIntegerTallies = (tallies: ReadonlyArray<Tally>): Tally => {
   let largest = 0;
   for (const tally of tallies) {
@@ -43,11 +33,6 @@ export const mergeIntegerTallies = (tallies: ReadonlyArray<Tally>): Tally => {
   return merged;
 };
 
-/**
- * The `ps` quantiles (each 0 to 1) of the tallied values, interpolating
- * linearly between the two closest ranks, so the median of an even count is
- * the mean of the two middle values. All 0 for an empty tally.
- */
 export const percentiles = (
   tally: Tally,
   ps: ReadonlyArray<number>,
@@ -60,7 +45,6 @@ export const percentiles = (
     rankStarts[index] = seen;
     seen += tally.get(value) ?? 0;
   }
-  /** The value at `rank` (0 is the smallest): the last value whose first rank is not above it. */
   const valueAtRank = (rank: number): number => {
     let low = 0;
     let high = values.length - 1;
@@ -86,6 +70,5 @@ export const percentiles = (
   });
 };
 
-/** The `p` quantile of the tallied values; see `percentiles`. */
 export const percentile = (tally: Tally, p: number): number =>
   percentiles(tally, [p])[0] ?? 0;

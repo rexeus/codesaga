@@ -25,13 +25,11 @@ const mergedPullRequest = {
   reviews: { totalCount: 0, nodes: [] },
 };
 
-// Knowledge directories need three files; the third adds two lines to the team project's six.
 const makeBlameProject = Effect.map(makeTeamProject, (repo) => {
   repo.commit(1, { "src/c.ts": "c1\nc2\n" });
   return repo;
 });
 
-// Real clock: the commits are dated relative to now.
 describe("codesaga mcp blame", () => {
   it.live("adds line owners to analyze and inspect only when asked", () =>
     Effect.gen(function* () {

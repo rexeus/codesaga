@@ -15,7 +15,6 @@ describe("languageShares", () => {
       language("SQL", 1),
     ]);
 
-    // a third each is 33.3 and the leftover tenth goes to the first
     expect(shares.map(({ percent }) => percent)).toEqual([33.4, 33.3, 33.3]);
   });
 
@@ -27,7 +26,6 @@ describe("languageShares", () => {
     );
 
     expect(shares).toHaveLength(8);
-    // L7 has 3 lines and L8 has 2
     expect(shares[7]).toMatchObject({ name: "Other", files: 2, loc: 5 });
     expect(shares[7]?.entity).toBe("slot-other");
     expect(tenthsTotal(shares.map(({ percent }) => percent))).toBe(1000);

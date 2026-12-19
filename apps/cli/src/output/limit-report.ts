@@ -1,11 +1,9 @@
 import type { Report } from "@codesaga/engine";
 
-/** The contributors and knowledge directories `analyze` reports in JSON when nothing sets a limit. */
 export const DEFAULT_LIMIT = 25;
 
 type Territory = Report["knowledge"]["territories"]["territories"][number];
 
-/** The first `limit` territories, and below each the first `limit` of its own, recursively. */
 const limitTerritories = (
   territories: ReadonlyArray<Territory>,
   limit: number,
@@ -27,7 +25,6 @@ const limitFunctions = (part: FunctionsPart, limit: number): FunctionsPart => ({
   top: part.top.slice(0, limit),
 });
 
-/** The lists of the TypeScript deep dive cut to the first `limit`: the `tsconfig` postures (`totalConfigs` keeps their count), the hardest functions, the hotspot files and the focused test files. */
 const limitTypeScript = (
   typescript: TypeScriptDeepDive,
   limit: number,
@@ -67,7 +64,6 @@ const limitTypeScript = (
   };
 };
 
-/** The import map's territories, edges, edges toward less stable territories and groups of territories that import each other cut to the first `limit`; `totalTerritories`, `totalEdges`, `totalTowardLessStable` and `totalMutualImports` keep their counts. */
 const limitImports = (
   typescript: TypeScriptDeepDive,
   limit: number,
@@ -107,18 +103,6 @@ const limitDeepDives = (
         ),
       };
 
-/**
- * Applies `--limit` to a report: `contributors` is cut to its first `limit`
- * entries and so are the knowledge `directories`, the first-cut `territories` and
- * the territories inside each one (already ordered by risk; `totalTerritories`
- * keeps the full count of each list), `0`
- * keeps everything, and `totals` still describes the untruncated size.
- * The pull request authors and reviewers are cut the same way, with their
- * sizes in `pullRequests.totals`, and so are the lists of the TypeScript deep
- * dive: the `tsconfig` postures, with their number in `strictness.totalConfigs`,
- * the hardest functions, the hotspot files and the focused test files. Time
- * series are never cut.
- */
 export const limitReport = (report: Report, limit: number): Report =>
   limit === 0
     ? report

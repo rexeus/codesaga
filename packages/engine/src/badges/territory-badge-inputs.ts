@@ -1,7 +1,3 @@
-// Owns gathering what the territory badge rules read, from the knowledge model and the commits.
-// One pass over the commits for the facts of every territory, one for the history facts all of them share.
-// Cost: every change of every commit once, a lookup per territory that holds the file, plus one lookup per universe file and expert.
-
 import type { DateTime } from "effect";
 
 import { isContributorCommit } from "../automation/classify.js";
@@ -21,24 +17,14 @@ import { TERRITORY_BADGE_THRESHOLDS } from "./territory-badge-thresholds.js";
 
 const { inFocusDays } = TERRITORY_BADGE_THRESHOLDS;
 
-/** What every territory shares: the commits, the time they are judged at and when files and people started. */
 export type TerritoryHistory = {
   readonly commits: ReadonlyArray<ClassifiedCommit>;
-  /** The `Clock` time that "the last 90 days" is measured back from. */
   readonly now: DateTime.Utc;
-  /** The time of each path's first commit in the life of the path. */
   readonly fileFirstCommits: ReadonlyMap<string, number>;
-  /** The time of the repository's first commit; undefined in a shallow clone, which does not show it. */
   readonly startTime: number | undefined;
-  /** The first commit of every contributor who arrived after the repository started, with the paths it changed. */
   readonly firstCommits: TerritoryBadgeInput["firstCommits"];
 };
 
-/**
- * The first commits of files and of people, from commits newest first. A
- * shallow clone knows neither when the repository started nor who arrived
- * after it, so it has no start time and no first commits.
- */
 export const territoryHistoryOf = (
   commits: ReadonlyArray<ClassifiedCommit>,
   now: DateTime.Utc,
@@ -87,11 +73,9 @@ export const territoryHistoryOf = (
 type TerritoryFacts = {
   lastChangeTime: number | undefined;
   recentCommits: number;
-  /** When each person first committed to a file of the territory. */
   readonly personFirst: Map<string, number>;
 };
 
-/** Every territory of the tree: the last change, the recent commits and when each person arrived. */
 const territoryFactsOf = (
   tree: ReadonlyArray<TerritoryWithFiles>,
   { commits, now }: TerritoryHistory,
@@ -139,7 +123,6 @@ const territoryFactsOf = (
   return facts;
 };
 
-/** Every expert of the territory with the files they know, most files first, as the rules read them. */
 const expertsOf = (
   territory: TerritoryWithFiles,
   model: KnowledgeModel,
@@ -172,13 +155,6 @@ const expertsOf = (
     }));
 };
 
-/**
- * The badge input of every territory of the tree, found by the territory itself.
- * `repositoryStats` are the whole universe's, which the code badges compare with.
- * The territory in focus is chosen among its named siblings, the territories with
- * the same parent, or the first cut: the commits of an `other` territory add up
- * many small ones and do not compete.
- */
 export const territoryBadgeInputs = (
   tree: ReadonlyArray<MeasuredTerritory>,
   history: TerritoryHistory,
@@ -227,11 +203,6 @@ export const territoryBadgeInputs = (
   return inputs;
 };
 
-/**
- * A territory as the contributor badges and the stories read it: its files, the
- * emails of its active experts, how many files have none and when it last
- * changed, as `territoryBadgeInputs` found it.
- */
 export const storyTerritoryOf = (
   territory: TerritoryWithFiles,
   model: KnowledgeModel,

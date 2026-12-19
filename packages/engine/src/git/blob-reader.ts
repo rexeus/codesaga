@@ -1,5 +1,3 @@
-// Owns reading blobs by id: the ids go to one `git cat-file --batch` process
-// and each blob comes back decoded as UTF-8, or as the reason it was skipped.
 import { Effect, Stream } from "effect";
 
 import { FrameParser } from "./blob-frames.js";
@@ -8,24 +6,16 @@ import { GitCommandFailed } from "./git-errors.js";
 import type { GitError } from "./git-errors.js";
 import { Git } from "./git.js";
 
-/** A blob to read: its full id and, when known, the mode its path had. */
 export type BlobRef = {
   readonly oid: string;
-  /** As git prints it; `120000` (symlink) and `160000` (submodule) are never read. */
   readonly mode?: string;
 };
 
-/** Why a blob has no text. */
 export type SkipReason =
-  /** Not valid UTF-8. */
   | "binary"
-  /** The mode says the entry is a symlink. */
   | "symlink"
-  /** The mode says the entry is a submodule. */
   | "submodule"
-  /** Larger than `maxBytes`, or a text too long to decode; never decoded. */
   | "too-large"
-  /** git has no such blob, as in a partial clone, or the id is not a full hex id. */
   | "unreadable";
 
 export type BlobRead =
@@ -38,10 +28,6 @@ const SKIPPED_BY_MODE = new Map<string, SkipReason>([
 ]);
 const FULL_ID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u;
 
-/**
- * Why `readBlobs` would not read the blob, or undefined when it would: an id
- * that is not a full hex id, or a mode that marks a symlink or a submodule.
- */
 export const skipBeforeReading = ({
   oid,
   mode,
@@ -59,7 +45,6 @@ const skipped = (oid: string, reason: SkipReason): BlobRead => ({
 
 const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
-/** Invalid UTF-8 is a `TypeError`; a text beyond the engine's string length is a `RangeError`, which says nothing of binary content. */
 const decode = (oid: string, content: Uint8Array): BlobRead => {
   try {
     return { oid, text: decoder.decode(content) };
@@ -91,19 +76,9 @@ const readOf = (frame: Frame): Effect.Effect<BlobRead, GitError> => {
 };
 
 export type ReadOptions = {
-  /** Blobs larger than this many bytes are skipped as `too-large` before they are decoded or kept. */
   readonly maxBytes?: number;
 };
 
-/**
- * Reads the blobs through one `cat-file --batch` process and emits one result
- * per requested blob, in no promised order: first those skipped by mode or by
- * an id that is not a full hex id, then the rest as git answers. A blob that is
- * not valid UTF-8 is skipped as `binary`; a byte-order mark stays in the text.
- *
- * Fails with a `GitCommandFailed` when git prints something other than frames.
- * Git must run in the repository that holds the blobs.
- */
 export const readBlobs = (
   blobs: ReadonlyArray<BlobRef>,
   options: ReadOptions = {},

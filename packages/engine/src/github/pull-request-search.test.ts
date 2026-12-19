@@ -57,7 +57,6 @@ describe("searchPullRequests requests", () => {
         const replies = [
           searchPage(numbers(1, 3), "page-2"),
           searchPage(numbers(4, 5)),
-          // the closed search repeats 5 and adds 6
           searchPage([node(5), node(6)]),
         ];
         const { requests, run } = search(
@@ -155,7 +154,6 @@ describe("searchPullRequests cap", () => {
 
       assert.strictEqual(pulls.length, 1000);
       assert.isTrue(truncated);
-      // ten pages of the first search; the second search is never started
       assert.strictEqual(requests.length, 10);
     }),
   );
@@ -194,7 +192,6 @@ describe("searchPullRequests truncation", () => {
     "marks the result truncated when a search matched more than it returned",
     () =>
       Effect.gen(function* () {
-        // GitHub matched 1,500 but returns at most 1,000: the last page ends the search early
         const { pulls, truncated } = yield* search(() =>
           searchPage(numbers(1, 3), null, 1500),
         ).run;
@@ -220,7 +217,6 @@ describe("searchPullRequests truncation", () => {
     "marks the merged result truncated when two complete searches together exceed the cap",
     () =>
       Effect.gen(function* () {
-        // the created search returns 600 of 600, the closed one 500 other pull requests of 500: 1,100 in all
         const replies = [
           ...pages(1, 600).map((nodes, page, all) =>
             searchPage(nodes, page < all.length - 1 ? "more" : null, 600),

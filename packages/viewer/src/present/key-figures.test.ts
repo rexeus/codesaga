@@ -96,7 +96,6 @@ describe("keyFigures", () => {
   });
 });
 
-/** Two weeks of padding, then 12 weeks of `before` commits and 12 of `recent`. */
 const twoPeriods = (before: number, recent: number): number[] => [
   0,
   0,
@@ -179,7 +178,6 @@ describe("the commits figure with a comparison", () => {
 
 describe("the lines of code trend", () => {
   it("accumulates the net lines of every week", () => {
-    // every week adds 10 and deletes 4
     expect(
       figureOf("Lines of code", withWeeks([1, 1, 1])).trend?.values,
     ).toEqual([6, 12, 18]);

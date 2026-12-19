@@ -1,5 +1,3 @@
-// Owns the pull request block of the `analyze` view: what was opened and merged, how long it took, who reviewed.
-// Every login that came from GitHub passes through terminal-safe escaping.
 import type { Report } from "@codesaga/engine";
 
 import { count, duration, plural } from "./format.js";
@@ -52,7 +50,6 @@ const reviewersLine = ({ reviewers }: PullRequests): ReadonlyArray<string> =>
           .join(SEPARATOR)}`,
       ];
 
-/** The "Pull requests" section of a report that has one: counts, median times and the most active reviewers. */
 export const pullRequestLines = (
   pullRequests: PullRequests,
   style: Style,

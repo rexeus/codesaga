@@ -15,7 +15,6 @@ import { searchPage, stubGithub } from "../testing/stub-github.js";
 import { makeTempRepository } from "../testing/temp-repository.js";
 import { analyzeWithGithub } from "./analyze-github.js";
 
-// A 30 day window starts 2026-02-08T00:00Z.
 const setNow = TestClock.setTime(Date.parse("2026-03-10T00:00:00Z"));
 const env = (variables: Record<string, string>) =>
   Effect.provideService(
@@ -65,7 +64,6 @@ const created = [
     },
   }),
 ];
-// Opened before the window, merged 20 days later, inside it.
 const closed = [
   pull({
     number: 3,
@@ -117,9 +115,7 @@ layer(analyzeServices)("analyzeWithGithub", (it) => {
         opened: 2,
         merged: 2,
         closedUnmerged: 0,
-        // (12 h + 480 h) / 2
         medianHoursToMerge: 246,
-        // 2 h and 6 h
         medianHoursToFirstReview: 4,
         months: [
           { month: "2026-02", opened: 1, merged: 2 },

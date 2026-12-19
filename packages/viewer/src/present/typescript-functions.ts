@@ -21,10 +21,6 @@ const namedFunction = ({ path, line, name }: Entry, note: string) => ({
     : `${note}, ${name}`,
 });
 
-/**
- * The functions of the production code by cognitive complexity, as the
- * histogram card draws them. The hardest function is named under the facts.
- */
 export const complexityHistogram = ({
   production,
 }: Functions): HistogramView => {
@@ -48,7 +44,6 @@ export const complexityHistogram = ({
   };
 };
 
-/** Production functions by length in non-blank lines, with the shapes that are easy to count. */
 export const lengthHistogram = ({ production }: Functions): HistogramView => ({
   title: "Function length",
   subtitle: `${formatNoun(production.functions, "function")} of production code, by non-blank lines`,
@@ -71,21 +66,16 @@ export const lengthHistogram = ({ production }: Functions): HistogramView => ({
   annotateAll: true,
 });
 
-/** A function of the top list. */
 export type TopFunctionRow = {
-  /** The function's name; `(anonymous)` for a callback. */
   readonly name: string;
   readonly anonymous: boolean;
-  /** `src/OpenAiLanguageModel.ts:829`; `path` holds the whole path for the tooltip. */
   readonly place: string;
   readonly path: string;
   readonly complexity: string;
   readonly lines: string;
-  /** The complexity over the hardest one's, 0 to 1. */
   readonly fraction: number;
 };
 
-/** The hardest functions of the production code, each sized against the hardest. */
 export const topFunctionRows = ({
   production,
 }: Functions): TopFunctionRow[] => {
@@ -101,7 +91,6 @@ export const topFunctionRows = ({
   }));
 };
 
-/** What the tests' functions look like, in one line; null when the repository has none. */
 export const testFunctionsLine = ({ tests }: Functions): string | null => {
   if (tests.functions === 0) {
     return null;
@@ -114,9 +103,7 @@ type ComplexityAndChange = NonNullable<
   TypeScriptDeepDive["complexityAndChange"]
 >;
 
-/** The files where hard functions and many revisions meet. */
 export type ChangeView = {
-  /** `32 of 1,093 files hold a function scoring 15 or more; 24% of the revisions landed in them.` */
   readonly summary: string;
   readonly shallow: boolean;
   readonly hotspots: readonly {
@@ -124,12 +111,10 @@ export type ChangeView = {
     readonly path: string;
     readonly complexity: string;
     readonly revisions: string;
-    /** The revisions over the most revised hotspot's, 0 to 1. */
     readonly fraction: number;
   }[];
 };
 
-/** The hotspots with the sentence that frames them. */
 export const changeView = ({
   files,
   complexFiles,

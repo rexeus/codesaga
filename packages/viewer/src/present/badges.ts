@@ -6,19 +6,12 @@ type TerritoryBadge =
   Report["knowledge"]["territories"]["territories"][number]["badges"][number];
 type ContributorBadge = Report["contributors"][number]["badges"][number];
 
-/**
- * How a badge is tinted. A badge wears the color of its category, except the
- * four territory badges that name a risk, which keep a warning color: `crit`
- * for orphaned knowledge, `warn` for an island, for fading knowledge and for a
- * territory in a cycle. A person's badge never wears a warning color.
- */
 type Tone =
   | TerritoryBadge["category"]
   | ContributorBadge["category"]
   | "crit"
   | "warn";
 
-/** A badge ready to draw: its glyph and tint, its label, and the rule and numbers behind it for a tooltip. */
 export type BadgeChip = {
   readonly icon: IconName;
   readonly tone: Tone;
@@ -26,16 +19,12 @@ export type BadgeChip = {
   readonly evidence: string;
 };
 
-/** The badges of one card: the first few, and what the rest add up to. */
 export type BadgeRow = {
   readonly chips: readonly BadgeChip[];
-  /** The badges that did not fit, as a "+n" chip whose tooltip names them; null when all fit. */
   readonly more: { readonly count: number; readonly labels: string } | null;
-  /** Every badge, for the places that have room to spell each one out. */
   readonly all: readonly BadgeChip[];
 };
 
-/** At most this many badges are drawn on a card. */
 const MAX_BADGES = 3;
 
 const TERRITORY_ICONS: Record<TerritoryBadge["kind"], IconName> = {
@@ -107,10 +96,6 @@ const rowOf = (chips: readonly BadgeChip[]): BadgeRow => {
   };
 };
 
-/**
- * The first three badges of a territory, in the order the engine ranked them
- * (most important first), and a count of the others.
- */
 export const territoryBadges = (badges: readonly TerritoryBadge[]): BadgeRow =>
   rowOf(
     badges.map(({ kind, category, label, evidence }) => ({
@@ -121,7 +106,6 @@ export const territoryBadges = (badges: readonly TerritoryBadge[]): BadgeRow =>
     })),
   );
 
-/** The first three badges of a contributor, in the order the engine ranked them, and a count of the others. */
 export const contributorBadges = (
   badges: readonly ContributorBadge[],
 ): BadgeRow =>

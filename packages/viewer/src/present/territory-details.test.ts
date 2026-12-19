@@ -43,7 +43,6 @@ const splitting = (
     territories,
   });
 
-/** `a` splits at detail 2 into `a/x`, `a/y` and other files, and `a/y` splits at detail 3; `b` stays whole. */
 const tree = (limited = false): Tree => ({
   detail: 2,
   recommendedDetail: 2,

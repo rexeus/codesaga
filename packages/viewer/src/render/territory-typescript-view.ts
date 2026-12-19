@@ -63,11 +63,6 @@ const imports = ({
       : []),
   );
 
-/**
- * The TypeScript lines of a territory's stats panel: the size of its code and
- * its escape hatches per 1,000 lines against the repository's, the compiler
- * posture, module system and hard functions, and how it is imported. Facts only.
- */
 export const typescriptItem = (view: TerritoryTypeScriptView): HTMLElement => {
   const element = item(
     "file-code",

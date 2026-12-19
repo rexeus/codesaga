@@ -1,7 +1,3 @@
-// Owns the constants that decide when a territory earns a badge, reported as `thresholds.badges`.
-// One place, so a rule changes without touching the rules that read the territory.
-
-/** The rules behind the territory badges, for the report's `thresholds.badges`. */
 export const TERRITORY_BADGE_THRESHOLDS = {
   sharedActiveExperts: 4,
   sharedTruckFactor: 4,

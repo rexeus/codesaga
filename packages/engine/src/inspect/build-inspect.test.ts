@@ -11,7 +11,6 @@ import { buildInspectResult } from "./build-inspect.js";
 const ada = { name: "Ada", email: "ada@example.com" };
 const newest = at("2026-03-01T00:00:00Z");
 
-/** `count` commits to src/a.ts, newest first, one minute apart. */
 const commitsTouchingA = (count: number): ReadonlyArray<HistoryCommit> =>
   Array.from({ length: count }, (_, index) => ({
     sha: String(index),

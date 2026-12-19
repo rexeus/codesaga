@@ -1,16 +1,11 @@
-// Owns reading what a commit message says: the trailer block git parsed and the
-// body lines that name a tool or an agent co-author.
-
 const TRAILER_SEPARATOR = "\u001F";
 const GENERATED_WITH = /^\W*Generated with \[[^\]]+\]/iu;
 const CO_AUTHOR_LINE = /^co-authored-by:\s*([^<>]*<[^<>]+>)\s*$/iu;
 
-/** One `Key: value` line of a commit's trailer block. */
 export type Trailer = { readonly key: string; readonly value: string };
 
 const collapse = (text: string): string => text.replaceAll(/\s+/gu, " ").trim();
 
-/** Reads git's unfolded trailer field (`%(trailers:unfold,separator=%x1f)`), whitespace collapsed. */
 export const parseTrailers = (field: string): ReadonlyArray<Trailer> =>
   field
     .split(TRAILER_SEPARATOR)
@@ -36,11 +31,6 @@ const isUnparsedCoAuthor = (
   );
 };
 
-/**
- * The trimmed message lines that name a tool ("Generated with [Claude Code](...)")
- * or carry a `Co-authored-by: Name <email>` that is not among the parsed
- * `trailers`, as in a squash-merge body that git leaves unparsed.
- */
 export const parseMarkers = (
   message: string,
   trailers: ReadonlyArray<Trailer>,

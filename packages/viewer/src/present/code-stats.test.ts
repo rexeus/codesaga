@@ -68,7 +68,6 @@ describe("indentationOf", () => {
 
 describe("compareOnBar", () => {
   it("puts both figures on one bar with room to spare to the right", () => {
-    // the larger figure, 10, sits at 10 / (10 * 1.12)
     const { value, reference } = compareOnBar(5, 10);
 
     expect(value).toBeCloseTo(0.4464, 4);
@@ -82,7 +81,6 @@ describe("compareOnBar", () => {
 
 describe("rangePosition", () => {
   it("places the median on a logarithmic line between the shortest and the longest file", () => {
-    // ln 10 is half of ln 100
     expect(rangePosition(1, 10, 100)).toBeCloseTo(0.5, 5);
   });
 

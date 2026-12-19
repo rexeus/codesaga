@@ -59,14 +59,12 @@ const readable: ReadonlyArray<Origin> = [
     "web",
     8443,
   ],
-  // an ssh port is not the API port
   [
     "ssh://git@git.acme.example:2222/platform/web.git",
     "git.acme.example",
     "platform",
     "web",
   ],
-  // GitHub's ssh over HTTPS port host is github.com
   [
     "ssh://git@ssh.github.com:443/rexeus/codesaga.git",
     "github.com",
@@ -79,7 +77,6 @@ const readable: ReadonlyArray<Origin> = [
     "rexeus",
     "codesaga",
   ],
-  // an unencoded @ in the password
   [
     "https://user:p@ss@github.com/rexeus/codesaga.git",
     "github.com",
@@ -149,7 +146,6 @@ layer(NodeServices.layer)("readOrigin", (it) => {
           failureOf,
         );
 
-        // the error's fields, which `deepStrictEqual` does not compare on an Error
         assert.deepStrictEqual(
           failures.map((failure) => fieldsOf(failure)),
           [

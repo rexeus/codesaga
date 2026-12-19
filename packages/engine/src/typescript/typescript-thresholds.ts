@@ -1,6 +1,3 @@
-// Owns the thresholds of the TypeScript deep dive, gathered from the modules that apply them.
-// Reported as `thresholds.typescript`, so consumers see the bands next to the figures read through them.
-
 import type { Report } from "../report/report.js";
 import {
   COMPLEXITY_EDGES,
@@ -15,7 +12,6 @@ import { IMPORT_THRESHOLDS } from "./imports/thresholds.js";
 import { MAX_MEAN_LINE_LENGTH, MAX_SOURCE_CHARACTERS } from "./input-guards.js";
 import { ASSERTION_EDGES } from "./tests/test-facts.js";
 
-/** The bands and limits every report applies to TypeScript code. */
 export const TYPESCRIPT_THRESHOLDS: NonNullable<
   Report["thresholds"]["typescript"]
 > = {

@@ -30,7 +30,6 @@ const analyzeJson = (repo: GitRepository, ...flags: ReadonlyArray<string>) =>
     (result) => decode(result.stdout),
   );
 
-// Real clock: the analysis window is resolved against now, and the commits are dated relative to it.
 describe("codesaga defaults from a .codesaga.json", () => {
   it.live("applies the config's since, and a --since flag overrides it", () =>
     Effect.gen(function* () {
@@ -65,7 +64,6 @@ describe("codesaga defaults from a .codesaga.json", () => {
   it.live("lets --compare set the window instead of the config's since", () =>
     Effect.gen(function* () {
       const repo = yield* makeTeamProject;
-      // The first would give four commits, the second is no valid since at all.
       for (const since of ["100d", "soon"]) {
         writeConfig(repo, { since });
 
@@ -325,7 +323,6 @@ describe("codesaga blame from a .codesaga.json", () => {
     () =>
       Effect.gen(function* () {
         const repo = yield* makeTeamProject;
-        // A third file brings src into the report's directories.
         repo.commit(1, { "src/c.ts": "c1\n" });
         writeConfig(repo, { blame: true });
 

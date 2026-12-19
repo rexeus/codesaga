@@ -1,18 +1,14 @@
-// Owns turning the idiom facts of the production files into the report's block.
-
 import type { Idioms } from "../../report/typescript-idioms.js";
 import { sum } from "../../stats/measures.js";
 import { isTestPath } from "../../universe/path-kinds.js";
 import type { ParsedFile } from "../parsed-file.js";
 import type { IdiomFacts } from "./idiom-facts.js";
 
-/** The sum of one count over the files. */
 const total =
   (files: ReadonlyArray<ParsedFile>) =>
   (count: (idioms: IdiomFacts) => number): number =>
     sum(files.map(({ facts }) => count(facts.idioms)));
 
-/** The idioms of the files that are not tests. */
 export const idiomsOf = (files: ReadonlyArray<ParsedFile>): Idioms => {
   const production = files.filter(({ path }) => !isTestPath(path));
   const sumOf = total(production);

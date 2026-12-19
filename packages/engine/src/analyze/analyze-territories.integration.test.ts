@@ -16,7 +16,6 @@ const code = (directory: string, names: ReadonlyArray<string>) =>
     names.map((name) => [`${directory}/${name}.ts`, `${name}\n`]),
   );
 
-/** Ada writes apps/web; Grace writes packages/lib and packages/cli. Each package has a manifest. */
 const commitTwoPackages = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit(
@@ -45,7 +44,6 @@ const summarize = (
   territories: ReadonlyArray<{ kind: string; path: string; files: number }>,
 ) => territories.map(({ kind, path, files }) => `${kind} ${path} ${files}`);
 
-/** Commits of `commitTwoPackages` plus Grace's tests for apps/web: the package holds 7 of 13 files and its folders have different experts. */
 const commitSplitPackage = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* commitTwoPackages(repo);
@@ -56,7 +54,6 @@ const commitSplitPackage = (repo: TempRepository) =>
     );
   });
 
-/** `commitSplitPackage` plus Ada's package packages/api of 5 files: apps/web holds 7 of 18 files, less than 40%. */
 const commitSplitPackageAmongOthers = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* commitSplitPackage(repo);
@@ -243,7 +240,6 @@ layer(analyzeServices)("analyze knowledge territories options", (it) => {
         );
         assert.strictEqual(web?.splitDetail, 2);
         assert.strictEqual(knowledge.territories.maxDetail, 2);
-        // two contributors allow 4 territories: detail 1 has 4, detail 2 has 5
         assert.strictEqual(knowledge.territories.recommendedDetail, 1);
       }),
   );

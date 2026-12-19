@@ -1,7 +1,5 @@
-// Pull requests for renderer tests: a section that a report from `--github` would carry.
 import type { Report } from "@codesaga/engine";
 
-/** 48 opened, 41 merged, 6 authors and 6 reviewers, in the order the engine lists them. */
 export const samplePullRequests = (): NonNullable<Report["pullRequests"]> => ({
   host: "github.com",
   repository: "aurora/aurora-web",

@@ -10,7 +10,6 @@ import {
 } from "../testing/contributor-badge-facts.js";
 import { contributorBadges } from "./contributor-badges.js";
 
-// now is 2026-07-01; the four quarters back are (04-01, 07-01], (01-01, 04-01], (2025-10-01, 01-01], (2025-07-01, 10-01]
 const everyQuarter = [
   "2026-06-15",
   "2026-03-15",
@@ -60,7 +59,6 @@ const territories = ["pkg0", "pkg1", "pkg2", "pkg3"].map((path) =>
   territory(path),
 );
 
-/** A first commit long ago in pkg0, then one first commit in each of `entered` other territories, `days` days ago. */
 const exploring = (entered: ReadonlyArray<string>, days = 30) => [
   commit(daysAgo(400), ["pkg0/f0.ts"]),
   ...entered.map((path, i) => commit(daysAgo(days - i), [`${path}/f0.ts`])),

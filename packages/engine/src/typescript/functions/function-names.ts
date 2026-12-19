@@ -1,35 +1,26 @@
-// Owns naming functions from the code around them: the variable, property, method or export a function is bound to.
-// The walk meets the binding before the function, so the binding registers the name and the function reads it when it opens.
-
 import type { Class, Node } from "@oxc-project/types";
 
 import { identifierName } from "../node-guards.js";
 import type { NodeHandlers } from "../walk.js";
 
-/** What the code around a function says about it. */
 type FunctionName = {
   readonly name: string;
   readonly binding?: string;
   readonly method?: string;
-  /** Where the member that holds the function starts, when that is before the function itself. */
   readonly start?: number;
 };
 
-/** The names registered for functions not yet entered. */
 export type FunctionNames = WeakMap<Node, FunctionName>;
 
-/** The name of a function nothing around it names. */
 export const ANONYMOUS = "(anonymous)";
 
 const MAX_NAME_LENGTH = 80;
 
-/** A name short enough to keep in the facts of every file. */
 export const shortName = (name: string): string =>
   name.length > MAX_NAME_LENGTH
     ? `${name.slice(0, MAX_NAME_LENGTH - 1)}…`
     : name;
 
-/** The function an expression is, below the wrappers that change nothing at run time; undefined for any other node. */
 const functionOf = (node: Node | null | undefined): Node | undefined => {
   if (node === null || node === undefined) {
     return undefined;
@@ -49,7 +40,6 @@ const functionOf = (node: Node | null | undefined): Node | undefined => {
     : undefined;
 };
 
-/** The name a key gives a member. */
 const keyName = (key: Node, computed: boolean): string => {
   if (computed) {
     return "[computed]";
@@ -74,7 +64,6 @@ const register = (
   }
 };
 
-/** Names the methods, accessors, function-valued fields and static blocks of a class `Class.member`. */
 const nameMembers = (names: FunctionNames, node: Class): void => {
   const owner = node.id?.name;
   const qualified = (member: string): string =>
@@ -96,7 +85,6 @@ const nameMembers = (names: FunctionNames, node: Class): void => {
   }
 };
 
-/** Handlers that register the name of every function a binding or a member holds, before the walk reaches it. */
 export const nameHandlers = (names: FunctionNames): NodeHandlers => ({
   VariableDeclarator: ({ id, init }) => {
     const name = identifierName(id);

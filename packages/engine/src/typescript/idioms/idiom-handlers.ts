@@ -1,6 +1,3 @@
-// Owns what each kind of node adds to the idiom counts.
-// Split by the kind of syntax, so each table stays small; the tables have disjoint keys and the collector merges them.
-
 import type { Node } from "@oxc-project/types";
 
 import { calledMethod } from "../node-guards.js";
@@ -31,7 +28,6 @@ const TRANSFORM_METHODS = new Set([
   "toSpliced",
 ]);
 
-/** Declarations of types, enums and namespaces, and the members of classes. */
 export const declarationHandlers = (counts: IdiomCounts): NodeHandlers => {
   const countMember = (member: {
     readonly key: { readonly type: string };
@@ -67,7 +63,6 @@ export const declarationHandlers = (counts: IdiomCounts): NodeHandlers => {
   };
 };
 
-/** Variable declarations. */
 export const bindingHandlers = (counts: IdiomCounts): NodeHandlers => ({
   VariableDeclaration: ({ kind }) => {
     counts.consts += kind === "const" ? 1 : 0;
@@ -76,17 +71,11 @@ export const bindingHandlers = (counts: IdiomCounts): NodeHandlers => ({
   },
 });
 
-/**
- * Whether the receiver of a call is a namespace or a string, whose methods
- * are not the array methods the lists name: `Effect.map`, `Arr.filter`,
- * `"a-b".split`. A PascalCase identifier, a string literal and a template.
- */
 const isNamespaceOrText = (receiver: Node): boolean =>
   (receiver.type === "Identifier" && /^[A-Z]/u.test(receiver.name)) ||
   receiver.type === "TemplateLiteral" ||
   (receiver.type === "Literal" && typeof receiver.value === "string");
 
-/** Calls, loops, operators and literals. */
 export const expressionHandlers = (counts: IdiomCounts): NodeHandlers => ({
   AwaitExpression: () => {
     counts.awaits += 1;

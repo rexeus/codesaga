@@ -1,11 +1,6 @@
 import { h } from "./dom.js";
 import { icon } from "./icons.js";
 
-/**
- * A card that opens and closes: its title, subtitle and a line of what is
- * inside stay visible while it is closed. It is a native `<details>`, so it
- * works from the keyboard and without a script, and a find-in-page opens it.
- */
 export const foldCard = (
   title: string,
   subtitle: string,

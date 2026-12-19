@@ -1,5 +1,3 @@
-// Owns collecting the function facts of one file over the shared walk: a frame per function, the increments of cognitive complexity inside it, and the scored units when an outermost function closes.
-
 import type { Node } from "@oxc-project/types";
 
 import type { FactsCollector } from "../parsed-source.js";
@@ -16,13 +14,11 @@ import type { FunctionNames } from "./function-names.js";
 import { COMPLEXITY_LIMIT } from "./function-thresholds.js";
 import { lineIndexOf } from "./line-index.js";
 
-/** The syntax that is a function for complexity: its own scope, and a nesting level of its own. */
 type FunctionNode =
   | NodeOfType<"FunctionDeclaration">
   | NodeOfType<"ArrowFunctionExpression">
   | NodeOfType<"StaticBlock">;
 
-/** Parameters other than a TypeScript `this`; a destructured parameter is one. */
 const parametersOf = (node: FunctionNode): number =>
   node.type === "StaticBlock"
     ? 0
@@ -31,7 +27,6 @@ const parametersOf = (node: FunctionNode): number =>
           !(parameter.type === "Identifier" && parameter.name === "this"),
       ).length;
 
-/** The names declared in the function's scope, found on first use and then kept. */
 const declaredOf = (node: FunctionNode): (() => ReadonlySet<string>) => {
   let names: ReadonlySet<string> | undefined;
   return () => {
@@ -69,12 +64,10 @@ const deepen = (frame: Frame | undefined, by: number): void => {
   }
 };
 
-/** The functions being walked, and the measures of the outermost ones once they close. */
 const functionStack = (names: FunctionNames, text: string) => {
   const lines = lineIndexOf(text);
   const frames: Frame[] = [];
   const measured: MeasuredFunction[] = [];
-  /** The measures of a function and of the functions in it, outermost first. */
   const measure = (
     frame: Frame,
     insideHard: boolean,
@@ -110,13 +103,11 @@ const functionStack = (names: FunctionNames, text: string) => {
   return { frames, measured, open, close };
 };
 
-/** Counts function facts over one walk: the functions of the file and the cognitive complexity of each. */
 export const functionCollector = (
   text: string,
 ): FactsCollector<FunctionFacts> => {
   const names: FunctionNames = new WeakMap();
   const { frames, measured, open, close } = functionStack(names, text);
-  /** The bodies a structure nests: entering one deepens the innermost function, leaving it restores. */
   const raised = new Set<Node>();
   const enter = onNodes({
     ...nameHandlers(names),

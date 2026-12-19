@@ -1,7 +1,3 @@
-// Owns the stories that need the history of the TypeScript code: strict since, the escape-hatch trend and the module era.
-// Each is its own function over the trends and returns nothing without them, so a run that did not read the history simply has none.
-// Cost: one pass over the monthly series.
-
 import { roundReported } from "../report/precision.js";
 import { percentOf } from "../report/sentences.js";
 import type { Story } from "../report/stories.js";
@@ -20,25 +16,15 @@ const {
   moduleEraCommonjsShare,
 } = STORY_THRESHOLDS;
 
-/** A rate with at most one decimal: `4`, `4.1`. */
 const figure = (value: number): string =>
   (Math.round(value * 10) / 10).toString();
 
-/** The whole months from a `YYYY-MM-DD` day to a `YYYY-MM` month. */
 const monthsBetween = (day: string, month: string): number => {
   const [fromYear = 0, fromMonth = 0] = day.split("-").map(Number);
   const [toYear = 0, toMonth = 0] = month.split("-").map(Number);
   return (toYear - fromYear) * 12 + (toMonth - fromMonth);
 };
 
-/**
- * `strict` is on in the config that governs the most files, since the commit
- * that last turned it on. A flip in a base config shows on every config that
- * extends it, so the story names the first config of the extends chain, base
- * first, that flipped on that day. A config that never flipped on its own
- * (it was created strict, or its base was) is read through the configs it
- * extends, the nearest first.
- */
 const strictSince = (
   { strictness }: TypeScriptDeepDive,
   trends: TrendInput,
@@ -88,12 +74,6 @@ const strictSince = (
   ];
 };
 
-/**
- * What the flip says: a switch from off to on, a config created strict, or
- * a config that was strict in the first commit the history read, which says
- * nothing of how it came to be: the chain may start long after the
- * repository did, and a shallow clone starts at its boundary.
- */
 const strictWording = (
   { path, date, from }: FlagChange,
   firstMonth: string | undefined,
@@ -115,7 +95,6 @@ const strictWording = (
       };
 };
 
-/** The production escape hatches per 1,000 lines against the same month a year ago, when they changed by at least `typeTrendMinChange`. */
 const typeTrend = (trends: TrendInput): ReadonlyArray<Story> => {
   const points = escapePointsOf(trends);
   const now = points.at(-1);
@@ -143,7 +122,6 @@ const typeTrend = (trends: TrendInput): ReadonlyArray<Story> => {
   ];
 };
 
-/** The production module files that use CommonJS: since when there are none, or their share when it is at least `moduleEraCommonjsShare`. */
 const moduleEra = (trends: TrendInput): ReadonlyArray<Story> => {
   const lastIndex = trends.months.length - 1;
   const esm = seriesAt(trends, SERIES.esmFiles, lastIndex);
@@ -185,7 +163,6 @@ const moduleEra = (trends: TrendInput): ReadonlyArray<Story> => {
       ];
 };
 
-/** The stories of the history; empty without trends or without the deep dive. */
 export const trendStories = ({
   typescript,
   trends,

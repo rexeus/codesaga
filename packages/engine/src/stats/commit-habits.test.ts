@@ -75,7 +75,6 @@ describe("commitHabits commit size", () => {
       isCode,
     );
 
-    // sizes 10, 10 and 20: median 10, p90 interpolates 10 + (20 - 10) * 0.8
     expect(habits.commitSize).toStrictEqual({
       commits: 3,
       median: 10,

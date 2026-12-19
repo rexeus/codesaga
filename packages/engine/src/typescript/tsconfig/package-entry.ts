@@ -1,13 +1,8 @@
-// Owns which files of a package an `extends` specifier names, by the package's own manifest.
-// Pure over the manifest's JSON: the reader supplies the file system, this module the rules (`exports`, the `tsconfig` field, then the plain path).
-
-/** A bare specifier split into the package name and what follows it, without a leading slash. */
 export type PackageSpecifier = {
   readonly name: string;
   readonly subpath: string;
 };
 
-/** The package a bare specifier names (`@scope/name` or `name`) and the subpath after it. */
 export const splitPackageSpecifier = (specifier: string): PackageSpecifier => {
   const segments = specifier.split("/");
   const nameLength = specifier.startsWith("@") ? 2 : 1;
@@ -22,7 +17,6 @@ const field = (value: unknown, key: string): unknown =>
     ? Reflect.get(value, key)
     : undefined;
 
-/** Every file name a package `exports` target names: a string, or the strings of its conditions in order. */
 const targetsOf = (target: unknown): ReadonlyArray<string> => {
   if (typeof target === "string") {
     return [target];
@@ -32,7 +26,6 @@ const targetsOf = (target: unknown): ReadonlyArray<string> => {
     : [];
 };
 
-/** The targets of the `*` pattern of `exports` that `key` matches, with the star filled in. */
 const patternTargets = (
   exports: object,
   keys: ReadonlyArray<string>,
@@ -57,7 +50,6 @@ const patternTargets = (
   return [];
 };
 
-/** The target of `exports` for `key` (`.` or `./sub`), looking through a `*` pattern; a conditions-only `exports` is the target of `.`. */
 const exportsFor = (exports: unknown, key: string): ReadonlyArray<string> => {
   if (typeof exports === "string") {
     return key === "." ? [exports] : [];
@@ -76,12 +68,6 @@ const exportsFor = (exports: unknown, key: string): ReadonlyArray<string> => {
   return patternTargets(exports, keys, key);
 };
 
-/**
- * The files, relative to the package directory and best first, that an
- * `extends` of `subpath` may name: what `exports` maps it to, for the package
- * itself the `tsconfig` field, then the file as written, with `.json`, or as a
- * directory's `tsconfig.json`.
- */
 export const entryCandidates = (
   manifest: unknown,
   subpath: string,

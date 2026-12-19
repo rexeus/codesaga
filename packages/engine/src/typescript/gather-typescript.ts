@@ -1,6 +1,3 @@
-// Owns reading the universe's TypeScript and JavaScript files at HEAD and handing them to the parser.
-// Sources come from the work tree, like the universe, so facts match the code stats including uncommitted edits.
-
 import { Array as Arr, Effect, FileSystem, Path } from "effect";
 
 import type { InventoryFile } from "../universe/inventory.js";
@@ -17,16 +14,11 @@ import { declaredTypeScript } from "./tsconfig/typescript-version.js";
 import { TypeScriptParser } from "./typescript-parser.js";
 import type { ParserStatus } from "./typescript-parser.js";
 
-/** What the parser made of the universe's TypeScript and JavaScript files. */
 export type TypeScriptFacts = {
   readonly status: ParserStatus;
-  /** Declaration files, which are counted and not parsed. */
   readonly declarationFiles: ReadonlyArray<string>;
-  /** The `package.json` files of the repository. */
   readonly manifests: ReadonlyArray<PackageManifest>;
-  /** The `tsconfig` files and the declared TypeScript version. */
   readonly project: TsconfigProject;
-  /** Every other file with its verdict and the non-blank lines the universe measured for it. */
   readonly files: ReadonlyArray<{
     readonly path: string;
     readonly lines: number;
@@ -34,14 +26,11 @@ export type TypeScriptFacts = {
   }>;
 };
 
-/** Files read and parsed per step; bounds the text held at once. The parser spreads a step over its processes. */
 const BATCH_SIZE = 2_000;
-/** Files read at once within a step; bounds open file handles. */
 const READ_CONCURRENCY = 16;
 
 const UNREADABLE: FactsResult = { kind: "skipped", reason: "unreadable" };
 
-/** The text of a file below `root`, or undefined when it cannot be read. */
 export const readSource = (
   root: string,
   file: string,
@@ -98,7 +87,6 @@ const readText = (
     return yield* fs.readFileString(path.join(root, file));
   }).pipe(Effect.orElseSucceed(() => undefined));
 
-/** The manifests that name their package, by name, with the directory they lie in. */
 const workspacePackagesOf = (
   manifests: ReadonlyArray<PackageManifest>,
 ): WorkspacePackages =>
@@ -108,7 +96,6 @@ const workspacePackagesOf = (
     ),
   );
 
-/** The project's configs, read with their `extends`, and the TypeScript the root manifest declares. */
 export const readProject = (
   root: string,
   projectFiles: ProjectFiles,
@@ -132,12 +119,6 @@ export const readProject = (
     };
   });
 
-/**
- * Reads the universe's TypeScript and JavaScript files below `root` and
- * parses them, or returns undefined when the universe has none, in which case
- * the parser is not even asked to load. Never fails: an unreadable file is
- * skipped as `unreadable`, and the parser's own failures are its verdicts.
- */
 export const gatherTypeScript = (
   root: string,
   universe: ReadonlyArray<InventoryFile>,

@@ -1,6 +1,3 @@
-// Owns the achievements that hold today and can be lost: bus-proof, test culture and fresh blood.
-// They have no day: yesterday's truck factor says nothing about today's. A shallow clone withholds the two that need the full history.
-
 import type { DateTime } from "effect";
 
 import { isNewContributor } from "../contributors/status.js";
@@ -33,7 +30,6 @@ const withheld = (kind: Achievement["kind"], title: string): Achievement =>
     progress: null,
   });
 
-/** `bus-proof`: a truck factor of at least `busProofTruckFactor`; withheld in a shallow clone. */
 export const busProof = (
   truckFactor: number,
   shallow: boolean,
@@ -60,10 +56,6 @@ export const busProof = (
   });
 };
 
-/**
- * `test-culture`: at least `testCultureShare` of the universe files are tests.
- * A locked share is shown rounded down, so it never reads as the threshold it misses.
- */
 export const testCulture = ({
   files,
   tests,
@@ -88,7 +80,6 @@ export const testCulture = ({
   });
 };
 
-/** `fresh-blood`: at least `freshBloodPeople` people made their first commit in the last `freshBloodDays` days, as `isNewContributor` counts them; withheld in a shallow clone. */
 export const freshBlood = (
   contributorStarts: ReadonlyArray<number>,
   now: DateTime.Utc,

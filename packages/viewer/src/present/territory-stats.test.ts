@@ -28,7 +28,6 @@ describe("territoryStats", () => {
   });
 
   it("shares the test files and lines out of the territory's own", () => {
-    // 8 of 52 files, 910 of 5,913 lines
     expect(view.tests.share).toBe("15%");
     expect(view.tests.caption).toBe(
       "8 of 52 files are tests, 15% of the lines",
@@ -51,7 +50,6 @@ describe("territoryStats", () => {
       medianFile: "1.17",
       deepest: { name: "db/handler.ts", perLine: "2.80" },
     });
-    // 1.3 against the repository's 1.7, on a bar that ends at 1.7 * 1.12
     expect(view.complexity.comparison.value).toBeCloseTo(0.6828, 4);
     expect(view.complexity.comparison.reference).toBeCloseTo(0.8929, 4);
   });

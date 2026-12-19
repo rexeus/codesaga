@@ -22,11 +22,9 @@ import { TYPESCRIPT_STORY_LOOKS } from "./typescript-story-looks.js";
 
 type Story = Report["stories"][number];
 
-/** The small picture of a story card. */
 export type StoryViz =
   | {
       readonly kind: "timeline";
-      /** Where each anniversary lies on the line from the first commit (0) to today (1). */
       readonly anniversaries: readonly number[];
     }
   | { readonly kind: "dots"; readonly count: number }
@@ -38,17 +36,14 @@ export type StoryViz =
     }
   | {
       readonly kind: "bars";
-      /** Each bar's height, 0 to 1, and whether it is the highlighted part. */
       readonly bars: readonly { height: number; on: boolean }[];
     }
   | { readonly kind: "path"; readonly text: string }
   | { readonly kind: "pill"; readonly text: string };
 
-/** One story, ready to draw: icon and accent slot, the big figure, a sentence, a picture and its evidence. */
 export type StoryCard = {
   readonly kind: Story["kind"];
   readonly icon: IconName;
-  /** The categorical slot (1 to 7) the card is tinted with. */
   readonly slot: number;
   readonly title: string;
   readonly big: string;
@@ -149,7 +144,6 @@ const streak: Build = (story) => {
   };
 };
 
-/** The share of the busiest day in the commits of its week, when the week is in the window. */
 const busiestDay: Build = (story, { activity }) => {
   const commits = valueOf(story);
   const date = story.date ?? "";
@@ -250,7 +244,6 @@ const LOOKS: Record<
   ...TYPESCRIPT_STORY_LOOKS,
 };
 
-/** The cards of the stories strip, in the report's order; none when the report has no story. */
 export const storyCards = (report: Report): StoryCard[] =>
   report.stories.map((story) => {
     const { icon, slot, build } = LOOKS[story.kind];

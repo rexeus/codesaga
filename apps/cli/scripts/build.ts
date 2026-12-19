@@ -1,11 +1,3 @@
-/**
- * Bundles the CLI, its workspace packages, and Effect into one minified
- * `dist/codesaga.js`, so `npx codesaga` never depends on how a consumer's
- * package manager resolves Effect's peer ranges. Only Node built-ins and
- * `oxc-parser` stay external: its native binding cannot be bundled, so it is
- * the package's one runtime dependency. `scripts/verify-bundle-externals.mjs`
- * enforces that.
- */
 import { chmod } from "node:fs/promises";
 import path from "node:path";
 

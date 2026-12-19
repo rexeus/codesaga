@@ -1,5 +1,3 @@
-// Owns reading the history a replay follows: the first-parent chain of the head and, where a merge absorbed a history that only its second parent reaches, that history's own chain.
-// A repository with one root reads the head's chain and nothing else.
 import { Effect } from "effect";
 import type { FileSystem, Path } from "effect";
 
@@ -23,23 +21,15 @@ import type { Absorption, ParentGraph } from "./find-absorbed.js";
 import { readPrefix } from "./prefix.js";
 
 export type ChainsInput = {
-  /** The absolute root of the work tree; the `Git` service runs there. */
   readonly root: string;
-  /** The commit whose first-parent chain is read. */
   readonly head: string;
-  /** The history's non-merge commits, which tell whether the repository has more than one root. */
   readonly commits: ReadonlyArray<Pick<HistoryCommit, "sha" | "parents">>;
-  /** A shallow clone cuts every history at its boundary, which says nothing of where a history began. */
   readonly shallow: boolean;
-  /** Whether absorbed histories are read from and written to the cache. */
   readonly useCache: boolean;
-  /** Whether a change to the path matters to the replay; an absorbed history keeps only those changes. */
   readonly isReplayed: (path: string) => boolean;
-  /** What decides `isReplayed`, such as the tool's version; cached chains written under another one are read again. */
   readonly fingerprint: string;
 };
 
-/** Histories read at once; each is one `git log`. */
 const READ_CONCURRENCY = 4;
 
 const readGraph = (head: string): Effect.Effect<ParentGraph, GitError, Git> =>
@@ -83,15 +73,6 @@ const readAbsorbed = (
     };
   });
 
-/**
- * The first-parent chain of `input.head` and the chains of the histories its
- * merges absorbed (see `absorptionsOf`), in one order (see `combineChains`),
- * oldest first. An absorbed history's paths are named as the tree of the merge
- * names them, and only the changes `input.isReplayed` accepts are kept; the
- * chain of the head is whole. Absorbed chains and the directories they were
- * put under are cached in the git directory, since a commit id fixes both.
- * Runs git, which must be in the repository root.
- */
 export const readChains = (
   input: ChainsInput,
 ): Effect.Effect<

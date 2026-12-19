@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { layoutTrend } from "./trend.js";
 
-// 344 x 190 leaves a 300 x 150 plot (margins: 14 top, 26 bottom, 38 left, 6 right).
 const SIZE = { width: 344, height: 190 };
 const months = ["2025-01", "2025-02", "2025-03", "2025-04"];
 const label = { label: String, whole: false };
@@ -24,7 +23,6 @@ describe("layoutTrend", () => {
     const layout = layoutTrend(months, [1, 2, 3, 4], SIZE, label);
     const [, b, c] = layout?.points ?? [];
 
-    // January has 31 days and February 28, of 90 days from January to April
     expect(b?.x).toBeCloseTo((31 / 90) * 300, 3);
     expect(c?.x).toBeCloseTo((59 / 90) * 300, 3);
   });
@@ -54,7 +52,6 @@ describe("layoutTrend with gaps", () => {
   it("breaks the line at a month without a value and dots the lone points", () => {
     const layout = layoutTrend(months, [1, null, 3, 4], SIZE, label);
 
-    // the first value has no neighbour to join, the last one always gets a dot
     expect(layout?.points[1]?.y).toBeNull();
     expect(layout?.path.split("M").filter(Boolean)).toHaveLength(2);
     expect(layout?.dots).toHaveLength(2);

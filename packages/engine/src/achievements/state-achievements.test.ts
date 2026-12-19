@@ -83,7 +83,6 @@ const newcomer = (index: number, time: string) =>
   });
 
 describe("achievements fresh-blood", () => {
-  // The facts' now is 2026-07-01T00:00:00Z; 90 days before is 2026-04-02T00:00:00Z.
   const founder = classifiedCommit({
     time: at("2025-01-01T00:00:00Z"),
     author: { name: "Founder", email: "founder@example.com" },

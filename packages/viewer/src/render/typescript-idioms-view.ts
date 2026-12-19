@@ -42,11 +42,6 @@ const idiomRow = ({ title, sides }: IdiomRow): HTMLElement =>
     ),
   );
 
-/**
- * Paired ways of writing the same thing in production code, each as a 100%
- * bar. It describes and does not recommend: no study says which side is
- * better, so the colors carry no good or bad.
- */
 export const idiomsCard = (idioms: Idioms): HTMLElement => {
   const rows = idiomRows(idioms);
   return foldCard(

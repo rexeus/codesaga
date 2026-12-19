@@ -1,17 +1,11 @@
-// Owns how a contributor's commits fall into territories, for the badges that read where a person works.
-// Apart from the rules because focus and journey badges both need it.
-// Cost: one lookup per changed path into the territories.
 import type { ClassifiedCommit } from "../automation/classify.js";
 import type { ContributorBadgeTerritory } from "./contributor-badge-facts.js";
 
 export type TerritoryActivity = {
-  /** Commits per territory, each commit counting once per territory it touches; territories without a commit are absent. */
   readonly perTerritory: ReadonlyMap<ContributorBadgeTerritory, number>;
-  /** Commits that touch at least one of the territories. */
   readonly inTerritories: number;
 };
 
-/** The territories that are not leftovers. */
 export const namedTerritories = (
   territories: ReadonlyArray<ContributorBadgeTerritory>,
 ): ReadonlyArray<ContributorBadgeTerritory> =>
@@ -40,18 +34,11 @@ export const territoryActivity = (
   return { perTerritory, inTerritories };
 };
 
-/** The path itself, every directory above it and the repository root `.`, as territory paths. */
 const prefixesOf = (path: string): ReadonlyArray<string> => {
   const parts = path.split("/");
   return [".", ...parts.map((_, index) => parts.slice(0, index + 1).join("/"))];
 };
 
-/**
- * The time of the person's earliest commit under each named territory's
- * `path`, in seconds since the epoch; territories never touched are absent. It
- * reads the paths as the history reports them, so files deleted since count as
- * a visit, which `territory.paths` (today's files) would miss.
- */
 export const firstVisits = (
   commits: ReadonlyArray<ClassifiedCommit>,
   territories: ReadonlyArray<ContributorBadgeTerritory>,

@@ -1,6 +1,3 @@
-// Owns finding the source file a package manifest's target stands for, where the manifest names build output.
-// A manifest points at `./dist/index.js`, which a checkout does not hold, so every target is also tried where such a package keeps its source (`src`, or the package directory itself); a target that is found nowhere stays unfound and is never guessed.
-
 import type { PackageManifest } from "../ecosystem/read-manifests.js";
 import { directoryOf, joinPosix } from "../tsconfig/posix-path.js";
 import { sourceFileOf, withoutScriptExtension } from "./source-file.js";
@@ -16,7 +13,6 @@ const OUTPUT_DIRECTORIES: ReadonlySet<string> = new Set([
   "types",
 ]);
 
-/** `path` below `directory`; a path that climbs out of the package is dropped. */
 const below = (directory: string, path: string): string | undefined => {
   const joined = joinPosix(directory, path);
   return directory === "" || joined.startsWith(`${directory}/`)
@@ -24,7 +20,6 @@ const below = (directory: string, path: string): string | undefined => {
     : undefined;
 };
 
-/** The places a package-relative target may stand for: as written, with its output directory replaced by `src`, and with it removed, for a package whose sources lie beside its output. */
 const placesOf = (directory: string, target: string): ReadonlyArray<string> => {
   const relative = withoutScriptExtension(target.replace(/^\.\//u, ""));
   const [first = "", ...rest] = relative.split("/");
@@ -35,10 +30,6 @@ const placesOf = (directory: string, target: string): ReadonlyArray<string> => {
   return places.flatMap((place) => below(directory, place) ?? []);
 };
 
-/**
- * The first source file that one of the package-relative `targets` of the
- * package at `directory` stands for, among the files `has` knows.
- */
 export const sourceOfTargets = (
   directory: string,
   targets: ReadonlyArray<string>,
@@ -55,11 +46,6 @@ export const sourceOfTargets = (
   return undefined;
 };
 
-/**
- * A function from a directory to the source file that the `types`, `module` or
- * `main` field of the `package.json` in it names; undefined for a directory
- * without a manifest or whose fields lead to no file.
- */
 export const directoryEntries = (
   manifests: ReadonlyArray<PackageManifest>,
   has: (path: string) => boolean,

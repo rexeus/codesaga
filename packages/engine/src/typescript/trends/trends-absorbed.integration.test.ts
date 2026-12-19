@@ -13,7 +13,6 @@ import { trendsOf } from "./trends.js";
 
 const now = DateTime.makeUnsafe("2026-04-15T00:00:00Z");
 
-/** The default branch, and an unrelated history of two commits that is older than the commit it starts from. */
 const commitHistories = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit("2026-03-10T12:00:00Z", {

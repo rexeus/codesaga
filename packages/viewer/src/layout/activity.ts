@@ -13,32 +13,22 @@ const Y_TICKS = 4;
 const MIRRORED_Y_TICKS = 6;
 const COMMIT_BAR_WIDTH = 16;
 const NARROW_BAR_WIDTH = 12;
-/** Weeks emphasised as the recent part of the commit bars, and the history they need to stand out from. */
 const RECENT_BUCKETS = 12;
 const MIN_BUCKETS_FOR_RECENT = 26;
 
-/** A month's active contributors as a bar. */
 type ContributorBar = {
   readonly bar: Bar;
   readonly month: string;
   readonly contributors: number;
 };
 
-/** The bucket with the most commits, where the chart prints its peak. */
 type Peak = {
-  /** The bar's centre in plot pixels. */
   readonly x: number;
   readonly y: number;
   readonly commits: number;
-  /** Which way the label extends so it stays inside the chart. */
   readonly anchor: "start" | "middle" | "end";
 };
 
-/**
- * Every mark of the activity charts in plot pixels. The commit and line charts
- * share one time axis over the buckets, so `zones[i]` is the hover span of
- * `buckets[i]` in both; the contributors chart has its own over the months.
- */
 export type ActivityLayout = {
   readonly plot: Size;
   readonly resolution: Resolution;
@@ -48,13 +38,10 @@ export type ActivityLayout = {
   readonly commits: {
     readonly bars: Bar[];
     readonly ticks: Tick[];
-    /** The first bucket of the emphasised recent part; null when the history is too short to tell it apart. */
     readonly recentFrom: number | null;
     readonly peak: Peak | null;
-    /** The mean commits per bucket and its plot y. */
     readonly average: { readonly value: number; readonly y: number };
   };
-  /** Lines added rise above `zero`, lines deleted hang below it, on one scale. */
   readonly churn: {
     readonly added: Bar[];
     readonly deleted: Bar[];
@@ -70,7 +57,6 @@ export type ActivityLayout = {
 };
 
 const NO_ZONE: Zone = { x: 0, width: 0 };
-/** A label of the peak needs this much room on its side of the bar. */
 const LABEL_ROOM = 60;
 
 const anchorAt = (x: number, width: number): Peak["anchor"] => {
@@ -188,12 +174,6 @@ const contributorsChart = (
   };
 };
 
-/**
- * Lays out commits per bucket, lines added and deleted per bucket and active
- * contributors per month for a chart of `size`. The commit and line charts
- * share one time axis over their buckets, the contributors chart has its own
- * over its months. Returns null for a report without any week or month.
- */
 export const layoutActivity = (
   activity: Report["activity"],
   size: Size,

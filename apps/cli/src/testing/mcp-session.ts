@@ -1,4 +1,3 @@
-// An MCP client for journeys: drives the real `codesaga mcp` command in-process over a fake stdin and stdout.
 import { NodeServices } from "@effect/platform-node";
 import {
   ConfigProvider,
@@ -33,19 +32,15 @@ const Response = Schema.Struct({
 });
 
 export type McpSessionOptions = {
-  /** The environment the server sees; defaults to empty so the host's never leaks in. */
   readonly env?: Record<string, string>;
-  /** What GitHub answers; defaults to an error for every request. */
   readonly github?: (request: GithubRequest) => GithubReply;
 };
 
 export type McpSession = {
-  /** Sends a request and answers with its `result`, skipping notifications the server sends in between. */
   readonly request: (
     method: string,
     params?: unknown,
   ) => Effect.Effect<unknown>;
-  /** Calls a tool and answers with its decoded `tools/call` result. */
   readonly callTool: (
     name: string,
     args: Record<string, unknown>,
@@ -59,7 +54,6 @@ const offerResponse =
       Effect.orDie,
     );
 
-/** Runs `codesaga mcp` in `cwd`; its stdout lines arrive decoded on `responses`, and ending `stdin` stops it. */
 const startServer = (cwd: string, options: McpSessionOptions) =>
   Effect.gen(function* () {
     const stdin = yield* Queue.unbounded<Uint8Array, Cause.Done>();
@@ -98,7 +92,6 @@ const startServer = (cwd: string, options: McpSessionOptions) =>
     return { stdin, responses };
   });
 
-/** Starts `codesaga mcp` in `cwd` and completes the MCP handshake; the server stops with the scope. */
 export const startMcpSession = (
   cwd: string,
   options: McpSessionOptions = {},

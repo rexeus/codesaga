@@ -1,5 +1,3 @@
-// Tests only: gathering the history's facts against a temporary repository, with the real parser
-// counting what it is given and git recording which blobs were read.
 import { Effect, Layer } from "effect";
 
 import { Git } from "../git/git.js";
@@ -14,7 +12,6 @@ import { TypeScriptParser } from "../typescript/typescript-parser.js";
 import { oxcParse } from "./oxc-parser.js";
 import type { TempRepository } from "./temp-repository.js";
 
-/** The real parser, which records how many sources each call was given. */
 export const countingParser = (version = "1") => {
   const calls: Array<number> = [];
   const layer = Layer.succeed(
@@ -36,7 +33,6 @@ export const countingParser = (version = "1") => {
   return { layer, parsed: () => calls.reduce((sum, count) => sum + count, 0) };
 };
 
-/** Git as it is, recording the blob ids sent to `cat-file --batch`; `progress` records each `ParseProgress` update. */
 export const recordingServices = (repo: TempRepository) => {
   const read: Array<string> = [];
   const progress: Array<readonly [number, number]> = [];
@@ -72,7 +68,6 @@ type GatherOptions = {
   readonly toolVersion?: string;
 };
 
-/** `gatherHistoryFacts` for the whole history of the repository's HEAD; the caller provides the parser and `recordingServices`. */
 export const gatherOf = (repo: TempRepository, options: GatherOptions = {}) =>
   Effect.gen(function* () {
     const head = (yield* repo.git("rev-parse", "HEAD")).trim();

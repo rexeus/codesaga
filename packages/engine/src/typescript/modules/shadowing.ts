@@ -1,6 +1,3 @@
-// Owns knowing whether `require`, `exports` or `module` still mean CommonJS where a file uses them.
-// A file that declares its own `require` (`const require = createRequire(import.meta.url)`) or a function that takes `exports` as a parameter is not using CommonJS there. Top-level declarations and the parameters of the functions around a node are enough; block-scoped shadowing is not tracked.
-
 import type { Node } from "@oxc-project/types";
 
 import { declarationOf, identifierName } from "../node-guards.js";
@@ -9,7 +6,6 @@ import type { NodeHandlers } from "../walk.js";
 
 const TRACKED = new Set(["require", "exports", "module"]);
 
-/** The tracked names a pattern of a declaration or a parameter binds directly. */
 const trackedNamesOf = (
   pattern: Node | null | undefined,
 ): ReadonlyArray<string> => {
@@ -20,7 +16,6 @@ const trackedNamesOf = (
   return name !== undefined && TRACKED.has(name) ? [name] : [];
 };
 
-/** The tracked names a top-level statement declares. */
 const declaredBy = (statement: Node): ReadonlyArray<string> => {
   if (statement.type === "ImportDeclaration") {
     return statement.specifiers.flatMap(({ local }) => trackedNamesOf(local));
@@ -38,21 +33,17 @@ const declaredBy = (statement: Node): ReadonlyArray<string> => {
   return [];
 };
 
-/** The tracked names a function takes as parameters. */
 const parametersOf = (node: {
   readonly params: ReadonlyArray<Node>;
 }): ReadonlyArray<string> =>
   node.params.flatMap((parameter) => trackedNamesOf(parameter));
 
-/** Which of `require`, `exports` and `module` the file has bound, as the walk goes. */
 export type Shadowing = {
   readonly isBound: (name: string) => boolean;
-  /** Tables for the walk's `enter` and `leave`. */
   readonly enter: (node: Node) => void;
   readonly leave: (node: Node) => void;
 };
 
-/** A tracker that learns the top-level declarations at the program and the parameters at each function. */
 export const shadowing = (): Shadowing => {
   const topLevel = new Set<string>();
   const parameters = new Map<string, number>();

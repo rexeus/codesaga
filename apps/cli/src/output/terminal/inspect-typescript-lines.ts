@@ -1,5 +1,3 @@
-// Owns the TypeScript lines of one `inspect` entry: the complexity and escape hatches of the matched files, and who imports and tests them.
-// Every path and function name that came from the repository passes through terminal-safe escaping.
 import type { InspectResult } from "@codesaga/engine";
 
 import { escapeForTerminal } from "../escape.js";
@@ -12,7 +10,6 @@ type FileList = InspectedTypeScript["importedBy"];
 
 const SEPARATOR = " · ";
 
-/** "imported by 139 files: a, b and 134 more", or nothing for an empty list. */
 const fileListLine = (label: string, { files, top }: FileList): string => {
   if (files === 0) {
     return `${label} no file`;
@@ -22,7 +19,6 @@ const fileListLine = (label: string, { files, top }: FileList): string => {
   return `${label} ${plural(files, "file")}: ${names}${more > 0 ? ` and ${count(more)} more` : ""}`;
 };
 
-/** The files by what became of them, then the figures of the parsed production code. */
 const figuresLine = (typescript: InspectedTypeScript): string =>
   [
     ...(typescript.files === 0
@@ -51,7 +47,6 @@ const figuresLine = (typescript: InspectedTypeScript): string =>
       : [`strict ${String(typescript.strict)}`]),
   ].join(SEPARATOR);
 
-/** The lines of the entry's TypeScript figures; none when the entry matched no such file. */
 export const inspectTypeScriptLines = ({
   typescript,
 }: {

@@ -1,7 +1,3 @@
-// Owns turning the gathered facts into an InspectResult: one aggregated entry per argument.
-// An argument matches a universe file when it names the file, a directory above it, or a glob matching either.
-// Pure, so the matching and the aggregation are testable without git.
-
 import { isoOfEpochSeconds } from "../analyze/analysis-window.js";
 import type { RepositoryFacts } from "../analyze/gather.js";
 import { prepareAnalysis } from "../analyze/prepare.js";
@@ -21,10 +17,8 @@ import { pathsMatching } from "./match-paths.js";
 
 type Entry = InspectResult["matches"][number];
 
-/** What every entry reads besides its own paths. */
 type Context = {
   readonly model: KnowledgeModel;
-  /** The commits of the window, newest first. */
   readonly windowed: ReadonlyArray<ClassifiedCommit>;
   readonly typescript: InspectedTypeScript | undefined;
 };
@@ -77,13 +71,6 @@ const resultOf = (
   ...lineOwnersField(lineOwners),
 });
 
-/**
- * Answers every pattern from the facts: who knows the files it matches (over
- * the whole history) and how much recent work, by class, went into them (over
- * the window). A pattern that matches no universe file is listed as unmatched.
- * `typescript` is what the gathering read of the matched TypeScript and
- * JavaScript files, and absent without any.
- */
 export const buildInspectResult = (
   facts: RepositoryFacts,
   patterns: ReadonlyArray<string>,

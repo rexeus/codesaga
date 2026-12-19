@@ -20,20 +20,16 @@ const CATEGORIES: readonly {
   { key: "monorepo", label: "Monorepo" },
 ];
 
-/** A tool the code imports or a manifest declares. */
 type ToolChip = {
   readonly name: string;
-  /** `1,083 files`, or `declared only` when no file imports it. */
   readonly detail: string;
 };
 
-/** The detected tools of one category. */
 export type ToolGroup = {
   readonly label: string;
   readonly tools: readonly ToolChip[];
 };
 
-/** The tools by category, in a fixed order; a category without a tool is left out. */
 export const toolGroups = ({ tools }: Ecosystem): ToolGroup[] =>
   CATEGORIES.flatMap(({ key, label }) => {
     const inCategory = tools.filter(({ category }) => category === key);
@@ -50,15 +46,12 @@ export const toolGroups = ({ tools }: Ecosystem): ToolGroup[] =>
         ];
   });
 
-/** A package or built-in with the files that import it. */
 export type ImportedRow = {
   readonly name: string;
   readonly files: string;
-  /** The files over the most imported one's, 0 to 1. */
   readonly fraction: number;
 };
 
-/** The most imported names, each sized against the first. */
 export const importedRows = (list: Ecosystem["packages"]): ImportedRow[] => {
   const most = Math.max(1, ...list.map(({ files }) => files));
   return list.map(({ name, files }) => ({
@@ -68,7 +61,6 @@ export const importedRows = (list: Ecosystem["packages"]): ImportedRow[] => {
   }));
 };
 
-/** The counts around the lists. */
 export const ecosystemFacts = ({
   dependencies,
   hooks,
@@ -89,7 +81,6 @@ export const ecosystemFacts = ({
       ]),
 ];
 
-/** The names of the first three tools and how many more there are, for the folded card. */
 export const ecosystemTeaser = ({ tools }: Ecosystem): string => {
   if (tools.length === 0) {
     return "No known tool detected";

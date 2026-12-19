@@ -1,7 +1,3 @@
-// Owns the stories that name an event in the history: anniversary, newcomers, rename record and biggest cleanup.
-// Separate from `rhythm.ts` because these read what a commit changed or who it came from, not when it landed.
-// Cost: one pass over the commits.
-
 import { DateTime } from "effect";
 
 import { isoDateOfDay, localDayOf } from "../activity/buckets.js";
@@ -32,11 +28,9 @@ type Milestone = {
   readonly label: string;
 };
 
-/** The day (days since the epoch, UTC) of a calendar date; the day of a missing date rolls over. */
 const dayOfDate = (year: number, month: number, date: number): number =>
   Date.UTC(year, month, date) / 1000 / SECONDS_PER_DAY;
 
-/** The yearly and the 100-, 500- and 1000-day anniversaries of the first commit day, oldest first. */
 const milestonesOf = (firstDay: number, nowDay: number): Array<Milestone> => {
   const first = new Date(firstDay * SECONDS_PER_DAY * 1000);
   const years = Array.from(
@@ -100,7 +94,6 @@ type Contributor = {
   readonly firstTime: number;
 };
 
-/** The people with a human or agent-assisted commit, with the time of their first one. */
 const contributorsOf = (
   commits: ReadonlyArray<ClassifiedCommit>,
 ): ReadonlyArray<Contributor> => {
@@ -119,7 +112,6 @@ const contributorsOf = (
   return [...byEmail.values()];
 };
 
-/** Newcomers are named by first commit, then email; a team that is all newcomers has none. */
 const newcomersStory = (
   commits: ReadonlyArray<ClassifiedCommit>,
   nowSeconds: number,
@@ -211,16 +203,6 @@ const renameRecordStory = (
   ];
 };
 
-/**
- * The `anniversary`, `newcomers`, `rename-record` and `biggest-cleanup`
- * findings that pass their thresholds. An anniversary (every year, or 100, 500
- * or 1000 days) falls within `anniversaryWindowDays` of today; newcomers made
- * their first commit in the last `newcomerDays` days, while others started
- * earlier; the biggest cleanup is the commit with the most net deleted code
- * lines; the rename record is the file renamed most often. A shallow clone has
- * neither anniversary nor newcomers: the first commits it shows are only the
- * oldest it fetched.
- */
 export const historyEventStories = ({
   commits,
   now,

@@ -137,11 +137,6 @@ const lessStableBlock = ({ towardLessStable, towardMore }: MapNotes): Node[] =>
         ),
       ];
 
-/**
- * Which territory imports which, as a list sorted by the file pairs of each
- * edge: no graph, so it reads at any width. Under it the groups of territories
- * that import each other and the edges that point toward a less stable one.
- */
 export const importMapCard = (imports: Imports): HTMLElement => {
   const notes = mapNotes(imports);
   const rows = edgeRows(imports);
@@ -162,7 +157,6 @@ export const importMapCard = (imports: Imports): HTMLElement => {
   );
 };
 
-/** Each territory's afferent coupling (edges in), efferent coupling (edges out) and instability. */
 export const couplingCard = (imports: Imports): HTMLElement => {
   const rows = couplingRows(imports);
   return card(

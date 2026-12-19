@@ -2,19 +2,14 @@ import type { Report } from "@codesaga/engine";
 
 type Tree = Report["knowledge"]["territories"];
 
-/** A territory with the territories inside it, as the report has them. */
 export type Territory = Tree["territories"][number];
 
-/** The territories shown at one detail. */
 export type Detail = {
   readonly detail: number;
-  /** The territories at this detail before the report's output limit; more than `territories` when it cut some. */
   readonly totalTerritories: number;
-  /** Where the tree is open at this detail, other files last. */
   readonly territories: ReadonlyArray<Territory>;
 };
 
-/** The report's territory tree with every detail laid out flat, which is what the slider moves over. */
 export type Territories = {
   readonly detail: number;
   readonly recommendedDetail: number;
@@ -27,7 +22,6 @@ type Level = {
   readonly total: number;
 };
 
-/** The territories of one list that are shown at `detail`: a territory is replaced by its children from its `splitDetail` on. */
 const levelAt = (
   siblings: ReadonlyArray<Territory>,
   total: number,
@@ -49,7 +43,6 @@ const levelAt = (
   return { shown, total: shown.length + cutOff };
 };
 
-/** Every detail of the report's territory tree, each with its territories listed flat, other files last. */
 export const territoryDetails = (tree: Tree): Territories => ({
   detail: tree.detail,
   recommendedDetail: tree.recommendedDetail,

@@ -2,8 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { layoutPullRequests } from "./pull-requests.js";
 
-// 354 x 140 leaves a 310 x 100 plot; 20 pull requests in the busiest month
-// make the axis 0 to 20, so one pull request is 5 px.
 const SIZE = { width: 354, height: 140 };
 
 const months = [

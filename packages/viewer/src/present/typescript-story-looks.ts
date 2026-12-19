@@ -1,5 +1,3 @@
-// Owns how the stories about the TypeScript code look as cards: icon, accent slot, big figure, picture and evidence.
-// Apart from `stories.ts` so that the card file stays within its size; the cards say what the engine's story says and nothing more.
 import type { Report } from "@codesaga/engine";
 
 import { formatCount, formatDateLong } from "./format.js";
@@ -22,7 +20,6 @@ type Look = {
 
 const valueOf = ({ value }: Story): number => value ?? 0;
 
-/** A card that names a path under a count. */
 const pathFact =
   (unit: string, evidence: string) =>
   (story: Story): Parts => ({
@@ -56,7 +53,6 @@ const moduleEra = (story: Story): Parts => ({
   evidence: "share of the production module files that use CommonJS",
 });
 
-/** The looks of the six story kinds about the TypeScript code. */
 export const TYPESCRIPT_STORY_LOOKS: Record<
   | "focused-test"
   | "complex-core"

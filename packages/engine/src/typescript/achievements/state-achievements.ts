@@ -1,6 +1,3 @@
-// Owns the four TypeScript achievements that hold today: any-free, strict-throughout, esm-only and no-ts-ignore.
-// Each reads the parsed production files, and strictness for the one that needs the configs; none has a day.
-
 import { ACHIEVEMENT_THRESHOLDS } from "../../achievements/thresholds.js";
 import { countOf, nounOf } from "../../report/sentences.js";
 import type { TypeScriptAchievement } from "../../report/typescript-achievements.js";
@@ -19,7 +16,6 @@ type Judged = Pick<
   "kind" | "title" | "reached" | "detail"
 > & { readonly progress: Progress };
 
-/** A state achievement, whose progress is only kept while it is locked. */
 const state = ({ progress, ...judged }: Judged): TypeScriptAchievement => ({
   ...judged,
   reachedAt: null,
@@ -27,7 +23,6 @@ const state = ({ progress, ...judged }: Judged): TypeScriptAchievement => ({
   progress: judged.reached ? null : progress,
 });
 
-/** What a locked achievement still lacks when the repository is too small for it to say anything. */
 const tooFew = (files: number, minimum: number, noun: string): Progress => ({
   value: files,
   target: minimum,
@@ -97,7 +92,6 @@ const strictThroughout = (
   });
 };
 
-/** Tool configuration files (`jest.config.js`, `.prettierrc.cjs`) are CommonJS by their tool's convention, so they are no module files here. */
 const esmOnly = (production: ReadonlyArray<ParsedFile>) => {
   const modules = production.filter(
     ({ path, facts }) =>
@@ -162,11 +156,6 @@ const noTsIgnore = (
   });
 };
 
-/**
- * The state achievements of the parsed files: `any-free`, `strict-throughout`,
- * `esm-only` and `no-ts-ignore`, in that order, reached or not. Empty without
- * a production TypeScript file, where none of them has anything to say.
- */
 export const stateAchievementsOf = (
   parsed: ReadonlyArray<ParsedFile>,
   strictness: Strictness,

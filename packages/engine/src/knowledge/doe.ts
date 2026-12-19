@@ -1,22 +1,12 @@
-// Owns the Degree of Expertise model of Cury et al., 2024 (arXiv 2408.08733), with its published constants.
-// A higher degree means the person knows the file better; only the ratio between people matters.
-
-/** An expert's degree is at least this share of the highest degree among the file's authors. */
 export const EXPERT_RATIO = 0.7;
 
-/** What the model reads about one person and one file. */
 export type ExpertiseInput = {
-  /** Lines the person added to the file over the full history, following renames. */
   readonly adds: number;
-  /** The person authored the oldest commit that touches the file. */
   readonly firstAuthor: boolean;
-  /** Whole days between the person's last commit to the file and the HEAD commit. */
   readonly days: number;
-  /** The file's current non-blank lines. */
   readonly size: number;
 };
 
-/** The Degree of Expertise of one person for one file. */
 export const degreeOfExpertise = ({
   adds,
   firstAuthor,

@@ -13,29 +13,20 @@ import {
 type Territory = Report["knowledge"]["territories"]["territories"][number];
 type TerritoryTypeScript = NonNullable<Territory["typescript"]>;
 
-/** The TypeScript lines of a territory's stats panel. Each line exists only where the report has the figure. */
 export type TerritoryTypeScriptView = {
-  /** `38 files · 4,300 lines`. */
   readonly size: string;
-  /** Escape sites per 1,000 production lines, held against the repository's when it has them. */
   readonly escapes: (Comparison & { readonly figure: string }) | null;
-  /** `strict on`, `strict off`, `strict mixed` or `strict unknown`. */
   readonly strict: string | null;
-  /** `100%` of the files that use a module system are ES modules. */
   readonly esm: string | null;
-  /** The share of functions scoring 15 or more and the hardest score. */
   readonly complexity: {
     readonly share: string;
     readonly max: string;
-    /** `40 of 325`, or null when the report does not carry the counts. */
     readonly counts: string | null;
   } | null;
-  /** The territories this one imports and is imported by; null without the import map. */
   readonly imports: {
     readonly imports: string;
     readonly importedBy: string;
   } | null;
-  /** True when a cycle of files runs through the territory. */
   readonly inCycle: boolean;
 };
 
@@ -70,11 +61,6 @@ const importsOf = ({
         importedBy: formatCount(importedByCount),
       };
 
-/**
- * The TypeScript lines of a territory, or null for a territory with no parsed
- * file. The territory's escape rate is held against the repository's on one
- * bar, like the stats above it; nothing here is graded.
- */
 export const territoryTypeScript = (
   territory: Territory,
   repository: NonNullable<Report["deepDives"]>["typescript"],

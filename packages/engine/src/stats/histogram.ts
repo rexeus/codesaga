@@ -1,11 +1,3 @@
-// Owns counting values into the fixed buckets of the report's histograms.
-
-/**
- * Counts `values` into one more bucket than there are `edges`, in ascending
- * order: the first bucket takes the values below `edges[0]`, each next one
- * those from its own edge up to the next, and the last everything from the
- * last edge on, so no value is dropped. `edges` must ascend.
- */
 export const histogram = (
   values: ReadonlyArray<number>,
   edges: ReadonlyArray<number>,

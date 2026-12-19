@@ -1,6 +1,3 @@
-// Owns the plain-language notes about agent involvement in the commits of an inspected path set.
-// Bots are left out: the question is how much of the work people did with agents.
-
 import type { ClassifiedCommit } from "../automation/classify.js";
 import { groupBy } from "../collections/group-by.js";
 
@@ -11,7 +8,6 @@ const percent = (part: number, whole: number): string => {
   return value < 0.5 ? "<1%" : `${Math.round(value)}%`;
 };
 
-/** The tools of `commits`, most commits first, then by name; a commit counts for each of its tools. */
 const toolsOf = (commits: ReadonlyArray<ClassifiedCommit>): string =>
   [
     ...groupBy(
@@ -37,7 +33,6 @@ const reasonFor = (
         `${percent(commits.length, total)} of ${total} commits in the window were ${verb} ${toolsOf(commits)}`,
       ];
 
-/** One note for the commits co-authored with an agent and one for those an agent authored, when there are any. */
 export const automationReasons = (
   commits: ReadonlyArray<ClassifiedCommit>,
 ): ReadonlyArray<string> => [

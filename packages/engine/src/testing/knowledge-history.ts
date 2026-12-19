@@ -1,4 +1,3 @@
-// Tests only: a small history with known experts, shared by the knowledge and inspect integration tests.
 import { Effect } from "effect";
 
 import type { TempRepository } from "./temp-repository.js";
@@ -22,15 +21,6 @@ const bundle = (directory: string, prefix: string, count: number) =>
     ]),
   );
 
-/**
- * Ada owns `src`; Grace creates `web`, and Ada (under an old email that
- * `.mailmap` merges into hers) extends every file of it; Dependabot edits
- * one web file last.
- *  1  01-05  Ada          adds src/{x,y,z}.ts and .mailmap
- *  2  02-01  Grace        adds web/{x,y,z}.ts
- *  3  02-10  Ada, old     appends to web/{x,y,z}.ts
- *  4  02-15  Dependabot   appends to web/x.ts
- */
 export const commitKnowledgeHistory = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit(

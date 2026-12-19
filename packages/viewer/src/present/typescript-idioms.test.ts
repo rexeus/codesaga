@@ -9,7 +9,6 @@ describe("idiomRows", () => {
   it("gives every way of writing its share of the pair", () => {
     const rows = idiomRows(idioms);
 
-    // 58 interfaces against 131 object type aliases
     expect(rows[0]).toEqual({
       title: "Object shapes",
       sides: [
@@ -36,7 +35,6 @@ describe("idiomRows", () => {
       ({ title }) => title === "Bindings",
     );
 
-    // 3,120 const, 214 let and 3 var of 3,337
     expect(bindings?.sides.map(({ label, share }) => [label, share])).toEqual([
       ["const", "93%"],
       ["let", "6%"],

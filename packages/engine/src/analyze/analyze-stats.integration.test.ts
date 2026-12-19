@@ -12,13 +12,6 @@ const setNow = TestClock.setTime(Date.parse("2026-03-10T00:00:00Z"));
 
 const ADDED = "// adds\nexport const a = {\n  b: 1,\n};\n";
 
-/**
- * Four commits:
- *  1  "feat: add a"          src/a.ts (4 lines), src/a.test.ts (1 line)
- *  2  "Tidy things"          src/a.ts gains a line, src/b.ts is added
- *  3  "fix(a)!: rename b"    src/b.ts becomes src/c.ts
- *  4  "chore: bump"          src/c.ts gains a line
- */
 const commitHistory = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* repo.commit(
@@ -47,7 +40,6 @@ const commitHistory = (repo: TempRepository) =>
     );
   });
 
-/** The report of the history of `commitHistory` as of 2026-03-10. */
 const reportOfHistory = Effect.gen(function* () {
   yield* setNow;
   const repo = yield* makeTempRepository;
@@ -65,7 +57,6 @@ layer(analyzeServices)("analyze stats", (it) => {
         [3, 8, { files: 1, lines: 1 }],
       );
       assert.deepStrictEqual(stats.fileLength.median, 2);
-      // src/c.ts keeps the revisions of src/b.ts: added, renamed, bumped
       assert.deepStrictEqual(stats.churn.mostChanged, [
         { path: "src/c.ts", revisions: 3 },
         { path: "src/a.ts", revisions: 2 },
@@ -90,7 +81,6 @@ layer(analyzeServices)("analyze stats", (it) => {
         indent: { spacesShare: 1, tabsShare: 0, width: 2 },
         lineLength: { median: 13, p90: 19 },
         commentLines: { lines: 1, share: 0.125 },
-        // the rename moved no line, so three commits changed code: 5, 2 and 1 lines
         conventionalCommits: { commits: 4, conventional: 3, share: 0.75 },
         commitSize: { commits: 3, median: 2, p90: 4.4 },
       });

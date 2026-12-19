@@ -6,7 +6,6 @@ import { at, classifiedCommit } from "../testing/classified-commit.js";
 import { commitsAt, storyFacts } from "../testing/story-facts.js";
 import { historyEventStories } from "./history-events.js";
 
-// The facts' now is Wednesday 2026-07-01T00:00:00Z.
 const run = (commits: ReadonlyArray<ClassifiedCommit>) =>
   historyEventStories(storyFacts({ commits }));
 
@@ -52,7 +51,6 @@ describe("historyEventStories anniversary", () => {
   });
 
   it("reports the 500- and 1000-day milestones", () => {
-    // 500 days after 2025-02-16 is 2026-07-01; 1000 days after 2023-10-06 is 2026-07-02
     expect(anniversaryOf("2025-02-16T10:00:00Z")).toMatchObject([
       { value: 500, unit: "days" },
     ]);
@@ -125,7 +123,6 @@ const cleanup = (
 
 describe("historyEventStories newcomers", () => {
   it("reports 2 people whose first commit is at most 90 days old", () => {
-    // 90 days before 2026-07-01 is 2026-04-02
     expect(
       newcomersOf("2026-04-02T00:00:00Z", "2026-06-20T00:00:00Z"),
     ).toStrictEqual([

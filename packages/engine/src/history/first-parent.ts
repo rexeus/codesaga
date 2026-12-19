@@ -1,5 +1,3 @@
-// Owns the first-parent chain of a head: for each commit on it, the files it changed against its first parent, merges included.
-// This is the path state of the repository over time: a merge shows what it brought in, a conflict resolved by hand shows as the edit it is, and with renames turned into a deletion and an addition each path means what it said then. Replaying it ends in exactly the head's tree.
 import { Effect } from "effect";
 
 import type { GitError } from "../git/git-errors.js";
@@ -7,26 +5,13 @@ import { Git } from "../git/git.js";
 import { parseRawEntry } from "./raw-entry.js";
 import type { BlobFields } from "./raw-entry.js";
 
-/** A file a commit on the chain changed, under the name it had then. */
 export type FirstParentChange = BlobFields & { readonly path: string };
 
-/** A commit on the first-parent chain. */
 export type FirstParentCommit = {
   readonly sha: string;
-  /** Committer time in seconds, which follows the chain better than author time after rebases; NaN when git cannot read it. */
   readonly time: number;
   readonly changes: ReadonlyArray<FirstParentChange>;
-  /**
-   * The history the commit belongs to: absent for the chain of the head, a
-   * positive number for a history that a merge absorbed (see `readChains`).
-   * Paths of different lines do not meet: each line has its own path state.
-   */
   readonly line?: number;
-  /**
-   * The lines whose files this commit takes in as changes of its own, a merge
-   * of a history that was reachable only through its second parent. Their
-   * state ends here, replaced by what this commit's changes say.
-   */
   readonly absorbs?: ReadonlyArray<number>;
 };
 
@@ -42,11 +27,6 @@ const LOG_ARGS = [
   "--format=%x01%H%x00%ct%x00",
 ] as const;
 
-/**
- * The commits of `git log --first-parent -z --raw` output, oldest first.
- * Each commit is `\u0001<sha> NUL <time> NUL`, then a raw entry token and a
- * path token per changed file.
- */
 const parseFirstParent = (output: string): ReadonlyArray<FirstParentCommit> => {
   const commits: Array<{
     sha: string;
@@ -76,11 +56,6 @@ const parseFirstParent = (output: string): ReadonlyArray<FirstParentCommit> => {
   return commits.toReversed();
 };
 
-/**
- * The first-parent chain of `head`, oldest first. In a shallow clone the
- * boundary commit has no parent and adds every file, which is the tree the
- * chain starts from. Runs git, which must be in the repository root.
- */
 export const readFirstParent = (
   head: string,
 ): Effect.Effect<ReadonlyArray<FirstParentCommit>, GitError, Git> =>

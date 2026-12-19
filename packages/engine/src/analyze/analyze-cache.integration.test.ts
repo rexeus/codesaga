@@ -10,7 +10,6 @@ import { analyze } from "./analyze.js";
 
 const setNow = TestClock.setTime(Date.parse("2026-03-10T00:00:00Z"));
 
-// Ten distinct lines keep a file similar enough for git to detect a rename.
 const tenLines = Array.from(
   { length: 10 },
   (_, index) => `line ${index}\n`,
@@ -19,7 +18,6 @@ const tenLines = Array.from(
 const cacheFileOf = (repo: TempRepository) =>
   `${repo.directory}/.git/codesaga/history-v2.json`;
 
-/** Analyzes twice, with and without the cache, and requires the same report. */
 const analyzeBothWays = (repo: TempRepository) =>
   Effect.gen(function* () {
     yield* setNow;
@@ -29,11 +27,6 @@ const analyzeBothWays = (repo: TempRepository) =>
     return cached;
   });
 
-/**
- * The cache is written at the head of main; a branch forked before it and
- * dated between its commits, which renames a file main edits later, is then
- * merged, so the commits since the cached head are older than the cached ones.
- */
 const commitMainThenMergeOlderBranch = (repo: TempRepository) =>
   Effect.gen(function* () {
     const ada = { name: "Ada", email: "ada@example.com" };
