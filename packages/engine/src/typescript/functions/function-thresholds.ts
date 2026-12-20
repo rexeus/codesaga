@@ -1,6 +1,5 @@
 export const COMPLEXITY_EDGES: ReadonlyArray<number> = [5, 10, 15, 25];
 
-/** Sonar's default per-function limit of cognitive complexity (`eslint-plugin-sonarjs`). */
 export const COMPLEXITY_LIMIT = 15;
 
 export const LENGTH_EDGES: ReadonlyArray<number> = [16, 31, 61];

@@ -41,7 +41,6 @@ const TypeSafetyPart = Schema.Struct({
 export const TypeSafety = Schema.Struct({
   production: TypeSafetyPart,
   tests: TypeSafetyPart,
-  /** Files with a `@ts-nocheck` comment, tests included, first by path; at most five. */
   nocheckFiles: Schema.Array(Schema.String).check(Schema.isMaxLength(5)),
 });
 export type TypeSafety = typeof TypeSafety.Type;

@@ -1,5 +1,3 @@
-// Unlike the whitepaper's total for a method, each function is scored apart, as eslint-plugin-sonarjs reports it.
-
 import type { Node } from "@oxc-project/types";
 
 import type { NodeHandlers } from "../walk.js";

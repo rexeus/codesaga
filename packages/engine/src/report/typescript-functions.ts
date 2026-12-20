@@ -11,15 +11,6 @@ const FunctionEntry = Schema.Struct({
   lines: Count,
 });
 
-/**
- * The functions of one set of parsed files: every function, callbacks and
- * nested functions included, scored from its own body. The structures of a
- * function nested in another are the nested one's, and the function around it
- * adds no nesting, which is how eslint-plugin-sonarjs reports a function.
- * `??` and `?.` add nothing, and recursion counts for a direct call by the
- * function's own name. React components score what their JSX conditionals add;
- * they are not treated apart.
- */
 const FunctionsPart = Schema.Struct({
   files: Count,
   codeLines: Count,

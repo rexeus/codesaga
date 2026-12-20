@@ -16,14 +16,6 @@ type NotableFunction = {
   readonly lines: number;
 };
 
-/**
- * The functions of one file, every function including callbacks and nested
- * functions, each scored from its own body: the structures of a function
- * nested in it are the nested one's, and the function around adds no nesting
- * (the way eslint-plugin-sonarjs reports a function). Every count is
- * additive across files. Functions of 15 or more are `complexity[3]` plus
- * `complexity[4]`.
- */
 export type FunctionFacts = {
   readonly count: number;
   readonly complexity: ReadonlyArray<number>;
