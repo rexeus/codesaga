@@ -1,5 +1,11 @@
 # codesaga
 
+## 0.3.2
+
+### Patch Changes
+
+- 02577f8: Shorten the README, which is also the npm page, to what a user needs to start; `codesaga <command> --help` lists every flag.
+
 ## 0.3.1
 
 ### Patch Changes
