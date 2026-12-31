@@ -1,79 +1,41 @@
 # AGENTS.md
 
-codesaga — a CLI that tells the story of a git repository: activity, people, knowledge and AI agents. Humans get a dashboard, agents get JSON. TypeScript with Effect 4. `CLAUDE.md` is a symlink to this file.
-
-No comments: code says what it does; refactor instead of explaining. Only tool directives stay. Docs are only the README, `GLOSSARY.md` and `docs/agents.md` for users.
-
-## Always / Ask first / Never
-
-**Always**
-
-- Load the `effect-ts` skill and read the pinned Effect reference (below) before writing Effect code. Verify every Effect symbol against the pinned source.
-- Run `pnpm check` before handing work back, and report what you ran.
-- Add a changeset (`pnpm changeset`) when a change is visible to `codesaga` users.
-
-**Ask first**
-
-- Upgrading Effect or any toolchain package.
-- Changing the JSON report contract (`schemaVersion`), a command, a flag, or an exit code.
-- Adding a runtime dependency.
-
-**Never**
-
-- Commit or push without being asked.
-- Edit `.repos/effect`, or weaken a lint rule to make an import pass.
-- Write anything but the JSON document to stdout in `--json` mode.
-- Rank people by lines of code or score them; counts are context, not a leaderboard.
-
-## Learning Effect
-
-This repository is built on **Effect 4**, which is still pre-release. Its API differs substantially from Effect 3 and from what a language model is likely to recall. Writing Effect code from memory produces code that does not compile.
-
-Before writing any Effect code, read `.repos/effect/.agents/AGENTS.md` completely for API idioms, and follow its links when required. Its workflow instructions (its own `pnpm` scripts, changesets, test policy) do not apply here. `.repos/effect/LLMS.md` and `.repos/effect/MIGRATION.md` cover the same ground from other angles; `.repos/effect/ai-docs/src/` has runnable examples (`70_cli`, `60_child-process`). For anything else read `.repos/effect/packages/effect/src`.
-
-Known traps in the pinned release: the CLI modules live at `effect/cli` (`Command`, `Flag`, `Argument`), constructors are PascalCase (`Flag.String`, `Flag.Boolean`), and `ChildProcessSpawner.string`/`lines` do not fail on a non-zero exit code — use `spawn` and check `exitCode`.
-
-`.repos/effect` is a partial clone pinned to the tag and commit in `scripts/effect-reference.mjs`. `pnpm install` creates it and `pnpm prepare:effect-reference` repairs it; `pnpm verify:effect-reference` asserts it is intact and is the first step of `pnpm check`. It is not tracked by git.
+codesaga is a published CLI that tells the story of a git repository: activity, people, knowledge, and AI agents. Humans get a terminal view and a dashboard, agents get JSON and MCP tools. TypeScript with Effect 4. The README has the map; `CLAUDE.md` is a symlink to this file.
 
 ## Commands
 
-```bash
-pnpm install         # also prepares the Effect reference and patches tsgo/oxlint
-pnpm check           # the gate: reference + format:check + lint + typecheck + test + package
-pnpm format          # oxfmt
-pnpm lint            # barrel check + oxlint (strict + Effect preset) + knip
-pnpm typecheck       # tsc over scripts/, then every package via turbo
-pnpm test            # scripts/ tests, then every package's vitest suite via turbo
-pnpm check:package   # build, pack, install the CLI with npm and pnpm, decode its JSON with the engine schemas
-pnpm --filter <pkg> exec vitest run src/<file>.test.ts   # one file
-pnpm --filter codesaga dev <args>                        # run the CLI from source
-```
+- `pnpm check` is the gate. It also builds and test-installs the npm package.
+- One test file: `pnpm --filter <package> exec vitest run src/<file>.test.ts`.
+- From source: `pnpm --silent --filter codesaga dev analyze ../.. --json`. It runs in `apps/cli`, so paths are relative to that folder.
+- The CLI embeds `packages/viewer/dist/assets.js`. After a viewer change, run `pnpm --filter @codesaga/viewer build` before you run a CLI test file directly, or it tests the old viewer.
 
-## Architecture rules
+## Fit the work to the change
 
-| Package                 | Owns                                                                                          | Public API                                                               |
-| ----------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `@codesaga/engine`      | which files count, git history, identities, classification, every metric, the report contract | `analyze`, `inspect`, `Report`/`InspectResult` schemas and types, errors |
-| `@codesaga/viewer`      | the dashboard and the self-contained HTML document                                            | `renderReportHtml`                                                       |
-| `codesaga` (`apps/cli`) | arguments, terminal and JSON output, exit codes, opening the browser                          | none — only the `bin`                                                    |
+What could break, and who would notice, decides how much you check. For a removal, a text, a style, a rename, or a fix in one place: make it, run the checks of the files you touched, read your diff once, and let CI run the rest. Run `pnpm check` once on the finished change when behaviour changes across modules. Take your time where a mistake is expensive: the JSON report that scripts and agents parse, the metrics (a wrong number looks like a right one), what is said about people, reading untrusted repositories, `--github` (it sends the user's token), and the release. Stop checking when no result would change what you do next.
 
-- The engine imports no workspace package and no `node:` builtin; it reaches the platform through Effect services (`FileSystem`, `Path`, `ChildProcessSpawner`). Its only runtime dependencies are `effect` and `picomatch`.
-- The viewer is plain browser code: no Effect, no `node:`, and engine **types** only (`import type`). Its charts use `d3-scale` and `d3-shape`; its icons are the Lucide subset that `scripts/build.ts` inlines (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-- The CLI composes engine and viewer through their entry points only. It has one runtime dependency, `oxc-parser`, which the bundle keeps external; the engine defines the `TypeScriptParser` service and the pure facts, and the CLI provides the oxc-backed layer, which parses in child processes (`apps/cli/src/typescript/`) because the native parser can crash its process.
-- Inside a package, group code in one folder per responsibility (`git/`, `history/`, `report/`, …). Types and errors live with the module that owns them; there is no shared `errors.ts` or `types.ts`. A folder whose files serve different responsibilities is two folders.
-- A package's only barrel is its `src/index.ts`. Every export there has a production caller; knip rejects the rest. Inside a package, import the module that owns a symbol.
+## Architecture
 
-`no-restricted-imports` in `.oxlintrc.json`, `scripts/check-module-reexports.ts`, and knip enforce these rules. If a rule blocks an import, the import is wrong, not the rule.
+- `packages/engine` turns git history into the report. It reaches the platform only through Effect services, so every rule can be tested without a terminal or a browser.
+- `packages/viewer` draws the finished report in one offline HTML file. It is plain browser code that imports engine types only, and it takes its figures from the report, so page and JSON cannot disagree.
+- `apps/cli` owns arguments, terminal and JSON output, and exit codes. It joins the other two through their entry points. It also runs the TypeScript parser, in child processes, because the native parser can crash its process.
+- Inside a package, one folder per responsibility. Types and errors live with the module that owns them; there is no shared `types.ts` or `errors.ts`.
+- If a lint rule blocks an import, the import is wrong, not the rule.
+- Git output, paths, author names, and file contents come from strangers' repositories: validate them at the boundary, escape them in the terminal, and use `textContent` in the viewer.
 
-## Code rules
+## Effect 4
 
-- Source files stay within 250 lines and tests within 350; functions within 60 lines, complexity 12. Past a limit, review the responsibility instead of extracting mechanically.
-- Prefer named decisions, guard clauses, and small policy functions. Prefer `const` and immutable transformations.
-- Keep untrusted values (`git` output, file contents, paths, author names) `unknown` or validated at the boundary; never widen to `any`. Render paths and names with terminal-safe escaping in the CLI and with `textContent` in the viewer.
-- Comment only what code cannot say: caller contracts and rationale, in the present tense. Document every public export's contract.
+The pinned release differs from Effect 3 and from what you recall. Look symbols up in `.repos/effect` (source in `packages/effect/src`, examples in `ai-docs/src`, changes from version 3 in `migration/`). `pnpm install` creates that clone; never edit it.
 
-## Working agreements
+- The CLI modules live at `effect/cli`, and constructors are PascalCase: `Flag.String`, `Flag.Boolean`.
+- `string` and `lines` of `ChildProcessSpawner` succeed even when the command exits non-zero. Use `spawn` and check `exitCode`.
 
-- Chat is German; everything in the repo (docs, code, comments, commits) is English.
-- Commits follow Conventional Commits; branches are named `<type>/<topic>`.
-- Follow-ups belong in GitHub issues, not source TODOs.
+## Limits
+
+- Never rank people or score them, by lines or by anything else. Counts are context, not a leaderboard. Badges and stories state a fact against a fixed threshold and compare nobody.
+- The user's token leaves the machine only with `--github`. A config file cannot turn that on, because a cloned repository is untrusted.
+- In `--json` mode, stdout carries the JSON document and nothing else; in `mcp`, only protocol messages. Everything else goes to stderr.
+- Ask first: the report contract (`schemaVersion`, and any field renamed, removed, or given another meaning), commands, flags, exit codes, a new runtime dependency, and upgrades of Effect or the toolchain.
+- Merging the Version Packages pull request publishes to npm. That is the owner's decision.
+- A change that users of `codesaga` can see needs a changeset, including one to the README, which is the npm page.
+
+Code says what it does: no comments, and no documentation beyond README and AGENTS.md. Decisions belong in the pull request. Chat is German; everything in the repository is English.
