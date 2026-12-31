@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { packageRootsOf } from "./package-roots.js";
 
 describe("packageRootsOf", () => {
-  it("finds the directory of every manifest kind the glossary lists", () => {
+  it("finds the directory of every known manifest kind", () => {
     const manifests = [
       "js/package.json",
       "rust/Cargo.toml",
